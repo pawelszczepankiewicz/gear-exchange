@@ -1,0 +1,19 @@
+:root {
+  --primary-color: #81f495;
+  --secondary-color: #00b4d8;
+  --dark-color: #141301;
+  --light-color: #f3f3f3;
+  --medium-grey: #838383;
+  --light-grey-color: #e2dadb;
+  --accent-color: #d19c1d;
+}
+
+body {
+  background-color: white;
+  color: var(--dark-color);
+  font-family: -apple-system, system-ui, 'Segoe UI', Roboto, Helvetica, Arial;
+}
+
+.hidden {
+  display: none;
+}
