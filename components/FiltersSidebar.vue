@@ -3,10 +3,18 @@
     <div class="filters-sidebar-title">
       <h2>Filters</h2>
     </div>
-    <div class="sidebar-filters" v-for="filter in filters">
+    <div class="sidebar-filters" v-for="filter in filters" :key="filter.name">
       <Accordion :label="filter.label">
-        <p v-for="option in filter.options">
-          <input type="checkbox" value="option.name" />
+        <p
+          class="filters-sidebar-option"
+          v-for="option in filter.options"
+          :key="option.name"
+        >
+          <input
+            type="checkbox"
+            :value="{ name: filter.name, selected: option.name }"
+            @change="logSelectedFilters($event, filter.name, option.name)"
+          />
           {{ option.label }}
         </p>
       </Accordion>
@@ -16,7 +24,34 @@
 
 <script setup lang="ts">
 const sidebarHidden = useState('filtersSidebarHidden');
-const filters = useState<Filter[]>('filters')
+const filters = useState<Filter[]>('filters');
+
+const selectedFilters = useState(
+  'selectedFilters',
+  () => [] as SelectedFilter[]
+);
+
+const logSelectedFilters = (
+  event: Event,
+  filterName: string,
+  selectedOption: string
+) => {
+  const target = event.target as HTMLInputElement;
+
+  if (target.checked) {
+    selectedFilters.value.push({
+      name: filterName,
+      selected: selectedOption,
+    });
+  } else {
+    const indexToRemove = selectedFilters.value.findIndex(
+      (item) => item.name === filterName && item.selected === selectedOption
+    );
+    if (indexToRemove !== -1) {
+      selectedFilters.value.splice(indexToRemove, 1);
+    }
+  }
+};
 </script>
 
 <style lang="scss">
@@ -27,6 +62,7 @@ const filters = useState<Filter[]>('filters')
   inset: 0 auto 0 0;
   background-color: var(--light-color);
   width: 350px;
+  overflow: auto;
   -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
@@ -38,6 +74,11 @@ const filters = useState<Filter[]>('filters')
 
 .filters-sidebar-title {
   text-align: center;
+}
+
+.filters-sidebar-option {
+  margin: 5px 0;
+  padding: 0 0 0 15px;
 }
 
 .filters-button-section {

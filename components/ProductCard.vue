@@ -1,15 +1,23 @@
 <template>
   <div class="product-card">
     <div class="image-wrapper">
-      <img class="product-image" :src="`https://picsum.photos/seed/${seed + 1}/500`" alt="Guitar" />
+      <img
+        class="product-image"
+        :src="`https://picsum.photos/seed/${seed + 1}/500`"
+        alt="Guitar"
+      />
     </div>
     <div class="product-description">
       <div class="product-title">{{ product.name }}</div>
-      <div class="product-price">{{ product.price.amount + product.price.currency }}</div>
+      <div class="product-price">
+        {{ product.price.amount + product.price.currency }}
+      </div>
       <div class="product-specs">
         {{ product.description }}
         <ul class="product-filters">
-          <li class="product-filters-items" v-for="filter in product.filters">{{ getFilterName(filter) }}</li>
+          <li class="product-filters-items" v-for="filter in product.filters">
+            {{ getFilterName(filter) }}
+          </li>
         </ul>
       </div>
       <div class="product-owner">Paweł</div>
@@ -23,15 +31,15 @@
 const filters = useState<Filter[]>('filters');
 
 const getFilterName = (selectedFilter: SelectedFilter) => {
-  const selectedFilterData = filters.value.find(item => item.name == selectedFilter.name)
-  console.log(selectedFilter);
+  const selectedFilterData = filters.value.find(
+    (item) => item.name == selectedFilter.name
+  );
+  const selectedFilterValue = selectedFilterData?.options.find(
+    (option) => option.name == selectedFilter.selected
+  );
 
-  console.log(selectedFilterData);
-
-  const selectedFilterValue = selectedFilterData?.options.find(option => option.name == selectedFilter.selected)
-
-  return selectedFilterData?.label + ': ' + selectedFilterValue.label
-}
+  return selectedFilterData?.label + ': ' + selectedFilterValue?.label;
+};
 
 const props = defineProps({
   seed: {
@@ -41,10 +49,8 @@ const props = defineProps({
   product: {
     type: Object,
     required: true,
-  }
+  },
 });
-
-const { seed, product } = props;
 </script>
 
 <style>
@@ -82,7 +88,6 @@ const { seed, product } = props;
 }
 
 .product-description {
-  height: 250px;
   padding: 20px;
 }
 
@@ -90,6 +95,7 @@ const { seed, product } = props;
   list-style: none;
   padding: 0;
   display: flex;
+  flex-wrap: wrap;
   gap: 5px;
 }
 
@@ -97,6 +103,7 @@ const { seed, product } = props;
   border: 1px solid var(--dark-color);
   border-radius: 10px;
   padding: 5px;
+  font-size: 12px;
 }
 
 .product-city,

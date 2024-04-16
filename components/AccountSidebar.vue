@@ -6,9 +6,7 @@
         <AddItemForm />
       </Modal>
       <div class="sidebar-filters" v-for="item in accountMenu">
-        <Accordion :label="item.label">
-          Menu
-        </Accordion>
+        <Accordion :label="item.label"> Menu </Accordion>
       </div>
     </div>
   </div>
@@ -24,7 +22,7 @@ const accountMenu = [
     options: ['electric', 'classic', 'acustic', 'bass', 'other'],
   },
   { name: 'likedItems', label: 'Liked Items', options: ['4', '5', '6'] },
-]
+];
 </script>
 
 <style>
@@ -35,6 +33,7 @@ const accountMenu = [
   inset: 0 0 0 auto;
   background-color: var(--light-color);
   width: 350px;
+  overflow: auto;
   -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
