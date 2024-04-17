@@ -1,12 +1,17 @@
 <template>
   <div :class="['account-sidebar', { hidden: accoutSidebarHidden }]">
     <div class="account-sidebar-title">
-      <h2>Account</h2>
-      <Modal button-text="Add item" title="Add item">
+      <h2>Moje konto</h2>
+      <p v-if="user">{{ user.email }}</p>
+      <SigninLogin v-if="!user" />
+      <Logout v-if="user" />
+      <Modal v-if="user" button-text="Dodaj ofertę" title="Dodaj ofertę">
         <AddItemForm />
       </Modal>
-      <div class="sidebar-filters" v-for="item in accountMenu">
-        <Accordion :label="item.label"> Menu </Accordion>
+      <div v-if="user" class="account-my-itmes">
+        <Accordion label="Moje ogłoszenia">
+          <AccountMyItems />
+        </Accordion>
       </div>
     </div>
   </div>
@@ -15,14 +20,7 @@
 <script setup lang="ts">
 const accoutSidebarHidden = useState('accoutSidebarHidden');
 
-const accountMenu = [
-  {
-    name: 'myItems',
-    label: 'My items',
-    options: ['electric', 'classic', 'acustic', 'bass', 'other'],
-  },
-  { name: 'likedItems', label: 'Liked Items', options: ['4', '5', '6'] },
-];
+const { user } = useUser();
 </script>
 
 <style>

@@ -45,7 +45,7 @@ const { addItemModalState, openAddItemModal, closeAddItemModal } = useUiState();
 }
 
 .modal {
-  position: absolute;
+  position: fixed;
   z-index: 999;
   top: 10px;
   left: 10px;

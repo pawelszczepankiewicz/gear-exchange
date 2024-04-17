@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "firebase": "^10.11.0",
+    "firebaseui": "^6.1.0",
     "nuxt": "^3.11.2",
     "sass": "^1.75.0",
     "vue": "^3.4.21",

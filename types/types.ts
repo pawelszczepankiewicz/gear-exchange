@@ -8,7 +8,7 @@ interface Filter {
 }
 
 interface ItemData {
-  [key: string]: string | undefined; // Index signature to accept string keys
+  [key: string]: string | undefined;
 }
 
 interface SelectedFilter {

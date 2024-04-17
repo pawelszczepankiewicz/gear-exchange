@@ -1,0 +1,102 @@
+<template>
+  <div class="mini-product-card">
+    <div class="mini-image-wrapper">
+      <img
+        class="mini-product-image"
+        :src="`https://picsum.photos/seed/${seed + 1}/100`"
+        alt="Guitar"
+      />
+    </div>
+    <div class="mini-product-description">
+      <div class="mini-product-title">{{ product.name }}</div>
+      <div class="mini-product-price">
+        {{ product.price.amount + product.price.currency }}
+      </div>
+    </div>
+    <div class="modify-product">
+      <p class="edit-product" @click="editProduct"></p>
+      <p class="delete-product" @click="deleteProduct"></p>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+const editProduct = () => {
+  console.log('EDIT');
+};
+const deleteProduct = () => {
+  console.log('DELETE');
+};
+
+const props = defineProps({
+  seed: {
+    type: Number,
+    required: true,
+  },
+  product: {
+    type: Object,
+    required: true,
+  },
+});
+</script>
+
+<style>
+.mini-product-card {
+  position: relative;
+  display: flex;
+  color: var(--dark-color);
+  padding: 10px;
+  margin: 10px;
+  border-radius: 25px;
+  -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
+  -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
+  box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
+}
+.mini-image-wrapper {
+  width: 100px;
+  min-width: 100px;
+  margin-right: 10px;
+}
+
+.mini-product-image {
+  max-width: 100%;
+  border-radius: 25%;
+}
+
+.mini-product-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 10px 5px 0;
+}
+
+.mini-product-price {
+  display: inline-block;
+  border: 1px solid var(--dark-color);
+  border-radius: 5px;
+  padding: 2px 5px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.modify-product {
+  position: absolute;
+  display: flex;
+  gap: 10px;
+  right: 20px;
+  bottom: 0;
+  cursor: pointer;
+}
+
+.edit-product {
+  background-image: url('@/assets/icons/edit-box-icon.svg');
+  width: 25px;
+  height: 25px;
+}
+
+.delete-product {
+  background-image: url('@/assets/icons/close-square-line-icon.svg');
+  width: 25px;
+  height: 25px;
+}
+</style>

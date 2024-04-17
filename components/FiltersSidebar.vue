@@ -23,8 +23,21 @@
 </template>
 
 <script setup lang="ts">
+import { collection, getDocs, addDoc } from 'firebase/firestore';
+
 const sidebarHidden = useState('filtersSidebarHidden');
-const filters = useState<Filter[]>('filters');
+const filters = ref([]);
+onMounted(async () => {
+  const { documents } = await useCollection('filters');
+  filters.value = documents.value;
+
+  // TEMP for adding sample products
+  //const filters = useState<Filter[]>('filters');
+  // const products = useState('filters');
+  // filters.value.forEach(async (product) => {
+  //   await addDoc(colRef, product);
+  // });
+});
 
 const selectedFilters = useState(
   'selectedFilters',

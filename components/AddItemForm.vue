@@ -1,5 +1,9 @@
 <template>
   <form class="filters-form" @submit.prevent="submitForm">
+    Tytuł<input v-model="itemTitle" type="text" /> Opis<textarea
+      v-model="itemDescription"
+    ></textarea>
+    Cena <input v-model="price" type="number" name="price" id="price" />
     <div
       class="filters-container"
       v-for="(filter, index) in filters"
@@ -10,7 +14,7 @@
       </label>
       <select
         class="option-select"
-        v-model="itemData[filter.name]"
+        v-model="itemFiltersData[filter.name]"
         :name="filter.name"
         :id="filter.name"
       >
@@ -24,27 +28,52 @@
 </template>
 
 <script setup lang="ts">
-import { collection, getDoc, getDocs, setDoc, doc } from 'firebase/firestore';
+import {
+  collection,
+  getDoc,
+  getDocs,
+  setDoc,
+  addDoc,
+} from 'firebase/firestore';
+
+const { user } = useUser();
+console.log(user);
 
 const filters = useState<Filter[]>('filters');
-const itemData = ref({} as ItemData);
+const itemFiltersData = ref({} as ItemData);
+const itemTitle = ref();
+const itemDescription = ref();
+const price = ref();
 
 const submitForm = async () => {
-  // const nuxtApp = useNuxtApp();
+  const { $firestore } = useNuxtApp();
+  const colRef = collection($firestore, 'guitars');
 
-  // await setDoc(doc(nuxtApp.$firestore, 'products', 'LA'), {
-  //   name: 'Los Angeles',
-  //   state: 'CA',
-  //   country: 'USA',
+  const transformedFilters = [itemFiltersData.value].map((obj) => {
+    const key = Object.keys(obj)[0]; // Get the key of the first (and only) property in the object
+    const value = obj[key]; // Get the value associated with that key
+    return { name: key, selected: value }; // Return a new object with the desired structure
+  });
+
+  // TEMP for adding sample products
+  // const products = useState('products');
+  // products.value.forEach(async (product) => {
+  //   await addDoc(colRef, product);
   // });
 
-  // const docsss = await getDocs(collection(nuxtApp.$firestore, 'products'));
-  // docsss.docs.forEach((element) => {
-  //   console.log(element.data(), element.id);
-  // });
+  await addDoc(colRef, {
+    filters: transformedFilters,
+    name: itemTitle.value,
+    description: itemDescription.value,
+    price: {
+      amount: price.value,
+      currency: 'PLN',
+    },
+    userId: user.value.uid,
+  });
 
-  const data = await $fetch('/api/hello');
-  console.log(data);
+  // const data = await $fetch('/api/hello');
+  // console.log(data);
 };
 </script>
 

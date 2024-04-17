@@ -4,7 +4,7 @@ export const sampleProducts = [
         "name": "Fender Stratocaster",
         "price": {
             "amount": 2500,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -30,7 +30,7 @@ export const sampleProducts = [
         "name": "Gibson Les Paul",
         "price": {
             "amount": 3200,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -56,7 +56,7 @@ export const sampleProducts = [
         "name": "Taylor Acoustic",
         "price": {
             "amount": 3500,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -82,7 +82,7 @@ export const sampleProducts = [
         "name": "Ibanez Bass",
         "price": {
             "amount": 2800,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -108,7 +108,7 @@ export const sampleProducts = [
         "name": "Martin Acoustic-Electric",
         "price": {
             "amount": 4200,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -134,7 +134,7 @@ export const sampleProducts = [
         "name": "Fender Jazz Bass",
         "price": {
             "amount": 3000,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -160,7 +160,7 @@ export const sampleProducts = [
         "name": "Gibson Explorer",
         "price": {
             "amount": 3800,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -186,7 +186,7 @@ export const sampleProducts = [
         "name": "Epiphone SG",
         "price": {
             "amount": 2400,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -212,7 +212,7 @@ export const sampleProducts = [
         "name": "PRS Custom 24",
         "price": {
             "amount": 4800,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -238,7 +238,7 @@ export const sampleProducts = [
         "name": "Taylor T5",
         "price": {
             "amount": 5200,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -264,7 +264,7 @@ export const sampleProducts = [
         "name": "Gretsch Streamliner",
         "price": {
             "amount": 3600,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -290,7 +290,7 @@ export const sampleProducts = [
         "name": "Jackson Soloist",
         "price": {
             "amount": 3400,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -316,7 +316,7 @@ export const sampleProducts = [
         "name": "ESP Eclipse",
         "price": {
             "amount": 4200,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -342,7 +342,7 @@ export const sampleProducts = [
         "name": "Gibson SG Bass",
         "price": {
             "amount": 3800,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -368,7 +368,7 @@ export const sampleProducts = [
         "name": "Fender Jazzmaster",
         "price": {
             "amount": 3200,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -394,7 +394,7 @@ export const sampleProducts = [
         "name": "Ibanez Acoustic Bass",
         "price": {
             "amount": 3800,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -420,7 +420,7 @@ export const sampleProducts = [
         "name": "Taylor 214ce",
         "price": {
             "amount": 3800,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
@@ -446,11 +446,11 @@ export const sampleProducts = [
         "name": "Martin D-28",
         "price": {
             "amount": 6000,
-            "currency": "zł"
+            "currency": "PLN"
         },
         "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Expedita, corporis.",
         "filters": [
-            { "name": "guitarType", "selected": "acustic" },
+            { "name": "guitarType", "selected": "acoustic" },
             { "name": "stringsCount", "selected": "6" },
             { "name": "style", "selected": "other" },
             { "name": "colour", "selected": "natural" },

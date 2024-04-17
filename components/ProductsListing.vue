@@ -16,7 +16,16 @@
 </template>
 
 <script setup lang="ts">
-const products = useState('products');
+import { collection, getDocs } from 'firebase/firestore';
+
+// local products for dev
+// const products = useState('products');
+const products = ref([]);
+onMounted(async () => {
+  const { documents } = await useCollection('guitars');
+  products.value = documents.value;
+});
+
 const selectedFilters = useState('selectedFilters');
 
 const filteredProducts = computed(() => {
@@ -56,8 +65,8 @@ const filteredProducts = computed(() => {
 
 watch(filteredProducts, (newFilteredProducts, oldFilteredProducts) => {
   console.log('Filtered Products changed');
-  console.log('Old Value:', oldFilteredProducts);
-  console.log('New Value:', newFilteredProducts);
+  // console.log('Old Value:', oldFilteredProducts);
+  // console.log('New Value:', newFilteredProducts);
 });
 </script>
 
