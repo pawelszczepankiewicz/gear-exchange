@@ -25,15 +25,19 @@ const { addItemModalState, openAddItemModal, closeAddItemModal } = useUiState();
 
 <style lang="scss" scoped>
 .modal-button {
-  background-color: var(--light-grey-color);
+  background-color: white;
   color: var(--dark-color);
+  border: 1px solid var(--light-dark-color);
   border-radius: 10px;
   cursor: pointer;
   margin: 5px;
   padding: 0 18px;
   width: 95%;
   text-align: left;
-  border: none;
+}
+
+.modal-button:hover {
+  background-color: var(--light-color);
 }
 
 .backdrop {

@@ -3,6 +3,7 @@
   --secondary-color: #00b4d8;
   --dark-color: #141301;
   --light-color: #f3f3f3;
+  --light-dark-color: #c5c5c5;
   --medium-grey: #838383;
   --light-grey-color: #e2dadb;
   --accent-color: #d19c1d;
@@ -11,7 +12,7 @@
 body {
   background-color: white;
   color: var(--dark-color);
-  font-family: -apple-system, system-ui, 'Segoe UI', Roboto, Helvetica, Arial;
+  font-family: 'Lato', sans-serif;
 }
 
 .hidden {

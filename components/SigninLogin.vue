@@ -26,7 +26,7 @@ const loginSelection = ref(true);
 
 <style lang="scss" scoped>
 .signin-login-wrapper {
-  background-color: var(--light-grey-color);
+  background-color: white;
   border-radius: 10px;
   margin: 10px;
   padding: 30px 0;

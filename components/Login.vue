@@ -58,7 +58,7 @@ input {
 .login-button {
   @include button-primary;
   display: block;
-  border-radius: 2px;
+  border-radius: 10px;
   margin: 0 auto;
   padding: 10px 20px;
   width: 215px;

@@ -14,18 +14,26 @@
       </div>
     </div>
     <div class="modify-product">
-      <p class="edit-product" @click="editProduct"></p>
-      <p class="delete-product" @click="deleteProduct"></p>
+      <p class="edit-product" @click="editProduct(product)"></p>
+      <p class="delete-product" @click="deleteProduct(product)"></p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-const editProduct = () => {
+import { doc, updateDoc, deleteDoc } from 'firebase/firestore';
+const { $firestore } = useNuxtApp();
+
+const editProduct = async (product) => {
+  const colRef = doc($firestore, 'guitars', product.id);
+  await updateDoc(colRef, {
+    name: 'Updated name',
+  });
   console.log('EDIT');
 };
-const deleteProduct = () => {
-  console.log('DELETE');
+const deleteProduct = async (product) => {
+  await deleteDoc(doc($firestore, 'guitars', product.id));
+  console.log('DELETE', product);
 };
 
 const props = defineProps({

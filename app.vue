@@ -7,8 +7,7 @@
     <FiltersSidebar />
     <ProductsListing />
     <AccountSidebar />
-    <AccountButton />
-    <FiltersButton />
+    <MenuButtons />
   </main>
 </template>
 

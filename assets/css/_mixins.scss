@@ -11,10 +11,11 @@
 }
 
 @mixin button-primary {
-  background: linear-gradient(to bottom right, #ef4765, #ff9a5a);
-  border: 0;
+  //background: linear-gradient(to bottom right, #81f495, #00b4d8);
+  background-color: white;
+  border: 1px solid var(--light-dark-color);
   border-radius: 12px;
-  color: #ffffff;
+  color: var(--dark-color);
   cursor: pointer;
   display: inline-block;
   font-size: 16px;
@@ -22,11 +23,7 @@
   padding: 0 1rem;
   text-align: center;
 
-  &:not([disabled]):focus,
-  :not([disabled]):hover {
-    box-shadow:
-      0 0 0.1rem rgba(0, 0, 0, 0.5),
-      -0.1rem -0.125rem 1rem rgba(239, 71, 101, 0.5),
-      0.1rem 0.125rem 1rem rgba(255, 154, 90, 0.5);
+  &:hover {
+    background-color: var(--light-color);
   }
 }

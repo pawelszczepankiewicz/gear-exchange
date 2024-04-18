@@ -1,11 +1,11 @@
 <template>
   <button
-    :class="['accordion', { 'accordion-active': accordionHidden }]"
+    :class="['accordion', { 'accordion-active': !accordionHidden }]"
     @click="toggleAccordion"
   >
     <h3>{{ label }}</h3>
   </button>
-  <div :class="['panel', { 'panel-hidden': accordionHidden }]">
+  <div :class="['panel', { 'panel-open': !accordionHidden }]">
     <slot></slot>
   </div>
 </template>
@@ -20,7 +20,7 @@ const props = defineProps({
   },
 });
 
-const accordionHidden = ref(false);
+const accordionHidden = ref(true);
 
 const toggleAccordion = () => {
   accordionHidden.value = !accordionHidden.value;
@@ -31,7 +31,7 @@ const { label } = props;
 
 <style>
 .accordion {
-  background-color: var(--light-grey-color);
+  background-color: white;
   color: var(--dark-color);
   border-radius: 10px;
   cursor: pointer;
@@ -39,12 +39,12 @@ const { label } = props;
   padding: 0 18px;
   width: 95%;
   text-align: left;
-  border: none;
+  border: 1px solid var(--light-dark-color);
 }
 
 .accordion-active,
 .accordion:hover {
-  background-color: #ccc;
+  background-color: var(--light-color);
 }
 
 .panel {
@@ -52,12 +52,15 @@ const { label } = props;
   padding: 0;
   background-color: white;
   border-radius: 10px;
-  display: none;
+  display: block;
   overflow: hidden;
   text-align: left;
+  max-height: 0;
+  transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
 }
 
-.panel-hidden {
-  display: block;
+.panel-open {
+  max-height: 1000px;
+  transition: max-height 0.3s ease-in-out;
 }
 </style>

@@ -20,15 +20,32 @@
           </li>
         </ul>
       </div>
-      <div class="product-owner">Paweł</div>
-      <div class="product-city">Gliwice</div>
-      <div class="product-creation-date">12 kwietnia 2023</div>
+      <div class="product-owner">Użytkownik: {{ product.userId }}</div>
+      <div class="product-city">Lokalizacja: {{ getCity(product) }}</div>
+      <div class="product-creation-date">
+        Data dodania: {{ getCreatedDate(product) }}
+      </div>
+      <div>Odlełość: {{ getLocation }}</div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 const filters = useState<Filter[]>('filters');
+const location = useState('location');
+
+const getLocation = computed(() => {
+  if (location.value?.lat && location.value?.lng) {
+    return calculateDistance(
+      location.value.lat,
+      location.value.lng,
+      52.2338366,
+      21.0213908
+    );
+  } else {
+    return 'wybierz lokalizację by wyświetlić...';
+  }
+});
 
 const getFilterName = (selectedFilter: SelectedFilter) => {
   const selectedFilterData = filters.value.find(
@@ -39,6 +56,31 @@ const getFilterName = (selectedFilter: SelectedFilter) => {
   );
 
   return selectedFilterData?.label + ': ' + selectedFilterValue?.label;
+};
+
+const getCity = (product) => {
+  if (product.location) {
+    return product.location.address.find((addresElement) =>
+      addresElement.types.find((type) => type == 'locality')
+    ).long_name;
+  } else {
+    return 'none';
+  }
+};
+
+const getCreatedDate = (product) => {
+  if (product.createdAt) {
+    const options = {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: 'Europe/Warsaw',
+    };
+    return new Intl.DateTimeFormat('pl-PL', options).format(product.createdAt);
+  } else {
+    return 'none';
+  }
 };
 
 const props = defineProps({

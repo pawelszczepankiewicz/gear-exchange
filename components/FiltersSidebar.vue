@@ -1,8 +1,10 @@
 <template>
-  <div :class="['sidebar', { hidden: sidebarHidden }]">
+  <div :class="['sidebar', { 'filters-hidden': sidebarHidden }]">
     <div class="filters-sidebar-title">
       <h2>Filters</h2>
+      <p class="hide-icon" @click="hideFilersSidebar"></p>
     </div>
+    <LocationInput class="filter-location" @place-changed="placeChanged" />
     <div class="sidebar-filters" v-for="filter in filters" :key="filter.name">
       <Accordion :label="filter.label">
         <p
@@ -11,9 +13,10 @@
           :key="option.name"
         >
           <input
+            class="filters-sidebar-checkbox"
             type="checkbox"
             :value="{ name: filter.name, selected: option.name }"
-            @change="logSelectedFilters($event, filter.name, option.name)"
+            @change="onSelectedFilters($event, filter.name, option.name)"
           />
           {{ option.label }}
         </p>
@@ -24,8 +27,13 @@
 
 <script setup lang="ts">
 import { collection, getDocs, addDoc } from 'firebase/firestore';
+const currentLocation = ref();
 
 const sidebarHidden = useState('filtersSidebarHidden');
+const hideFilersSidebar = () => {
+  sidebarHidden.value = !sidebarHidden.value;
+};
+
 const filters = ref([]);
 onMounted(async () => {
   const { documents } = await useCollection('filters');
@@ -39,12 +47,22 @@ onMounted(async () => {
   // });
 });
 
+const placeChanged = (place) => {
+  currentLocation.value = {
+    address: place.address_components,
+    lat: place.geometry.location.lat(),
+    lng: place.geometry.location.lng(),
+  };
+
+  useState('location', () => currentLocation.value);
+};
+
 const selectedFilters = useState(
   'selectedFilters',
   () => [] as SelectedFilter[]
 );
 
-const logSelectedFilters = (
+const onSelectedFilters = (
   event: Event,
   filterName: string,
   selectedOption: string
@@ -73,25 +91,62 @@ const logSelectedFilters = (
   border-top-right-radius: 25px;
   border-bottom-right-radius: 25px;
   inset: 0 auto 0 0;
-  background-color: var(--light-color);
-  width: 350px;
+  background-color: white;
+  width: 100%;
   overflow: auto;
   -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
+  transition: 0.3s cubic-bezier(0.36, -0.01, 0, 0.77);
+
+  @include for-tablet() {
+    width: 350px;
+  }
+
+  @include for-desktop() {
+    width: 350px;
+  }
+}
+
+.filters-hidden {
+  //display: none;
+  transform: translateX(-100%);
 }
 
 .sidebar-filters {
   text-align: center;
 }
 
+.hide-icon {
+  position: absolute;
+  top: 3px;
+  right: 10px;
+  background-image: url('@/assets/icons/angle-circle-left-icon.svg');
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
 .filters-sidebar-title {
   text-align: center;
 }
 
+.filter-location {
+  width: 92%;
+  height: 45px;
+  margin: 10px;
+  border: 1px solid var(--light-dark-color);
+  border-radius: 10px;
+  text-align: center;
+}
+
 .filters-sidebar-option {
-  margin: 5px 0;
+  margin: 10px 0;
   padding: 0 0 0 15px;
+}
+
+.filters-sidebar-checkbox {
+  border: 5px solid red;
 }
 
 .filters-button-section {

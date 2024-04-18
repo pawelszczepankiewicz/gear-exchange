@@ -4,6 +4,7 @@
       v-model="itemDescription"
     ></textarea>
     Cena <input v-model="price" type="number" name="price" id="price" />
+    <LocationInput @place-changed="placeChanged" />
     <div
       class="filters-container"
       v-for="(filter, index) in filters"
@@ -44,16 +45,27 @@ const itemFiltersData = ref({} as ItemData);
 const itemTitle = ref();
 const itemDescription = ref();
 const price = ref();
+const address = ref();
+const transFilter = ref([]);
+
+const placeChanged = (place) => {
+  address.value = {
+    address: place.address_components,
+    lat: place.geometry.location.lat(),
+    lng: place.geometry.location.lng(),
+  };
+};
+
+watch(itemFiltersData.value, () => {
+  transFilter.value = Object.keys(itemFiltersData.value).map((key) => ({
+    name: key,
+    selected: itemFiltersData.value[key],
+  }));
+});
 
 const submitForm = async () => {
   const { $firestore } = useNuxtApp();
   const colRef = collection($firestore, 'guitars');
-
-  const transformedFilters = [itemFiltersData.value].map((obj) => {
-    const key = Object.keys(obj)[0]; // Get the key of the first (and only) property in the object
-    const value = obj[key]; // Get the value associated with that key
-    return { name: key, selected: value }; // Return a new object with the desired structure
-  });
 
   // TEMP for adding sample products
   // const products = useState('products');
@@ -62,7 +74,7 @@ const submitForm = async () => {
   // });
 
   await addDoc(colRef, {
-    filters: transformedFilters,
+    filters: transFilter.value,
     name: itemTitle.value,
     description: itemDescription.value,
     price: {
@@ -70,6 +82,8 @@ const submitForm = async () => {
       currency: 'PLN',
     },
     userId: user.value.uid,
+    location: address.value,
+    createdAt: Date.now(),
   });
 
   // const data = await $fetch('/api/hello');
