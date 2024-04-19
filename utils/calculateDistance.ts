@@ -18,16 +18,6 @@ export default function calculateDistance(
   return distance.toFixed(2) + ' km';
 }
 
-function deg2rad(deg) {
+function deg2rad(deg: number) {
   return deg * (Math.PI / 180);
 }
-
-// Example coordinates (latitude and longitude) for two points
-// const lat1 = 52.520008; // Latitude of Point 1
-// const lon1 = 13.404954; // Longitude of Point 1
-// const lat2 = 51.507351; // Latitude of Point 2
-// const lon2 = -0.127758; // Longitude of Point 2
-
-// Calculate the distance between the two points
-// const distance = calculateDistance(lat1, lon1, lat2, lon2);
-// console.log('Distance:', distance.toFixed(2), 'km');

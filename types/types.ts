@@ -15,3 +15,8 @@ interface SelectedFilter {
   name: string;
   selected: string;
 }
+
+interface User {
+  uid: string;
+  email: string;
+}

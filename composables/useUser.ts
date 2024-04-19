@@ -1,20 +1,19 @@
-import { onAuthStateChanged } from "firebase/auth"
+import { onAuthStateChanged } from 'firebase/auth';
 
 export default function useUser() {
-    const { $auth } = useNuxtApp()
+  const { $auth } = useNuxtApp();
 
-    const user = ref(null)
-    const loading = ref(true)
+  const user = ref<User | null>(null);
+  const loading = ref(true);
 
-    if ($auth) {
-        user.value = $auth.currentUser
+  if ($auth) {
+    user.value = $auth.currentUser;
 
-        onAuthStateChanged($auth, (userData) => {
-            user.value = userData;
-            loading.value = false
-        })
+    onAuthStateChanged($auth, (userData: User) => {
+      user.value = userData;
+      loading.value = false;
+    });
+  }
 
-    }
-
-    return { user, loading }
+  return { user, loading };
 }

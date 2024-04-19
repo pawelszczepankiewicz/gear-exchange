@@ -5,12 +5,7 @@
 <script setup>
 import firebase from 'firebase/compat/app';
 
-const { $fbui, $auth } = useNuxtApp();
-
-const signoutUser = () => {
-  signOut($auth);
-  console.log('sign out');
-};
+const { $fbui } = useNuxtApp();
 
 onMounted(() => {
   $fbui.start('#firebaseui-auth-container', {

@@ -60,7 +60,7 @@ const { label } = props;
 }
 
 .panel-open {
-  max-height: 1000px;
+  max-height: 2000px;
   transition: max-height 0.3s ease-in-out;
 }
 </style>

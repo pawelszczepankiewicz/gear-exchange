@@ -1,8 +1,9 @@
 <template>
   <div :class="['account-sidebar', { 'account-hidden': accoutSidebarHidden }]">
     <div class="account-sidebar-items">
-      <h2>Moje konto</h2>
-      <p v-if="user">{{ user.email }}</p>
+      <h2 class="account-title">Moje konto</h2>
+      <p class="hide-icon" @click="hideAccountSidebar"></p>
+      <p class="user-email" v-if="user">{{ user.email }}</p>
       <Modal v-if="user" button-text="Dodaj ofertę" title="Dodaj ofertę">
         <AddItemForm />
       </Modal>
@@ -13,19 +14,29 @@
       </div>
       <div class="account-auth">
         <SigninLogin v-if="!user" />
-        <Logout v-if="user" />
       </div>
+      <Logout v-if="user" />
     </div>
   </div>
 </template>
 
-<script setup lang="ts">
-const accoutSidebarHidden = useState('accoutSidebarHidden');
-
+<script setup lang="ts" scoped>
 const { user } = useUser();
+
+const accoutSidebarHidden = useState('accoutSidebarHidden', () => true);
+
+const hideAccountSidebar = () => {
+  accoutSidebarHidden.value = true;
+};
+
+onMounted(() => {
+  if (window.innerWidth > 1300) {
+    accoutSidebarHidden.value = false;
+  }
+});
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .account-sidebar {
   position: fixed;
   border-top-left-radius: 25px;
@@ -48,6 +59,24 @@ const { user } = useUser();
   }
 }
 
+.account-title {
+  margin-bottom: 5px;
+}
+
+.hide-icon {
+  position: absolute;
+  top: 3px;
+  left: 10px;
+  background-image: url('@/assets/icons/angle-circle-right-icon.svg');
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.user-email {
+  margin: 0 0 20px 0;
+}
+
 .account-hidden {
   transform: translateX(100%);
 }
@@ -60,7 +89,6 @@ const { user } = useUser();
 }
 
 .account-auth {
-  margin-top: auto;
-  margin-bottom: 100px;
+  margin: auto 0;
 }
 </style>

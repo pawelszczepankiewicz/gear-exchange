@@ -22,19 +22,7 @@
 
 <script setup lang="ts">
 import { doc, updateDoc, deleteDoc } from 'firebase/firestore';
-const { $firestore } = useNuxtApp();
-
-const editProduct = async (product) => {
-  const colRef = doc($firestore, 'guitars', product.id);
-  await updateDoc(colRef, {
-    name: 'Updated name',
-  });
-  console.log('EDIT');
-};
-const deleteProduct = async (product) => {
-  await deleteDoc(doc($firestore, 'guitars', product.id));
-  console.log('DELETE', product);
-};
+import { getStorage, ref, deleteObject } from 'firebase/storage';
 
 const props = defineProps({
   seed: {
@@ -46,6 +34,32 @@ const props = defineProps({
     required: true,
   },
 });
+
+const { $firestore } = useNuxtApp();
+const storage = getStorage();
+
+const editProduct = async (product) => {
+  const colRef = doc($firestore, 'guitars', product.id);
+  await updateDoc(colRef, {
+    name: 'Updated name',
+  });
+  console.log('EDIT');
+};
+const deleteProduct = async (product) => {
+  await deleteDoc(doc($firestore, 'guitars', product.id));
+
+  // Deleta alos the pictures
+  // // Create a reference to the file to delete
+  // const desertRef = ref(storage, 'images/desert.jpg');
+  // // Delete the file
+  // deleteObject(desertRef).then(() => {
+  //   // File deleted successfully
+  // }).catch((error) => {
+  //   // Uh-oh, an error occurred!
+  // });
+
+  console.log('DELETE', product);
+};
 </script>
 
 <style>
@@ -55,7 +69,7 @@ const props = defineProps({
   color: var(--dark-color);
   padding: 10px;
   margin: 10px;
-  border-radius: 25px;
+  border-radius: 10px;
   -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);

@@ -11,13 +11,21 @@ export default defineNuxtConfig({
       },
     },
   },
+  nitro: {
+    firebase: {
+      gen: 2,
+    },
+  },
   runtimeConfig: {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    messagingSenderId: '',
-    appId: '',
+    public: {
+      apiKey: 'AIzaSyCCdUlNEIxsYnFXSWtuO648PdPZhHhG3Uc',
+      authDomain: 'gearexchange-66033.firebaseapp.com',
+      projectId: 'gearexchange-66033',
+      storageBucket: 'gearexchange-66033.appspot.com',
+      messagingSenderId: '494236881471',
+      appId: '1:494236881471:web:13b6b494fb1a718e671e8a',
+      googleMapsApiKey: 'AIzaSyABrSKzOm-kXRNeUE7M9tftulDW6QFQwJI',
+    },
   },
   app: {
     head: {
@@ -40,4 +48,5 @@ export default defineNuxtConfig({
       ],
     },
   },
+  modules: ['nuxt-swiper'],
 });

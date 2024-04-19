@@ -24,6 +24,7 @@ const q = query(
 
 try {
   const querySnapshot = await getDocs(q);
+
   let docs = [];
   querySnapshot.docs.forEach((doc) => {
     // doc.data() is never undefined for query doc snapshots
@@ -39,5 +40,7 @@ try {
 .my-items-wrapper {
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  max-height: calc(100vh - 350px);
 }
 </style>

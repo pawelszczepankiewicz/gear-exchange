@@ -1,13 +1,13 @@
 <template>
   <div>
-    <button class="modal-button" @click="openAddItemModal">
+    <button class="modal-button" @click="togglenAddItemModal">
       <h3>{{ buttonText }}</h3>
     </button>
     <Teleport to="body">
-      <div v-if="addItemModalState" class="backdrop"></div>
-      <div v-if="addItemModalState" class="modal">
+      <div v-if="addItemModalVisible" class="backdrop"></div>
+      <div v-if="addItemModalVisible" class="modal">
         <h3 class="modal-title">{{ title }}</h3>
-        <CloseButton class="close-button" @click="closeAddItemModal" />
+        <CloseButton class="close-button" @click="togglenAddItemModal" />
         <slot></slot>
       </div>
     </Teleport>
@@ -20,7 +20,11 @@ defineProps<{
   buttonText: string;
 }>();
 
-const { addItemModalState, openAddItemModal, closeAddItemModal } = useUiState();
+const togglenAddItemModal = () => {
+  addItemModalVisible.value = !addItemModalVisible.value;
+};
+
+const addItemModalVisible = useState('addItemModalVisible', () => false);
 </script>
 
 <style lang="scss" scoped>
@@ -54,10 +58,12 @@ const { addItemModalState, openAddItemModal, closeAddItemModal } = useUiState();
   top: 10px;
   left: 10px;
   right: 10px;
-  max-width: 1000px;
-  background-color: var(--light-color);
+  max-width: 1300px;
+  max-height: calc(100vh - 50px);
+  background-color: white;
   padding: 10px;
   border-radius: 10px;
+  overflow-y: auto;
 
   @include for-desktop() {
     top: 50%;
@@ -73,7 +79,7 @@ const { addItemModalState, openAddItemModal, closeAddItemModal } = useUiState();
 
 .close-button {
   position: absolute;
-  right: 10px;
-  top: 10px;
+  right: 20px;
+  top: 0;
 }
 </style>

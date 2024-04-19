@@ -1,15 +1,46 @@
 <template>
   <form class="filters-form" @submit.prevent="submitForm">
-    Tytuł<input v-model="itemTitle" type="text" /> Opis<textarea
-      v-model="itemDescription"
-    ></textarea>
-    Cena <input v-model="price" type="number" name="price" id="price" />
-    <LocationInput @place-changed="placeChanged" />
-    <div
-      class="filters-container"
-      v-for="(filter, index) in filters"
-      :key="index"
+    <div class="product-name">
+      <h5>Tytuł</h5>
+      <input class="main-input" v-model="itemTitle" type="text" />
+    </div>
+    <div class="product-price-select">
+      <h5>Cena</h5>
+      <input
+        class="main-input"
+        v-model="price"
+        type="number"
+        name="price"
+        id="price"
+      />
+    </div>
+    <div class="product-description-add">
+      <label for="product-description">
+        <h5>Opis</h5>
+      </label>
+      <textarea
+        class="description-input"
+        v-model="itemDescription"
+        name="product-description"
+      ></textarea>
+    </div>
+    <div class="location-input">
+      <h5>Lokalizacja</h5>
+      <LocationInput
+        class="main-input location-input"
+        @place-changed="placeChanged"
+      />
+    </div>
+    <InfoText>Tylko miejscowość będzie wyświetlane na ogłoszeniu</InfoText>
+    <div class="images-add-section">
+      <h5>Dodaj zdjęcia</h5>
+      <AddImage class="add-image" @images-uploaded="setImages" />
+    </div>
+    <InfoText
+      >Uzupełnij tylko filtry, które dotyczą Twojej gitary. Im więcej informacji
+      dodasz tym łatwiej będzie ją znaleźć.</InfoText
     >
+    <div class="filters-container" v-for="filter in filters" :key="filter.id">
       <label :for="filter.name">
         <h5 class="filter-label">{{ filter.label }}</h5>
       </label>
@@ -24,7 +55,11 @@
         </option>
       </select>
     </div>
-    <button class="submit-button" type="submit">Submit</button>
+    <div class="owners-name">
+      <h5>Imię na ogłoszeniu</h5>
+      <input class="main-input" v-model="ownersName" type="text" />
+    </div>
+    <button class="submit-button" type="submit">Dodaj</button>
   </form>
 </template>
 
@@ -38,14 +73,13 @@ import {
 } from 'firebase/firestore';
 
 const { user } = useUser();
-console.log(user);
-
 const filters = useState<Filter[]>('filters');
 const itemFiltersData = ref({} as ItemData);
 const itemTitle = ref();
 const itemDescription = ref();
 const price = ref();
 const address = ref();
+const ownersName = ref();
 const transFilter = ref([]);
 
 const placeChanged = (place) => {
@@ -54,6 +88,11 @@ const placeChanged = (place) => {
     lat: place.geometry.location.lat(),
     lng: place.geometry.location.lng(),
   };
+};
+
+const images = ref([]);
+const setImages = (uploadedImages) => {
+  images.value = uploadedImages;
 };
 
 watch(itemFiltersData.value, () => {
@@ -73,6 +112,8 @@ const submitForm = async () => {
   //   await addDoc(colRef, product);
   // });
 
+  const imageUrls = images.value.map((image) => image.url);
+
   await addDoc(colRef, {
     filters: transFilter.value,
     name: itemTitle.value,
@@ -84,18 +125,62 @@ const submitForm = async () => {
     userId: user.value.uid,
     location: address.value,
     createdAt: Date.now(),
+    images: imageUrls,
+    owner: {
+      name: ownersName,
+    },
   });
 
   // const data = await $fetch('/api/hello');
   // console.log(data);
+
+  //resetFrom()
+  const addItemModalVisible = useState('addItemModalVisible');
+  addItemModalVisible.value = false;
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
+h5 {
+  margin: 10px 0 10px 0;
+}
+
 .filters-form {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  padding: 10px;
+}
+
+.product-name,
+.owners-name {
+  flex-grow: 1;
+}
+
+.product-price-select {
+  flex-grow: 1;
+}
+
+.product-description-add {
+  flex-basis: 100%;
+}
+
+.images-add-section {
+  flex-basis: 100%;
+}
+
+.main-input {
+  @include input-primary;
+  width: 94%;
+}
+
+.location-input {
+  width: 98.5%;
+}
+
+.description-input {
+  @include input-primary;
+  width: 97%;
 }
 
 .filter-label {
@@ -108,22 +193,10 @@ const submitForm = async () => {
 }
 
 .option-select {
-  padding: 7px;
-  border-radius: 6px;
-  font-size: 16px;
-  background: white;
-  border: 2px solid transparent;
+  @include input-primary;
+
   height: 36px;
   width: 100%;
-  box-shadow:
-    0 0 0 1px #dddddd,
-    0 2px 4px 0 rgb(0 0 0 / 7%),
-    0 1px 1.5px 0 rgb(0 0 0 / 5%);
-
-  &:focus {
-    border: 1px solid var(--accent-color);
-    border-radius: 4px;
-  }
 }
 
 .submit-button {

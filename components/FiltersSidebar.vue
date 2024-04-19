@@ -1,7 +1,7 @@
 <template>
   <div :class="['sidebar', { 'filters-hidden': sidebarHidden }]">
     <div class="filters-sidebar-title">
-      <h2>Filters</h2>
+      <h2>Filtry</h2>
       <p class="hide-icon" @click="hideFilersSidebar"></p>
     </div>
     <LocationInput class="filter-location" @place-changed="placeChanged" />
@@ -28,8 +28,8 @@
 <script setup lang="ts">
 import { collection, getDocs, addDoc } from 'firebase/firestore';
 const currentLocation = ref();
+const sidebarHidden = useState('filtersSidebarHidden', () => true);
 
-const sidebarHidden = useState('filtersSidebarHidden');
 const hideFilersSidebar = () => {
   sidebarHidden.value = !sidebarHidden.value;
 };
@@ -38,6 +38,9 @@ const filters = ref([]);
 onMounted(async () => {
   const { documents } = await useCollection('filters');
   filters.value = documents.value;
+  if (window.innerWidth > 1300) {
+    sidebarHidden.value = false;
+  }
 
   // TEMP for adding sample products
   //const filters = useState<Filter[]>('filters');
@@ -53,8 +56,15 @@ const placeChanged = (place) => {
     lat: place.geometry.location.lat(),
     lng: place.geometry.location.lng(),
   };
+  console.log('jhghjgjh');
 
-  useState('location', () => currentLocation.value);
+  const previousLocation = useState('location');
+
+  if (previousLocation.value) {
+    previousLocation.value = currentLocation.value;
+  } else {
+    useState('location', () => currentLocation.value);
+  }
 };
 
 const selectedFilters = useState(
@@ -93,6 +103,7 @@ const onSelectedFilters = (
   inset: 0 auto 0 0;
   background-color: white;
   width: 100%;
+  padding-bottom: 60px;
   overflow: auto;
   -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);

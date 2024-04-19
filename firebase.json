@@ -1,0 +1,17 @@
+{
+  "functions": { "source": ".output/server" },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "site": "gearexchange-66033",
+    "public": ".output/public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "cleanUrls": true,
+    "rewrites": [{ "source": "**", "function": "server" }]
+  },
+  "storage": {
+    "rules": "storage.rules"
+  }
+}

@@ -2,30 +2,45 @@
   <div class="filters-button-section">
     <button class="menu-button-filters" @click="toggleFilersSidebar">
       <p class="menu-button-filters-icon"></p>
-      Filters
+      <p class="menu-button-text">Filtruj</p>
     </button>
-    <button class="menu-button-add" @click="openAddItemModal">
+    <button v-if="user" class="menu-button-add" @click="toggleAddItemModal">
       <p class="menu-button-add-icon"></p>
-      Dodaj
+      <p class="menu-button-text">Dodaj</p>
     </button>
     <button class="menu-button-account" @click="toggleAccountSidebar">
       <p class="menu-button-account-icon"></p>
-      Konto
+      <p class="menu-button-text">Konto</p>
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
-const { addItemModalState, openAddItemModal, closeAddItemModal } = useUiState();
+const { user } = useUser();
 
-const sidebarHidden = useState('filtersSidebarHidden');
+const filtersSidebarHidden = useState('filtersSidebarHidden');
 const toggleFilersSidebar = () => {
-  sidebarHidden.value = !sidebarHidden.value;
+  filtersSidebarHidden.value = !filtersSidebarHidden.value;
+  if (!accoutSidebarHidden.value && window.innerWidth < 700) {
+    accoutSidebarHidden.value = true;
+  }
 };
 
-const accoutSidebarHidden = useState('accoutSidebarHidden', () => false);
+const addItemModalVisible = useState('addItemModalVisible');
+const toggleAddItemModal = () => {
+  addItemModalVisible.value = !addItemModalVisible.value;
+  if (window.innerWidth < 700) {
+    accoutSidebarHidden.value = true;
+    filtersSidebarHidden.value = true;
+  }
+};
+
+const accoutSidebarHidden = useState('accoutSidebarHidden');
 const toggleAccountSidebar = () => {
   accoutSidebarHidden.value = !accoutSidebarHidden.value;
+  if (!filtersSidebarHidden.value && window.innerWidth < 700) {
+    filtersSidebarHidden.value = true;
+  }
 };
 </script>
 
@@ -36,17 +51,18 @@ const toggleAccountSidebar = () => {
   justify-content: space-around;
   background-color: white;
   padding: 5px;
-  -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
-  -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
-  box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
+  -webkit-box-shadow: 3px 6px 19px -5px rgba(66, 68, 90, 1);
+  -moz-box-shadow: 3px 6px 19px -5px rgba(66, 68, 90, 1);
+  box-shadow: 3px 6px 19px -5px rgba(66, 68, 90, 1);
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
 }
 
 .menu-button {
   &-filters {
     @include button-primary;
     display: flex;
+    flex-grow: 1;
     align-items: center;
     padding: 10px 15px;
 
@@ -55,13 +71,15 @@ const toggleAccountSidebar = () => {
       width: 25px;
       height: 25px;
       cursor: pointer;
-      margin: 0 10px 0 0;
+      margin: 0 10px 0 auto;
     }
   }
 
   &-add {
     @include button-primary;
     display: flex;
+
+    flex-grow: 1;
     align-items: center;
     padding: 10px 15px;
 
@@ -70,13 +88,14 @@ const toggleAccountSidebar = () => {
       width: 25px;
       height: 25px;
       cursor: pointer;
-      margin: 0 10px 0 0;
+      margin: 0 10px 0 auto;
     }
   }
 
   &-account {
     @include button-primary;
     display: flex;
+    flex-grow: 1;
     align-items: center;
     padding: 10px 15px;
 
@@ -86,8 +105,12 @@ const toggleAccountSidebar = () => {
       width: 25px;
       height: 25px;
       cursor: pointer;
-      margin: 0 10px 0 0;
+      margin: 0 10px 0 auto;
     }
   }
+}
+
+.menu-button-text {
+  margin: 0 auto 0 0;
 }
 </style>
