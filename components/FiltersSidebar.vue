@@ -6,7 +6,11 @@
     </div>
     <LocationInput class="filter-location" @place-changed="placeChanged" />
     <div class="sidebar-filters" v-for="filter in filters" :key="filter.name">
-      <Accordion :label="filter.label">
+      <Accordion
+        :label="filter.label"
+        :counter="getSelectedFiltersCount(filter)"
+        :is-active="filter.sortOrder == 1"
+      >
         <p
           class="filters-sidebar-option"
           v-for="option in filter.options"
@@ -19,6 +23,7 @@
             @change="onSelectedFilters($event, filter.name, option.name)"
           />
           {{ option.label }}
+          <span class="filters-counter">({{ option.count ?? 0 }})</span>
         </p>
       </Accordion>
     </div>
@@ -34,10 +39,9 @@ const hideFilersSidebar = () => {
   sidebarHidden.value = !sidebarHidden.value;
 };
 
-const filters = ref([]);
+const filters = useState('filters');
+
 onMounted(async () => {
-  const { documents } = await useCollection('filters');
-  filters.value = documents.value;
   if (window.innerWidth > 1300) {
     sidebarHidden.value = false;
   }
@@ -56,7 +60,6 @@ const placeChanged = (place) => {
     lat: place.geometry.location.lat(),
     lng: place.geometry.location.lng(),
   };
-  console.log('jhghjgjh');
 
   const previousLocation = useState('location');
 
@@ -93,6 +96,11 @@ const onSelectedFilters = (
     }
   }
 };
+
+const getSelectedFiltersCount = (filter) => {
+  const selFil = selectedFilters.value.filter((fil) => fil.name == filter.name);
+  return selFil.length;
+};
 </script>
 
 <style lang="scss">
@@ -109,6 +117,7 @@ const onSelectedFilters = (
   -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   transition: 0.3s cubic-bezier(0.36, -0.01, 0, 0.77);
+  z-index: 3;
 
   @include for-tablet() {
     width: 350px;
@@ -120,7 +129,6 @@ const onSelectedFilters = (
 }
 
 .filters-hidden {
-  //display: none;
   transform: translateX(-100%);
 }
 
@@ -158,6 +166,12 @@ const onSelectedFilters = (
 
 .filters-sidebar-checkbox {
   border: 5px solid red;
+}
+
+.filters-counter {
+  font-style: italic;
+  color: var(--medium-grey);
+  font-size: 14px;
 }
 
 .filters-button-section {

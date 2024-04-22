@@ -2,7 +2,7 @@
   <input
     type="text"
     id="autocomplete"
-    placeholder="Wpisz miejsce..."
+    placeholder="Wprowadź ulicę i miejscowość..."
     ref="streeRef"
     @input="logLoc"
     required

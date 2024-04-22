@@ -56,6 +56,7 @@ const toggleAccountSidebar = () => {
   box-shadow: 3px 6px 19px -5px rgba(66, 68, 90, 1);
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
+  z-index: 5;
 }
 
 .menu-button {

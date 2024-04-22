@@ -1,11 +1,22 @@
 <template>
   <button
-    :class="['accordion', { 'accordion-active': !accordionHidden }]"
+    :class="[
+      'accordion',
+      { 'accordion-active': isActive ? accordionHidden : !accordionHidden },
+    ]"
     @click="toggleAccordion"
   >
-    <h3>{{ label }}</h3>
+    <h3 class="fil-label">
+      {{ label }}
+    </h3>
+    <span v-if="counter" class="fil-counter"> ({{ counter }})</span>
   </button>
-  <div :class="['panel', { 'panel-open': !accordionHidden }]">
+  <div
+    :class="[
+      'panel',
+      { 'panel-open': isActive ? accordionHidden : !accordionHidden },
+    ]"
+  >
     <slot></slot>
   </div>
 </template>
@@ -17,6 +28,13 @@ const props = defineProps({
   label: {
     type: String,
     required: true,
+  },
+  counter: {
+    type: Number,
+  },
+  isActive: {
+    type: Boolean,
+    default: false,
   },
 });
 
@@ -62,5 +80,16 @@ const { label } = props;
 .panel-open {
   max-height: 2000px;
   transition: max-height 0.3s ease-in-out;
+}
+
+.fil-label {
+  display: inline-block;
+}
+
+.fil-counter {
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--medium-grey);
 }
 </style>

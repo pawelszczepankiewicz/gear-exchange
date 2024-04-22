@@ -2,7 +2,7 @@
   <form class="filters-form" @submit.prevent="submitForm">
     <div class="product-name">
       <h5>Tytuł</h5>
-      <input class="main-input" v-model="itemTitle" type="text" />
+      <input class="main-input" v-model="itemTitle" type="text" required />
     </div>
     <div class="product-price-select">
       <h5>Cena</h5>
@@ -12,6 +12,7 @@
         type="number"
         name="price"
         id="price"
+        required
       />
     </div>
     <div class="product-description-add">
@@ -31,7 +32,7 @@
         @place-changed="placeChanged"
       />
     </div>
-    <InfoText>Tylko miejscowość będzie wyświetlane na ogłoszeniu</InfoText>
+    <InfoText>Tylko miejscowość będzie wyświetlana na ogłoszeniu</InfoText>
     <div class="images-add-section">
       <h5>Dodaj zdjęcia</h5>
       <AddImage class="add-image" @images-uploaded="setImages" />
@@ -57,7 +58,16 @@
     </div>
     <div class="owners-name">
       <h5>Imię na ogłoszeniu</h5>
-      <input class="main-input" v-model="ownersName" type="text" />
+      <input class="main-input" v-model="ownersName" type="text" required />
+    </div>
+    <div class="owners-name">
+      <h5>Telefon</h5>
+      <input
+        class="main-input"
+        v-model="ownersNumber"
+        type="tel"
+        pattern="[0-9]{3}[0-9]{3}[0-9]{3}"
+      />
     </div>
     <button class="submit-button" type="submit">Dodaj</button>
   </form>
@@ -80,6 +90,7 @@ const itemDescription = ref();
 const price = ref();
 const address = ref();
 const ownersName = ref();
+const ownersNumber = ref();
 const transFilter = ref([]);
 
 const placeChanged = (place) => {
@@ -103,6 +114,8 @@ watch(itemFiltersData.value, () => {
 });
 
 const submitForm = async () => {
+  if (!user) return;
+
   const { $firestore } = useNuxtApp();
   const colRef = collection($firestore, 'guitars');
 
@@ -117,7 +130,7 @@ const submitForm = async () => {
   await addDoc(colRef, {
     filters: transFilter.value,
     name: itemTitle.value,
-    description: itemDescription.value,
+    description: itemDescription.value || '',
     price: {
       amount: price.value,
       currency: 'PLN',
@@ -127,7 +140,8 @@ const submitForm = async () => {
     createdAt: Date.now(),
     images: imageUrls,
     owner: {
-      name: ownersName,
+      name: ownersName.value,
+      number: ownersNumber.value,
     },
   });
 
@@ -171,7 +185,6 @@ h5 {
 
 .main-input {
   @include input-primary;
-  width: 94%;
 }
 
 .location-input {

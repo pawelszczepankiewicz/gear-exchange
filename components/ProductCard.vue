@@ -1,14 +1,21 @@
 <template>
   <div class="product-card">
     <div class="image-wrapper">
-      <SwiperComponent :images="product.images" />
+      <!-- <SwiperComponent :images="product.images" /> -->
       <img
+        v-if="!product.images?.[0]"
         class="product-image"
-        :src="
-          product.images
-            ? product.images[0]
-            : `https://picsum.photos/seed/${seed + 1}/500`
-        "
+        src="/assets/stock-guitar.jpg"
+        :alt="product.name"
+      />
+      <ImagesCarousel
+        v-else-if="product.images.length > 1"
+        :images-urls="product.images"
+      />
+      <img
+        v-else
+        class="product-image"
+        :src="product.images[0]"
         :alt="product.name"
       />
     </div>
@@ -28,7 +35,7 @@
       <div class="additional-data">
         <div class="product-owner">
           <p class="icon icon-owner"></p>
-          Użytkownik: {{ product.userName ?? 'Anonim' }}
+          Użytkownik: {{ product.owner?.name ?? 'Anonim' }}
         </div>
         <div class="product-city">
           <p class="icon icon-city"></p>
@@ -40,8 +47,14 @@
         </div>
         <div class="product-distance">
           <p class="icon icon-distance"></p>
-          Odlełość: {{ getLocation }}
+          Odlełość:<span class="product-distance-text">{{ getLocation }}</span>
         </div>
+      </div>
+      <div class="contact-button-wrapper">
+        <button @click="showNumber = true" class="contact-button">
+          <span v-if="!showNumber">Zadzwoń / SMS</span
+          ><span v-else>{{ product.owner?.number }}</span>
+        </button>
       </div>
     </div>
   </div>
@@ -58,6 +71,8 @@ const props = defineProps({
     required: true,
   },
 });
+
+const showNumber = ref(false);
 
 const filters = useState('filters');
 const location = useState('location');
@@ -133,12 +148,15 @@ const getCreatedDate = (product) => {
 }
 
 .product-image {
-  max-width: 100%;
+  width: 100%;
+  height: 400px;
   border-radius: 25px;
+  object-fit: cover;
 }
 
 .product-price {
   display: inline-block;
+  flex-shrink: 100%;
   border: 2px solid var(--dark-color);
   border-radius: 10px;
   padding: 5px 10px;
@@ -154,7 +172,7 @@ const getCreatedDate = (product) => {
 }
 
 .product-description {
-  padding: 20px;
+  padding: 5px;
 }
 
 .product-filters {
@@ -166,7 +184,7 @@ const getCreatedDate = (product) => {
 }
 
 .product-filters-items {
-  border: 1px solid var(--dark-color);
+  border: 1px solid var(--medium-grey);
   border-radius: 10px;
   padding: 5px;
   font-size: 12px;
@@ -176,6 +194,7 @@ const getCreatedDate = (product) => {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  margin-bottom: 15px;
 }
 
 .product-city,
@@ -186,6 +205,12 @@ const getCreatedDate = (product) => {
   display: flex;
   gap: 10px;
   align-items: center;
+}
+
+.product-distance-text {
+  color: var(--medium-grey);
+  font-style: italic;
+  margin-left: -5px;
 }
 
 .icon {
@@ -207,5 +232,16 @@ const getCreatedDate = (product) => {
   &-distance {
     background-image: url('@/assets/icons/road-route-map-icon.svg');
   }
+}
+
+.contact-button {
+  &-wrapper {
+    text-align: center;
+    margin: auto 0 0 0;
+  }
+
+  @include button-primary;
+  padding: 10px 15px;
+  width: 100%;
 }
 </style>

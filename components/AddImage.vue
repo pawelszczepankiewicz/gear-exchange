@@ -106,6 +106,8 @@ const handleFileUpload = async (event: Event) => {
 
 .added-image {
   border-radius: 10px;
+  margin-right: 10px;
+  object-fit: cover;
 }
 
 .custom-label {

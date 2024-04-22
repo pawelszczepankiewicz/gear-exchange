@@ -49,6 +49,7 @@ onMounted(() => {
   -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   transition: 0.3s cubic-bezier(0.36, -0.01, 0, 0.77);
+  z-index: 4;
 
   @include for-tablet() {
     width: 350px;
