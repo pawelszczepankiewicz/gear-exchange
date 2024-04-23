@@ -2,7 +2,13 @@
   <form class="filters-form" @submit.prevent="submitForm">
     <div class="product-name">
       <h5>Tytuł</h5>
-      <input class="main-input" v-model="itemTitle" type="text" required />
+      <input
+        class="main-input"
+        v-model="itemTitle"
+        type="text"
+        maxlength="100"
+        required
+      />
     </div>
     <div class="product-price-select">
       <h5>Cena</h5>
@@ -13,6 +19,7 @@
         name="price"
         id="price"
         required
+        :max="100000"
       />
     </div>
     <div class="product-description-add">
@@ -23,6 +30,7 @@
         class="description-input"
         v-model="itemDescription"
         name="product-description"
+        maxlength="1000"
       ></textarea>
     </div>
     <div class="location-input">
@@ -56,19 +64,23 @@
         </option>
       </select>
     </div>
-    <div class="owners-name">
-      <h5>Imię na ogłoszeniu</h5>
-      <input class="main-input" v-model="ownersName" type="text" required />
+    <div class="owners-details">
+      <div class="owners-name">
+        <h5>Imię na ogłoszeniu</h5>
+        <input class="main-input" v-model="ownersName" type="text" required />
+      </div>
+      <div class="owners-name">
+        <h5>Telefon</h5>
+        <input
+          class="main-input"
+          v-model="ownersNumber"
+          type="tel"
+          pattern="[0-9]{3}[0-9]{3}[0-9]{3}"
+          required
+        />
+      </div>
     </div>
-    <div class="owners-name">
-      <h5>Telefon</h5>
-      <input
-        class="main-input"
-        v-model="ownersNumber"
-        type="tel"
-        pattern="[0-9]{3}[0-9]{3}[0-9]{3}"
-      />
-    </div>
+
     <button class="submit-button" type="submit">Dodaj</button>
   </form>
 </template>
@@ -125,12 +137,14 @@ const submitForm = async () => {
   //   await addDoc(colRef, product);
   // });
 
-  const imageUrls = images.value.map((image) => image.url);
+  const imageUrls = images.value.map((image) => {
+    return { url: image.url, path: `images/${user.value.uid}/${image.name}` };
+  });
 
   await addDoc(colRef, {
     filters: transFilter.value,
-    name: itemTitle.value,
-    description: itemDescription.value || '',
+    name: itemTitle.value.slice(0, 150),
+    description: itemDescription.value?.slice(0, 1500) || '',
     price: {
       amount: price.value,
       currency: 'PLN',
@@ -169,6 +183,10 @@ h5 {
 .product-name,
 .owners-name {
   flex-grow: 1;
+}
+
+.owners-details {
+  flex-basis: 100%;
 }
 
 .product-price-select {

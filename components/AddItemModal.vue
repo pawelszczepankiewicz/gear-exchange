@@ -34,9 +34,9 @@ const addItemModalVisible = useState('addItemModalVisible', () => false);
   border: 1px solid var(--light-dark-color);
   border-radius: 10px;
   cursor: pointer;
-  margin: 5px;
+  margin: 5px 0;
   padding: 0 18px;
-  width: 95%;
+  width: 100%;
   text-align: left;
 }
 

@@ -134,6 +134,7 @@ const getSelectedFiltersCount = (filter) => {
 
 .sidebar-filters {
   text-align: center;
+  padding: 0 10px;
 }
 
 .hide-icon {

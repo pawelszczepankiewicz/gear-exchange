@@ -3,7 +3,7 @@
     <div class="image-wrapper">
       <!-- <SwiperComponent :images="product.images" /> -->
       <img
-        v-if="!product.images?.[0]"
+        v-if="!product.images?.[0]?.url"
         class="product-image"
         src="/assets/stock-guitar.jpg"
         :alt="product.name"
@@ -15,7 +15,7 @@
       <img
         v-else
         class="product-image"
-        :src="product.images[0]"
+        :src="product.images[0].url"
         :alt="product.name"
       />
     </div>
@@ -25,12 +25,27 @@
         {{ product.price.amount + getCurrency(product.price.currency) }}
       </div>
       <div class="product-specs">
-        {{ product.description }}
-        <ul class="product-filters">
-          <li class="product-filters-items" v-for="filter in product.filters">
-            {{ getFilterName(filter) }}
-          </li>
-        </ul>
+        <p v-if="!descriptionExpanded">
+          {{ shortDescription
+          }}<span
+            class="product-specs-more"
+            @click="descriptionExpanded = true"
+          >
+            więcej
+          </span>
+        </p>
+        <p v-else="descriptionExpanded">{{ product.description }}</p>
+        <Accordion
+          class="product-filters-accordion"
+          label="Zobacz filtry"
+          :isTextCenter="true"
+        >
+          <ul class="product-filters">
+            <li class="product-filters-items" v-for="filter in product.filters">
+              {{ getFilterName(filter) }}
+            </li>
+          </ul>
+        </Accordion>
       </div>
       <div class="additional-data">
         <div class="product-owner">
@@ -73,6 +88,12 @@ const props = defineProps({
 });
 
 const showNumber = ref(false);
+const shortDescription = ref(props.product.description.slice(0, 100) + '...');
+const descriptionExpanded = ref(false);
+
+if (props.product.description.length < 100) {
+  descriptionExpanded.value = true;
+}
 
 const filters = useState('filters');
 const location = useState('location');
@@ -169,10 +190,23 @@ const getCreatedDate = (product) => {
   margin-bottom: 10px;
   font-size: 20px;
   font-weight: 600;
+  word-wrap: break-word;
+}
+
+.product-specs {
+  &-more {
+    font-style: italic;
+    color: var(--medium-grey);
+    text-decoration: underline;
+  }
 }
 
 .product-description {
   padding: 5px;
+}
+
+.product-filters-accordion {
+  margin-bottom: 15px;
 }
 
 .product-filters {
@@ -241,7 +275,7 @@ const getCreatedDate = (product) => {
   }
 
   @include button-primary;
-  padding: 10px 15px;
+  padding: 15px;
   width: 100%;
 }
 </style>

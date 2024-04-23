@@ -1,8 +1,8 @@
 <template>
   <div class="carousel">
     <div class="inner" ref="inner" :style="innerStyles">
-      <div class="card" v-for="url in imagesUrls" :key="url">
-        <img class="product-image" :src="url" />
+      <div class="card" v-for="image in imagesUrls" :key="image.url">
+        <img class="product-image" :src="image.url" />
       </div>
     </div>
     <button class="previous-button" @click="prev"></button>

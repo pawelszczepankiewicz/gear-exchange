@@ -2,27 +2,57 @@
   <div class="mini-product-card">
     <div class="mini-image-wrapper">
       <img
+        v-if="product.images?.[0]?.url"
         class="mini-product-image"
-        :src="`https://picsum.photos/seed/${seed + 1}/100`"
+        :src="product.images[0].url"
+        alt="Guitar"
+      />
+      <img
+        v-else
+        class="mini-product-image"
+        src="/assets/stock-guitar.jpg"
         alt="Guitar"
       />
     </div>
     <div class="mini-product-description">
-      <div class="mini-product-title">{{ product.name }}</div>
+      <div class="mini-product-title">{{ truncatedProductName }}</div>
       <div class="mini-product-price">
-        {{ product.price.amount + product.price.currency }}
+        {{ product.price.amount + getCurrency(product.price.currency) }}
       </div>
     </div>
     <div class="modify-product">
-      <p class="edit-product" @click="editProduct(product)"></p>
-      <p class="delete-product" @click="deleteProduct(product)"></p>
+      <p class="edit-product" @click="showEditModal = true"></p>
+      <BasicModal
+        v-if="showEditModal"
+        modal-title="Edytuj"
+        :show-buttons="false"
+        @cancel="closeEditModal"
+      >
+        <EditItemForm
+          :product="product"
+          @edit-complete="(data) => editProduct(data)"
+          @cancel="closeEditModal"
+        />
+        <div class="cancel-button-wrapper">
+          <button class="cancel-button" @click="closeEditModal">Anuluj</button>
+        </div>
+      </BasicModal>
+      <p class="delete-product" @click="confirmDelete"></p>
+      <BasicModal
+        v-if="showDeleteModal"
+        title="Usuń"
+        @confirm="deleteProduct(product)"
+        @cancel="closeDeleteModal"
+      >
+        Napewno chcesz usunąć ogłoszenie?
+      </BasicModal>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { doc, updateDoc, deleteDoc } from 'firebase/firestore';
-import { getStorage, ref, deleteObject } from 'firebase/storage';
+import { getStorage, ref as fbRef, deleteObject } from 'firebase/storage';
 
 const props = defineProps({
   seed: {
@@ -35,34 +65,58 @@ const props = defineProps({
   },
 });
 
-const { $firestore } = useNuxtApp();
-const storage = getStorage();
+const showDeleteModal = ref(false);
+const showEditModal = ref(false);
 
-const editProduct = async (product) => {
-  const colRef = doc($firestore, 'guitars', product.id);
-  await updateDoc(colRef, {
-    name: 'Updated name',
-  });
-  console.log('EDIT');
+const confirmDelete = () => {
+  showDeleteModal.value = true;
+};
+
+const closeDeleteModal = () => {
+  showDeleteModal.value = false;
+};
+
+const closeEditModal = () => {
+  showEditModal.value = false;
+};
+
+const truncatedProductName = ref(
+  props.product.name.length > 40
+    ? props.product.name.slice(0, 40) + '...'
+    : props.product.name
+);
+
+const { $firestore } = useNuxtApp();
+
+const editProduct = async (newProductData) => {
+  const colRef = doc($firestore, 'guitars', props.product.id);
+  await updateDoc(colRef, newProductData);
+  closeEditModal();
 };
 const deleteProduct = async (product) => {
   await deleteDoc(doc($firestore, 'guitars', product.id));
 
-  // Deleta alos the pictures
-  // // Create a reference to the file to delete
-  // const desertRef = ref(storage, 'images/desert.jpg');
-  // // Delete the file
-  // deleteObject(desertRef).then(() => {
-  //   // File deleted successfully
-  // }).catch((error) => {
-  //   // Uh-oh, an error occurred!
-  // });
+  const storage = getStorage();
 
-  console.log('DELETE', product);
+  product.images.forEach((image) => {
+    // Create a reference to the file to delete
+    const desertRef = fbRef(storage, image.path);
+
+    // Delete the file
+    deleteObject(desertRef)
+      .then(() => {
+        console.log('Deleted!');
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  });
+
+  closeDeleteModal();
 };
 </script>
 
-<style>
+<style lang="scss" scoped>
 .mini-product-card {
   position: relative;
   display: flex;
@@ -82,13 +136,17 @@ const deleteProduct = async (product) => {
 
 .mini-product-image {
   max-width: 100%;
+  width: 100px;
+  height: 100px;
   border-radius: 25%;
+  object-fit: cover;
 }
 
 .mini-product-title {
   font-size: 16px;
   font-weight: 600;
-  margin: 0 10px 5px 0;
+  word-wrap: break-word;
+  margin: 0 0 5px 0;
 }
 
 .mini-product-price {
@@ -105,20 +163,31 @@ const deleteProduct = async (product) => {
   position: absolute;
   display: flex;
   gap: 10px;
-  right: 20px;
+  right: 15px;
   bottom: 0;
   cursor: pointer;
 }
 
 .edit-product {
   background-image: url('@/assets/icons/edit-box-icon.svg');
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
+}
+
+.cancel-button {
+  &-wrapper {
+    width: 100%;
+    text-align: center;
+  }
+
+  @include button-primary;
+  padding: 10px 15px;
+  width: 96%;
 }
 
 .delete-product {
   background-image: url('@/assets/icons/close-square-line-icon.svg');
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
 }
 </style>

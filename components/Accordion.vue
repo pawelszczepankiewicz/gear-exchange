@@ -1,23 +1,26 @@
 <template>
-  <button
-    :class="[
-      'accordion',
-      { 'accordion-active': isActive ? accordionHidden : !accordionHidden },
-    ]"
-    @click="toggleAccordion"
-  >
-    <h3 class="fil-label">
-      {{ label }}
-    </h3>
-    <span v-if="counter" class="fil-counter"> ({{ counter }})</span>
-  </button>
-  <div
-    :class="[
-      'panel',
-      { 'panel-open': isActive ? accordionHidden : !accordionHidden },
-    ]"
-  >
-    <slot></slot>
+  <div>
+    <button
+      :class="[
+        'accordion',
+        { 'accordion-active': isActive ? accordionHidden : !accordionHidden },
+        { 'text-center': isTextCenter },
+      ]"
+      @click="toggleAccordion"
+    >
+      <h3 class="fil-label">
+        {{ label }}
+      </h3>
+      <span v-if="counter" class="fil-counter"> ({{ counter }})</span>
+    </button>
+    <div
+      :class="[
+        'panel',
+        { 'panel-open': isActive ? accordionHidden : !accordionHidden },
+      ]"
+    >
+      <slot></slot>
+    </div>
   </div>
 </template>
 
@@ -34,6 +37,9 @@ const props = defineProps({
   },
   isActive: {
     type: Boolean,
+    default: false,
+  },
+  isTextCenter: {
     default: false,
   },
 });
@@ -53,9 +59,8 @@ const { label } = props;
   color: var(--dark-color);
   border-radius: 10px;
   cursor: pointer;
-  margin: 5px;
   padding: 0 18px;
-  width: 95%;
+  width: 100%;
   text-align: left;
   border: 1px solid var(--light-dark-color);
 }
@@ -63,6 +68,10 @@ const { label } = props;
 .accordion-active,
 .accordion:hover {
   background-color: var(--light-color);
+}
+
+.text-center {
+  text-align: center;
 }
 
 .panel {

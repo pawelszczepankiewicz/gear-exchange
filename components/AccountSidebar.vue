@@ -1,12 +1,12 @@
 <template>
   <div :class="['account-sidebar', { 'account-hidden': accoutSidebarHidden }]">
-    <div class="account-sidebar-items">
+    <div v-if="!loading" class="account-sidebar-items">
       <h2 class="account-title">Moje konto</h2>
       <p class="hide-icon" @click="hideAccountSidebar"></p>
       <p class="user-email" v-if="user">{{ user.email }}</p>
-      <Modal v-if="user" button-text="Dodaj ofertę" title="Dodaj ofertę">
+      <AddItemModal v-if="user" button-text="Dodaj ofertę" title="Dodaj ofertę">
         <AddItemForm />
-      </Modal>
+      </AddItemModal>
       <div v-if="user" class="account-my-itmes">
         <Accordion label="Moje ogłoszenia">
           <AccountMyItems />
@@ -17,11 +17,12 @@
       </div>
       <Logout v-if="user" />
     </div>
+    <LoadSpinner v-else />
   </div>
 </template>
 
 <script setup lang="ts" scoped>
-const { user } = useUser();
+const { user, loading } = useUser();
 
 const accoutSidebarHidden = useState('accoutSidebarHidden', () => true);
 
@@ -86,7 +87,8 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   text-align: center;
-  height: 100%;
+  height: 97%;
+  padding: 10px;
 }
 
 .account-auth {
