@@ -1,27 +1,44 @@
 <template>
   <form class="filters-form" @submit.prevent="submitForm">
-    <div class="product-name">
-      <h5>Tytuł</h5>
-      <input
-        class="main-input"
-        v-model="itemTitle"
-        type="text"
-        maxlength="100"
-        required
-      />
+    <div class="owners-details">
+      <div class="product-name">
+        <h5>Tytuł</h5>
+        <input
+          class="main-input"
+          v-model="itemTitle"
+          type="text"
+          maxlength="100"
+          required
+        />
+      </div>
+      <div class="product-price-select">
+        <h5>Cena</h5>
+        <input
+          class="main-input"
+          v-model="price"
+          type="number"
+          name="price"
+          id="price"
+          required
+          :max="100000"
+        />
+      </div>
+      <div class="owners-name">
+        <h5>Imię na ogłoszeniu</h5>
+        <input class="main-input" v-model="ownersName" type="text" required />
+      </div>
+      <div class="owners-phone">
+        <h5>Telefon</h5>
+        <input
+          class="main-input"
+          v-model="ownersNumber"
+          type="tel"
+          pattern="[0-9]{3}[0-9]{3}[0-9]{3}"
+          required
+        />
+      </div>
     </div>
-    <div class="product-price-select">
-      <h5>Cena</h5>
-      <input
-        class="main-input"
-        v-model="price"
-        type="number"
-        name="price"
-        id="price"
-        required
-        :max="100000"
-      />
-    </div>
+
     <div class="product-description-add">
       <label for="product-description">
         <h5>Opis</h5>
@@ -58,29 +75,13 @@
         v-model="itemFiltersData[filter.name]"
         :name="filter.name"
         :id="filter.name"
-        @change="updateFilters"
       >
         <option v-for="option in filter.options" :value="option.name">
           {{ option.label }}
         </option>
       </select>
     </div>
-    <div class="owners-details">
-      <div class="owners-name">
-        <h5>Imię na ogłoszeniu</h5>
-        <input class="main-input" v-model="ownersName" type="text" required />
-      </div>
-      <div class="owners-name">
-        <h5>Telefon</h5>
-        <input
-          class="main-input"
-          v-model="ownersNumber"
-          type="tel"
-          pattern="[0-9]{3}[0-9]{3}[0-9]{3}"
-          required
-        />
-      </div>
-    </div>
+
     <button class="submit-button" type="submit">Edytuj</button>
   </form>
 </template>
@@ -92,60 +93,35 @@ const props = defineProps({
   },
 });
 
+const emit = defineEmits(['editComplete', 'cancel']);
+
 const { user } = useUser();
 const filters = useState<Filter[]>('filters');
+console.log(filters.value);
 
-const transformFiltersBack = (transformedFilters) => {
+const originalFilters = computed(() => {
   const originalFilters = [];
-  for (const item of transformedFilters) {
+  for (const item of props.product.filters) {
     originalFilters[item.name] = item.selected;
   }
   return originalFilters;
-};
+});
 
-const itemFiltersData = ref(transformFiltersBack(props.product.filters));
+const itemFiltersData = ref(originalFilters.value as ItemData);
 const itemTitle = ref(props.product.name);
 const itemDescription = ref(props.product.description);
 const price = ref(props.product.price.amount);
-// const address = ref(props.product.location);
 const ownersName = ref(props.product.owner.name);
 const ownersNumber = ref(props.product.owner.number);
-const transFilter = ref(props.product.filters);
-// const images = ref([]);
-
-const emit = defineEmits(['editComplete', 'cancel']);
-
-// const placeChanged = (place) => {
-//   address.value = {
-//     address: place.address_components,
-//     lat: place.geometry.location.lat(),
-//     lng: place.geometry.location.lng(),
-//   };
-// };
-
-// const setImages = (uploadedImages) => {
-//   images.value = uploadedImages;
-// };
-
-const updateFilters = () => {
-  console.log('watcher trig');
-
-  transFilter.value = Object.keys(itemFiltersData.value).map((key) => ({
-    name: key,
-    selected: itemFiltersData.value[key],
-  }));
-};
 
 const submitForm = () => {
   if (!user) return;
 
-  //   const imageUrls = images.value.map((image) => {
-  //     return { url: image.url, path: `images/${user.value.uid}/${image.name}` };
-  //   });
-  console.log('trans fil ', transFilter.value);
-
   emit('editComplete', {
-    filters: transFilter.value,
+    filters: Object.keys(itemFiltersData.value).map((key) => ({
+      name: key,
+      selected: itemFiltersData.value[key],
+    })),
     name: itemTitle.value.slice(0, 150),
     description: itemDescription.value.slice(0, 1500) || '',
     price: {
@@ -153,9 +129,7 @@ const submitForm = () => {
       currency: 'PLN',
     },
     userId: user.value.uid,
-    // location: address.value,
     createdAt: Date.now(),
-    // images: imageUrls,
     owner: {
       name: ownersName.value,
       number: ownersNumber.value,
@@ -177,8 +151,16 @@ h5 {
 }
 
 .product-name,
-.owners-name {
+.owners-name,
+.owners-phone {
   flex-grow: 1;
+}
+
+.owners-details {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .owners-details {
@@ -199,15 +181,19 @@ h5 {
 
 .main-input {
   @include input-primary;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .location-input {
-  width: 98.5%;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .description-input {
   @include input-primary;
-  width: 97%;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .filter-label {

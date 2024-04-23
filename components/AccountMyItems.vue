@@ -2,6 +2,7 @@
   <div class="my-items-wrapper">
     <MiniProductCard
       v-for="(product, index) in documents"
+      class="mini-product-card"
       :key="index"
       :product="product"
       :seed="index"
@@ -10,37 +11,50 @@
 </template>
 
 <script setup lang="ts">
-import { collection, query, where, getDocs } from 'firebase/firestore';
+import {
+  collection,
+  query,
+  where,
+  getDocs,
+  onSnapshot,
+} from 'firebase/firestore';
 const { user } = useUser();
 const documents = ref(null);
 
 // Wait for loading to be false and user data to be available
 const { $firestore } = useNuxtApp();
 
-const q = query(
-  collection($firestore, 'guitars'),
-  where('userId', '==', user.value.uid)
-);
-
 try {
-  const querySnapshot = await getDocs(q);
+  const q = query(
+    collection($firestore, 'guitars'),
+    where('userId', '==', user.value.uid)
+  );
 
-  let docs = [];
-  querySnapshot.docs.forEach((doc) => {
-    // doc.data() is never undefined for query doc snapshots
-    docs.push({ ...doc.data(), id: doc.id });
+  const unsub = onSnapshot(q, (querySnapshot) => {
+    let docs = [];
+    querySnapshot.docs.forEach((doc) => {
+      docs.push({ ...doc.data(), id: doc.id });
+    });
+    documents.value = docs;
   });
-  documents.value = docs; // Set documents value after looping through querySnapshot
+
+  watchEffect((onInvalidate) => {
+    onInvalidate(() => unsub());
+  });
+
+  //const querySnapshot = await getDocs(q);
 } catch (error) {
   console.log(error);
 }
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .my-items-wrapper {
   display: flex;
   flex-direction: column;
   overflow-y: auto;
   max-height: calc(100vh - 350px);
+
+  @include hide-scrollbar;
 }
 </style>

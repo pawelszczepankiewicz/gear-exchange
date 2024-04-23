@@ -20,12 +20,12 @@
       />
     </div>
     <div class="product-description">
-      <div class="product-title">{{ product.name }}</div>
+      <div class="product-title">{{ product.name.slice(0, 150) }}</div>
       <div class="product-price">
         {{ product.price.amount + getCurrency(product.price.currency) }}
       </div>
       <div class="product-specs">
-        <p v-if="!descriptionExpanded">
+        <p class="product-specs-description" v-if="!descriptionExpanded">
           {{ shortDescription
           }}<span
             class="product-specs-more"
@@ -34,7 +34,9 @@
             więcej
           </span>
         </p>
-        <p v-else="descriptionExpanded">{{ product.description }}</p>
+        <p class="product-specs-description" v-else="descriptionExpanded">
+          {{ product.description }}
+        </p>
         <Accordion
           class="product-filters-accordion"
           label="Zobacz filtry"
@@ -68,7 +70,7 @@
       <div class="contact-button-wrapper">
         <button @click="showNumber = true" class="contact-button">
           <span v-if="!showNumber">Zadzwoń / SMS</span
-          ><span v-else>{{ product.owner?.number }}</span>
+          ><span v-else>{{ product.owner?.number || '...' }}</span>
         </button>
       </div>
     </div>
@@ -181,9 +183,9 @@ const getCreatedDate = (product) => {
   border: 2px solid var(--dark-color);
   border-radius: 10px;
   padding: 5px 10px;
-  margin-bottom: 10px;
   font-weight: 700;
   font-size: 20px;
+  color: #1f2041;
 }
 
 .product-title {
@@ -194,6 +196,10 @@ const getCreatedDate = (product) => {
 }
 
 .product-specs {
+  &-description {
+    margin: 5px 0 10px 0;
+  }
+
   &-more {
     font-style: italic;
     color: var(--medium-grey);

@@ -59,6 +59,8 @@ onMounted(() => {
   @include for-desktop() {
     width: 350px;
   }
+
+  @include hide-scrollbar;
 }
 
 .account-title {

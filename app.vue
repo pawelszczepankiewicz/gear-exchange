@@ -1,8 +1,18 @@
 <template>
   <header class="site-header">
-    <img src="~/assets/logo_200x200.png" alt="My Logo" class="logo" />
-    <h1 class="header-title">Gitarovo</h1>
-    <h2 class="header-subtitle">Gitary używane</h2>
+    <button
+      class="header-filters-button"
+      @click="toggleFiltersSidebar"
+    ></button>
+    <div class="header-brand">
+      <img src="~/assets/logo_200x200.png" alt="My Logo" class="logo" />
+      <h1 class="header-title">Gitarovo</h1>
+      <h2 class="header-subtitle">Gitary używane</h2>
+    </div>
+    <button
+      class="header-account-button"
+      @click="toggleAccountSidebar"
+    ></button>
   </header>
 
   <main class="main-content">
@@ -14,6 +24,16 @@
 </template>
 
 <script setup lang="ts">
+const filtersSidebarHidden = useState('filtersSidebarHidden');
+const toggleFiltersSidebar = () => {
+  filtersSidebarHidden.value = !filtersSidebarHidden.value;
+};
+
+const accoutSidebarHidden = useState('accoutSidebarHidden');
+const toggleAccountSidebar = () => {
+  accoutSidebarHidden.value = !accoutSidebarHidden.value;
+};
+
 onBeforeMount(async () => {
   const { documents } = await useCollection('filters');
   const sortedDocs = documents.value.sort((a, b) => {
@@ -30,8 +50,37 @@ onBeforeMount(async () => {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   margin: 20px 0;
+}
+
+.header-brand {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.header-filters-button {
+  border: none;
+  background-color: white;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url('@/assets/icons/control-panel-icon.svg');
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  margin: 0 auto 0 10px;
+}
+.header-account-button {
+  border: none;
+  background-color: white;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url('@/assets/icons/enrollment-icon.svg');
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  margin: 0 10px 0 auto;
 }
 
 .header-subtitle {

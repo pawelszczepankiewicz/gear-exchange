@@ -80,11 +80,11 @@ const closeEditModal = () => {
   showEditModal.value = false;
 };
 
-const truncatedProductName = ref(
-  props.product.name.length > 40
+const truncatedProductName = computed(() => {
+  return props.product.name.length > 40
     ? props.product.name.slice(0, 40) + '...'
-    : props.product.name
-);
+    : props.product.name;
+});
 
 const { $firestore } = useNuxtApp();
 
@@ -122,11 +122,9 @@ const deleteProduct = async (product) => {
   display: flex;
   color: var(--dark-color);
   padding: 10px;
-  margin: 10px;
+  margin: 10px 0 0 0;
   border-radius: 10px;
-  -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
-  -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
-  box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
+  border: 1px solid var(--light-dark-color);
 }
 .mini-image-wrapper {
   width: 100px;

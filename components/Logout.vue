@@ -19,6 +19,6 @@ const signoutUser = () => {
 .logout-button {
   @include button-primary;
   padding: 10px 15px;
-  margin: 0 0 100px 0;
+  margin: 10px 0 100px 0;
 }
 </style>

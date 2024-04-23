@@ -1,8 +1,11 @@
 <template>
-  <div :class="['sidebar', { 'filters-hidden': sidebarHidden }]">
+  <div :class="['sidebar', { 'filters-hidden': filtersSidebarHidden }]">
     <div class="filters-sidebar-title">
       <h2>Filtry</h2>
-      <p class="hide-icon" @click="hideFilersSidebar"></p>
+      <p
+        :class="['hide-icon', { 'icon-hidden': filtersSidebarHidden }]"
+        @click="toggleFilersSidebar"
+      ></p>
     </div>
     <LocationInput class="filter-location" @place-changed="placeChanged" />
     <div class="sidebar-filters" v-for="filter in filters" :key="filter.name">
@@ -33,17 +36,17 @@
 <script setup lang="ts">
 import { collection, getDocs, addDoc } from 'firebase/firestore';
 const currentLocation = ref();
-const sidebarHidden = useState('filtersSidebarHidden', () => true);
+const filtersSidebarHidden = useState('filtersSidebarHidden', () => true);
 
-const hideFilersSidebar = () => {
-  sidebarHidden.value = !sidebarHidden.value;
+const toggleFilersSidebar = () => {
+  filtersSidebarHidden.value = !filtersSidebarHidden.value;
 };
 
 const filters = useState('filters');
 
 onMounted(async () => {
   if (window.innerWidth > 1300) {
-    sidebarHidden.value = false;
+    filtersSidebarHidden.value = false;
   }
 
   // TEMP for adding sample products
@@ -112,7 +115,7 @@ const getSelectedFiltersCount = (filter) => {
   background-color: white;
   width: 100%;
   padding-bottom: 60px;
-  overflow: auto;
+  overflow-y: auto;
   -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
@@ -126,6 +129,8 @@ const getSelectedFiltersCount = (filter) => {
   @include for-desktop() {
     width: 350px;
   }
+
+  @include hide-scrollbar;
 }
 
 .filters-hidden {
