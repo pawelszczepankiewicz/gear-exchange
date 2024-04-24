@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
+import { getDatabase } from 'firebase/database';
 import * as firebaseui from 'firebaseui';
 import 'firebaseui/dist/firebaseui.css';
 
@@ -14,15 +15,21 @@ export default defineNuxtPlugin((nuxtApp) => {
     storageBucket: config.public.storageBucket,
     messagingSenderId: config.public.messagingSenderId,
     appId: config.public.appId,
+    databaseURL:
+      'https://gearexchange-66033-default-rtdb.europe-west1.firebasedatabase.app',
   };
 
   const app = initializeApp(firebaseConfig);
   const firestore = getFirestore(app);
+  const database = getDatabase(app);
   const auth = getAuth(app);
   const fbui = new firebaseui.auth.AuthUI(getAuth());
 
   nuxtApp.vueApp.provide('firestore', firestore);
   nuxtApp.provide('firestore', firestore);
+
+  nuxtApp.vueApp.provide('database', database);
+  nuxtApp.provide('database', database);
 
   nuxtApp.vueApp.provide('auth', auth);
   nuxtApp.provide('auth', auth);

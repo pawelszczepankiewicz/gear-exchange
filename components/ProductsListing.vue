@@ -35,7 +35,6 @@ const loadProducts = async () => {
 };
 
 const appednMoreProducts = () => {
-  console.log('inters');
   productsVisible.value += 9;
   if (productsVisible.value > filteredProducts.value.length) {
     observer.value.disconnect();

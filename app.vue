@@ -20,10 +20,19 @@
     <ProductsListing />
     <AccountSidebar />
     <MenuButtons />
+    <ChatBox
+      v-if="user && currentUserChatId && isChatboxOpen"
+      :user-id="currentUserChatId"
+    />
   </main>
 </template>
 
 <script setup lang="ts">
+const currentUserChatId = useState('currentUserChatId');
+const isChatboxOpen = useState('isChatboxOpen');
+const { user } = useUser();
+useChatListner();
+
 const filtersSidebarHidden = useState('filtersSidebarHidden');
 const toggleFiltersSidebar = () => {
   filtersSidebarHidden.value = !filtersSidebarHidden.value;
@@ -48,7 +57,6 @@ onBeforeMount(async () => {
 .site-header {
   text-align: center;
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
   margin: 20px 0;

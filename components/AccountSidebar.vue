@@ -12,6 +12,11 @@
           <AccountMyItems />
         </Accordion>
       </div>
+      <div v-if="user" class="account-my-messages">
+        <Accordion label="Wiadomości">
+          <ChatIcon v-if="user" />
+        </Accordion>
+      </div>
       <div class="account-auth">
         <SigninLogin v-if="!user" />
       </div>
@@ -23,6 +28,7 @@
 
 <script setup lang="ts" scoped>
 const { user, loading } = useUser();
+const isChatboxOpen = useState('isChatboxOpen');
 
 const accoutSidebarHidden = useState('accoutSidebarHidden', () => true);
 
@@ -65,6 +71,11 @@ onMounted(() => {
 
 .account-title {
   margin-bottom: 5px;
+}
+
+.account-my-itmes,
+.account-my-messages {
+  margin-top: 5px;
 }
 
 .hide-icon {

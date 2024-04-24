@@ -1,7 +1,6 @@
 <template>
   <div class="product-card">
     <div class="image-wrapper">
-      <!-- <SwiperComponent :images="product.images" /> -->
       <img
         v-if="!product.images?.[0]?.url"
         class="product-image"
@@ -39,7 +38,7 @@
         </p>
         <Accordion
           class="product-filters-accordion"
-          label="Zobacz filtry"
+          label="Szczegóły"
           :isTextCenter="true"
         >
           <ul class="product-filters">
@@ -67,11 +66,15 @@
           Odlełość:<span class="product-distance-text">{{ getLocation }}</span>
         </div>
       </div>
-      <div class="contact-button-wrapper">
+      <div v-if="user.uid != product.userId" class="contact-button-wrapper">
         <button @click="showNumber = true" class="contact-button">
           <span v-if="!showNumber">Zadzwoń / SMS</span
           ><span v-else>{{ product.owner?.number || '...' }}</span>
         </button>
+        <button
+          @click="setCurrentUserChatId(product)"
+          class="chat-button"
+        ></button>
       </div>
     </div>
   </div>
@@ -88,6 +91,8 @@ const props = defineProps({
     required: true,
   },
 });
+
+const { user } = useUser();
 
 const showNumber = ref(false);
 const shortDescription = ref(props.product.description.slice(0, 100) + '...');
@@ -149,6 +154,14 @@ const getCreatedDate = (product) => {
   } else {
     return 'Brak';
   }
+};
+
+const setCurrentUserChatId = (product) => {
+  const currentUserChatId = useState('currentUserChatId');
+  currentUserChatId.value = product.userId;
+
+  const isChatboxOpen = useState('isChatboxOpen');
+  isChatboxOpen.value = true;
 };
 </script>
 
@@ -276,12 +289,25 @@ const getCreatedDate = (product) => {
 
 .contact-button {
   &-wrapper {
+    display: flex;
     text-align: center;
     margin: auto 0 0 0;
+    gap: 10px;
   }
 
   @include button-primary;
   padding: 15px;
   width: 100%;
+}
+
+.chat-button {
+  @include button-primary;
+  width: 100px;
+  height: 50px;
+  padding: 15px;
+  background-repeat: no-repeat;
+  background-size: 40%;
+  background-position: center;
+  background-image: url('@/assets/icons/speech-bubble-icon.svg');
 }
 </style>
