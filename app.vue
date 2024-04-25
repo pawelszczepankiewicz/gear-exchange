@@ -20,17 +20,15 @@
     <ProductsListing />
     <AccountSidebar />
     <MenuButtons />
-    <ChatBox
-      v-if="user && currentUserChatId && isChatboxOpen"
-      :user-id="currentUserChatId"
-    />
+    <ChatBox v-if="user && currentUserChatProduct?.userId && isChatboxOpen" />
   </main>
 </template>
 
 <script setup lang="ts">
-const currentUserChatId = useState('currentUserChatId');
+const currentUserChatProduct = useState('currentUserChatProduct');
 const isChatboxOpen = useState('isChatboxOpen');
 const { user } = useUser();
+
 useChatListner();
 
 const filtersSidebarHidden = useState('filtersSidebarHidden');

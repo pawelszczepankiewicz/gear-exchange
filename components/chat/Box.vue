@@ -1,6 +1,26 @@
 <template>
-  <div v-if="isChatboxOpen" class="chat-box">
+  <div class="chat-box">
     <span class="close-chat-button" @click="isChatboxOpen = false"></span>
+    <div v-if="currentUserChatProduct" class="chat-product-info">
+      <img
+        v-if="currentUserChatProduct?.images?.[0]?.url"
+        class="chat-product-image"
+        :src="currentUserChatProduct.images[0].url"
+      />
+      <img
+        v-else
+        class="chat-product-image"
+        src="/assets/stock-guitar.jpg"
+        alt="Guitar"
+      />
+      <p class="chat-product-name">{{ currentUserChatProduct.name }}</p>
+      <p class="chat-product-price">
+        {{
+          currentUserChatProduct.price.amount +
+          getCurrency(currentUserChatProduct.price.currency)
+        }}
+      </p>
+    </div>
     <div v-if="messagesLoaded" class="chat-messages">
       <ChatMessage
         v-for="({ text, username, userId }, id) in messages"
@@ -31,15 +51,16 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps({
-  userId: {
-    type: String,
-    required: true,
-  },
-});
+const currentUserChatProduct = useState('currentUserChatProduct');
+const whoWroteToMeId = useState('whoWroteToMeId');
 
 const { user } = useUser();
-const { messages, sendMessage, messagesLoaded } = useChat(props.userId);
+const clickedFromPlp = useState('clickedFromPlp');
+const { messages, sendMessage, messagesLoaded } = useChat(
+  clickedFromPlp.value
+    ? currentUserChatProduct.value.userId
+    : whoWroteToMeId.value
+);
 
 const isChatboxOpen = useState('isChatboxOpen');
 
@@ -64,6 +85,8 @@ watch(
 
 const send = () => {
   sendMessage(message.value);
+  console.log();
+
   message.value = '';
 };
 </script>
@@ -89,8 +112,8 @@ const send = () => {
 
 .close-chat-button {
   position: absolute;
-  left: 8px;
-  top: 8px;
+  right: 10px;
+  top: 10px;
   width: 15px;
   height: 15px;
   background-color: white;
@@ -98,6 +121,35 @@ const send = () => {
   background-image: url('@/assets/icons/close-line-icon.svg');
   background-repeat: no-repeat;
   background-position: center;
+}
+
+.chat-product {
+  &-info {
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    margin: 5px;
+    border: 1px solid var(--light-grey-color);
+    border-radius: 10px;
+  }
+
+  &-image {
+    width: 60px;
+    height: 60px;
+    border: 1pix solid var(--medium-grey);
+    border-radius: 10px;
+  }
+
+  &-name {
+    margin: 0 0 0 10px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  &-price {
+    margin-left: auto;
+    font-style: italic;
+    font-weight: 800;
+  }
 }
 
 .chat-messages {

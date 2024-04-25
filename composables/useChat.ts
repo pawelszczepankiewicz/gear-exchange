@@ -2,6 +2,7 @@ import {
   ref as dbRef,
   onValue,
   onChildAdded,
+  update,
   push,
   serverTimestamp,
 } from 'firebase/database';
@@ -13,22 +14,41 @@ export function useChat(recipientUid: string) {
   const messages = vueRef([]);
   const messagesLoaded = vueRef(false);
 
-  const userChatId = useState('currentUserChatId');
+  const currentUserChatProduct = useState('currentUserChatProduct');
 
   let messagesRef = null;
   let unsubscribe = null;
 
   watch(
-    userChatId,
+    currentUserChatProduct,
     (newValue) => {
+      // console.log(
+      //   `messages/${user.value.uid}/${currentUserChatProduct.value.id}/${recipientUid}`
+      // );
+
       if (user) {
         messagesRef = dbRef(
           $database,
-          `messages/${user.value.uid}/${recipientUid}`
+          `messages/${user.value.uid}/${currentUserChatProduct.value.id}/${recipientUid}`
         );
 
         unsubscribe = onValue(messagesRef, (snapshot) => {
+          console.log('onValueRun');
+
           const data = snapshot.val();
+
+          // TODO for each message marked as read onValue triggers
+          if (data) {
+            Object.keys(data).forEach((messageId) => {
+              const messageRef = dbRef(
+                $database,
+                `messages/${user.value.uid}/${currentUserChatProduct.value.id}/${recipientUid}/${messageId}`
+              );
+              // Update the unread field in the database
+              update(messageRef, { unread: false });
+            });
+          }
+
           messages.value = data;
           messagesLoaded.value = true;
         });
@@ -45,8 +65,13 @@ export function useChat(recipientUid: string) {
     { immediate: true } // Trigger the watcher immediately on load
   );
 
+  onUnmounted(() => {
+    if (unsubscribe) {
+      unsubscribe();
+    }
+  });
+
   const sendMessage = (text: string) => {
-    console.log('send message');
     if (!user.value) return;
 
     const messageData = {
@@ -54,20 +79,18 @@ export function useChat(recipientUid: string) {
       userId: user.value.uid,
       text: text,
       createdAt: serverTimestamp(),
+      productId: currentUserChatProduct.value.id,
+      unread: true,
     };
 
     const senderRef = dbRef(
       $database,
-      `messages/${user.value.uid}/${recipientUid}`
+      `messages/${user.value.uid}/${currentUserChatProduct.value.id}/${recipientUid}`
     );
     const recipientRef = dbRef(
       $database,
-      `messages/${recipientUid}/${user.value.uid}`
+      `messages/${recipientUid}/${currentUserChatProduct.value.id}/${user.value.uid}`
     );
-
-    //    const newMessageKey = push(senderRef).key;
-    //    const updates = {};
-    //    updates[`/${newMessageKey}`] = messageData;
 
     push(senderRef, messageData);
     push(recipientRef, messageData);

@@ -41,8 +41,6 @@ try {
   watchEffect((onInvalidate) => {
     onInvalidate(() => unsub());
   });
-
-  //const querySnapshot = await getDocs(q);
 } catch (error) {
   console.log(error);
 }

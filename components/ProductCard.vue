@@ -66,13 +66,16 @@
           Odlełość:<span class="product-distance-text">{{ getLocation }}</span>
         </div>
       </div>
-      <div v-if="user.uid != product.userId" class="contact-button-wrapper">
+      <div
+        v-if="user && user.uid != product.userId"
+        class="contact-button-wrapper"
+      >
         <button @click="showNumber = true" class="contact-button">
           <span v-if="!showNumber">Zadzwoń / SMS</span
           ><span v-else>{{ product.owner?.number || '...' }}</span>
         </button>
         <button
-          @click="setCurrentUserChatId(product)"
+          @click="initializeNewChat(product)"
           class="chat-button"
         ></button>
       </div>
@@ -156,9 +159,11 @@ const getCreatedDate = (product) => {
   }
 };
 
-const setCurrentUserChatId = (product) => {
-  const currentUserChatId = useState('currentUserChatId');
-  currentUserChatId.value = product.userId;
+const initializeNewChat = (product) => {
+  const clickedFromPlp = useState('clickedFromPlp');
+  clickedFromPlp.value = true;
+  const currentUserChatProduct = useState('currentUserChatProduct');
+  currentUserChatProduct.value = product;
 
   const isChatboxOpen = useState('isChatboxOpen');
   isChatboxOpen.value = true;

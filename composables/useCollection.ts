@@ -7,8 +7,6 @@ import {
   getDocs,
 } from 'firebase/firestore';
 
-// NOT USED, this composable can be used to change data in real time in UI
-
 const documents = ref([]);
 const lastFetched = ref(null);
 

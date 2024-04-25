@@ -4,7 +4,7 @@
       class="flex-message"
       :class="sender ? 'my-flex-message' : 'other-flex-message'"
     >
-      <div>
+      <div class="message-wrapper">
         <p class="chat-username">{{ user.substring(0, user.indexOf(' ')) }}</p>
         <div :class="sender ? 'my-message' : 'other-message'">
           <slot />
@@ -36,11 +36,13 @@ const props = defineProps({
 
 .my-message {
   border-radius: 10px;
+  max-width: 300px;
   display: inline-block;
   background-color: #e9f2fd;
   border: 1px solid var(--medium-grey);
   margin: 5px;
   padding: 5px;
+  word-wrap: break-word;
 }
 
 .my-flex-message {
@@ -51,10 +53,12 @@ const props = defineProps({
 .other-message {
   border-radius: 10px;
   display: inline-block;
+  max-width: 300px;
   background-color: var(--light-color);
   border: 1px solid var(--medium-grey);
   margin: 5px;
   padding: 5px;
+  word-wrap: break-word;
 }
 
 .other-flex-message {

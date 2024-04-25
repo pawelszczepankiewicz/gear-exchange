@@ -28,7 +28,6 @@
 
 <script setup lang="ts" scoped>
 const { user, loading } = useUser();
-const isChatboxOpen = useState('isChatboxOpen');
 
 const accoutSidebarHidden = useState('accoutSidebarHidden', () => true);
 

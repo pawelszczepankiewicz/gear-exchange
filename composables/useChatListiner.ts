@@ -12,7 +12,7 @@ export function useChatListner() {
   const { user } = useUser();
 
   const isChatboxOpen = useState('isChatboxOpen');
-  const recipientIds = useState('recipientIds', () => []);
+  //const recipientIds = useState('recipientIds', () => []);
   const messages = useState('messages');
 
   let newMessagesRef = null;
@@ -25,7 +25,7 @@ export function useChatListner() {
       newMessagesRef = dbRef($database, `messages/${newValue.uid}`);
 
       unsubscribe = onValue(newMessagesRef, (snapshot) => {
-        recipientIds.value = Object.keys(snapshot.val());
+        //recipientIds.value = Object.keys(snapshot.val());
         messages.value = snapshot.val();
       });
     },
