@@ -15,8 +15,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     storageBucket: config.public.storageBucket,
     messagingSenderId: config.public.messagingSenderId,
     appId: config.public.appId,
-    databaseURL:
-      'https://gearexchange-66033-default-rtdb.europe-west1.firebasedatabase.app',
+    databaseURL: config.publicdatabaseURL,
   };
 
   const app = initializeApp(firebaseConfig);

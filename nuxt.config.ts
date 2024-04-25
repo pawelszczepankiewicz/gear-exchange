@@ -25,6 +25,8 @@ export default defineNuxtConfig({
       messagingSenderId: '494236881471',
       appId: '1:494236881471:web:13b6b494fb1a718e671e8a',
       googleMapsApiKey: 'AIzaSyABrSKzOm-kXRNeUE7M9tftulDW6QFQwJI',
+      databaseURL:
+        'https://gearexchange-66033-default-rtdb.europe-west1.firebasedatabase.app',
     },
   },
   app: {

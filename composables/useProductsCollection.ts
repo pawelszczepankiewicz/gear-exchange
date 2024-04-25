@@ -10,7 +10,7 @@ import {
 const documents = ref([]);
 const lastFetched = ref(null);
 
-export default async function useCollection(
+export default async function useuseProductsCollectionCollection(
   collectionName: string,
   limitDocs?: number,
   lastVisible?: Object
@@ -21,7 +21,9 @@ export default async function useCollection(
   try {
     let docSnap;
 
-    if (limit) {
+    if (limitDocs) {
+      console.log('in lim');
+
       const q = query(
         colRef,
         where('name', '>', lastVisible ? lastVisible.id : ''),
@@ -30,7 +32,12 @@ export default async function useCollection(
       );
       docSnap = await getDocs(q);
     } else {
-      docSnap = await getDocs(colRef);
+      const q = query(
+        colRef,
+        where('archived', '==', false),
+        orderBy('createdAt')
+      );
+      docSnap = await getDocs(q);
     }
 
     let docs = [];

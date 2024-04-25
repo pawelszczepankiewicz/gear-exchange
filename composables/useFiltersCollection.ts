@@ -1,0 +1,25 @@
+import { collection, query, getDocs } from 'firebase/firestore';
+
+const documents = ref([]);
+
+export default async function useFiltersCollection(collectionName: string) {
+  const { $firestore } = useNuxtApp();
+  const colRef = collection($firestore, collectionName);
+
+  try {
+    let docSnap;
+
+    const q = query(colRef);
+    docSnap = await getDocs(q);
+
+    let docs = [];
+    docSnap.docs.forEach((doc) => {
+      docs.push({ ...doc.data(), id: doc.id });
+    });
+    documents.value = docs;
+  } catch (error) {
+    console.log(error);
+  }
+
+  return { documents };
+}

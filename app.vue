@@ -21,6 +21,7 @@
     <AccountSidebar />
     <MenuButtons />
     <ChatBox v-if="user && currentUserChatProduct?.userId && isChatboxOpen" />
+    <ChatUnreadIcon />
   </main>
 </template>
 
@@ -42,7 +43,7 @@ const toggleAccountSidebar = () => {
 };
 
 onBeforeMount(async () => {
-  const { documents } = await useCollection('filters');
+  const { documents } = await useFiltersCollection('filters');
   const sortedDocs = documents.value.sort((a, b) => {
     return a.sortOrder - b.sortOrder;
   });

@@ -30,7 +30,7 @@ const productsVisible = ref(9);
 const showLoader = ref(true);
 
 const loadProducts = async () => {
-  const { documents } = await useCollection('guitars');
+  const { documents } = await useProductsCollection('guitars');
   products.value = documents.value;
 };
 
@@ -50,6 +50,7 @@ onMounted(async () => {
 
   // Add count to filters
   const currentFilters = useState('filters');
+
   products.value.forEach((product) => {
     const productFilters = product.filters;
     productFilters.forEach((selectedFilter) => {

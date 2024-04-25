@@ -13,8 +13,20 @@
         src="/assets/stock-guitar.jpg"
         alt="Guitar"
       />
-      <p class="chat-product-name">{{ currentUserChatProduct.name }}</p>
-      <p class="chat-product-price">
+
+      <p
+        class="chat-product-name"
+        :class="{ archived: currentUserChatProduct.archived }"
+      >
+        {{ currentUserChatProduct.name }}
+      </p>
+      <p v-if="currentUserChatProduct.archived" class="chat-product-archived">
+        Nieaktywne
+      </p>
+      <p
+        class="chat-product-price"
+        :class="{ archived: currentUserChatProduct.archived }"
+      >
         {{
           currentUserChatProduct.price.amount +
           getCurrency(currentUserChatProduct.price.currency)
@@ -135,6 +147,7 @@ const send = () => {
 
   &-image {
     width: 60px;
+    min-width: 60px;
     height: 60px;
     border: 1pix solid var(--medium-grey);
     border-radius: 10px;
@@ -144,12 +157,33 @@ const send = () => {
     margin: 0 0 0 10px;
     font-size: 18px;
     font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   &-price {
     margin-left: auto;
+    margin-right: 10px;
     font-style: italic;
     font-weight: 800;
+    min-width: 60px;
   }
+
+  &-archived {
+    position: absolute;
+    top: 20px;
+    left: 140px;
+    margin: 5px;
+    padding: 5px;
+    font-size: 14px;
+    text-align: center;
+    border: 1px solid var(--dark-color);
+    border-radius: 5px;
+    color: var(--dark-color);
+  }
+}
+
+.archived {
+  color: var(--light-grey-color);
 }
 
 .chat-messages {

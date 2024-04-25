@@ -15,12 +15,14 @@
       />
     </div>
     <div class="mini-product-description">
-      <div class="mini-product-title">{{ truncatedProductName }}</div>
-      <div class="mini-product-price">
+      <div class="mini-product-title" :class="{ archived: product.archived }">
+        {{ truncatedProductName }}
+      </div>
+      <div class="mini-product-price" :class="{ archived: product.archived }">
         {{ product.price.amount + getCurrency(product.price.currency) }}
       </div>
     </div>
-    <div class="modify-product">
+    <div v-if="!product.archived" class="modify-product">
       <p class="edit-product" @click="showEditModal = true"></p>
       <BasicModal
         v-if="showEditModal"
@@ -47,6 +49,7 @@
         Napewno chcesz usunąć ogłoszenie?
       </BasicModal>
     </div>
+    <div class="archived-product" v-else>Nieaktywne</div>
   </div>
 </template>
 
@@ -94,23 +97,27 @@ const editProduct = async (newProductData) => {
   closeEditModal();
 };
 const deleteProduct = async (product) => {
-  await deleteDoc(doc($firestore, 'guitars', product.id));
-
-  const storage = getStorage();
-
-  product.images.forEach((image) => {
-    // Create a reference to the file to delete
-    const desertRef = fbRef(storage, image.path);
-
-    // Delete the file
-    deleteObject(desertRef)
-      .then(() => {
-        console.log('Deleted!');
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+  await updateDoc(doc($firestore, 'guitars', product.id), {
+    archived: true,
   });
+
+  // await deleteDoc(doc($firestore, 'guitars', product.id));
+
+  // const storage = getStorage();
+
+  // product.images.forEach((image) => {
+  //   // Create a reference to the file to delete
+  //   const desertRef = fbRef(storage, image.path);
+
+  //   // Delete the file
+  //   deleteObject(desertRef)
+  //     .then(() => {
+  //       console.log('Deleted!');
+  //     })
+  //     .catch((error) => {
+  //       console.log(error);
+  //     });
+  // });
 
   closeDeleteModal();
 };
@@ -164,6 +171,22 @@ const deleteProduct = async (product) => {
   right: 15px;
   bottom: 0;
   cursor: pointer;
+}
+
+.archived-product {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  font-size: 14px;
+  font-style: italic;
+  border: 1px solid var(--light-dark-color);
+  border-radius: 10px;
+  padding: 5px;
+}
+
+.archived {
+  color: var(--light-dark-color);
+  border-color: var(--light-dark-color);
 }
 
 .edit-product {

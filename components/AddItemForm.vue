@@ -156,6 +156,7 @@ const submitForm = async () => {
       name: ownersName.value,
       number: ownersNumber.value,
     },
+    archived: false,
   });
 
   // const data = await $fetch('/api/hello');

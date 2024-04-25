@@ -132,6 +132,7 @@ export default {
   left: 10px;
   bottom: 10px;
   z-index: 2;
+  filter: invert(1) drop-shadow(3px 3px 2px rgba(0, 0, 0, 1));
 }
 
 .next-button {
@@ -148,5 +149,6 @@ export default {
   right: 10px;
   bottom: 10px;
   z-index: 2;
+  filter: invert(1) drop-shadow(3px 3px 2px rgba(0, 0, 0, 1));
 }
 </style>
