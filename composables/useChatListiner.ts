@@ -1,19 +1,10 @@
-import {
-  ref as dbRef,
-  onValue,
-  onChildAdded,
-  push,
-  serverTimestamp,
-} from 'firebase/database';
-import { ref as vueRef } from 'vue';
+import { ref as dbRef, onValue } from 'firebase/database';
 
 export function useChatListner() {
   const { $database } = useNuxtApp();
   const { user } = useUser();
-
-  const isChatboxOpen = useState('isChatboxOpen');
-  //const recipientIds = useState('recipientIds', () => []);
   const messages = useState('messages');
+  const globalUnreadMessages = useState('globalUnreadMessages');
 
   let newMessagesRef = null;
   let unsubscribe = null;
@@ -25,15 +16,38 @@ export function useChatListner() {
       newMessagesRef = dbRef($database, `messages/${newValue.uid}`);
 
       unsubscribe = onValue(newMessagesRef, (snapshot) => {
-        //recipientIds.value = Object.keys(snapshot.val());
         messages.value = snapshot.val();
+        globalUnreadMessages.value = countUnreadMessages(messages.value);
       });
+
+      console.log('messages watcher ', messages.value);
     },
     { immediate: true }
   );
 
+  function countUnreadMessages(allMessages) {
+    let unreadCount = 0;
+
+    // Iterate through each conversation
+    for (const productId in allMessages) {
+      const users = allMessages[productId];
+      for (const userId in users) {
+        const messages = users[userId];
+        for (const messageId in messages) {
+          const message = messages[messageId];
+          if (message.unread === true) {
+            unreadCount++;
+          }
+        }
+      }
+    }
+
+    return unreadCount;
+  }
+
   onUnmounted(() => {
     if (unsubscribe) {
+      // check if listinier disconnected when user log out
       unsubscribe();
     }
   });

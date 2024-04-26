@@ -67,7 +67,7 @@ const getUnreadMessagesCount = (chat) => {
       }
     }
   }
-  console.log('chat ', unreadMessages);
+
   return unreadMessages;
 };
 

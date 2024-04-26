@@ -1,18 +1,54 @@
 <template>
-  <div class="unread-messages-global-icon">
-    {{ globalUnreadMessages }}
+  <div
+    v-if="!isChatboxOpen"
+    @click="openMessages"
+    class="unread-messages-global"
+  >
+    <span class="unread-messages-global-counter">{{
+      globalUnreadMessages
+    }}</span>
   </div>
 </template>
 
 <script setup lang="ts">
-const globalUnreadMessages = useState('globalUnreadMessages', () => 0);
+const globalUnreadMessages = useState('globalUnreadMessages');
+const accoutSidebarHidden = useState('accoutSidebarHidden');
+const isChatboxOpen = useState('isChatboxOpen');
+
+const openMessages = () => {
+  accoutSidebarHidden.value = false;
+};
 </script>
 
 <style lang="scss" scoped>
-.unread-messages-global-icon {
+.unread-messages-global {
   position: fixed;
-  right: 50px;
-  bottom: 50px;
+  right: 20px;
+  bottom: 70px;
   z-index: 9;
+
+  width: 50px;
+  height: 50px;
+  background-image: url('@/assets/icons/speech-bubble-icon.svg');
+  background-size: 70%;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  &-counter {
+    position: absolute;
+    margin: 0;
+    padding: 1px;
+    right: 5px;
+    top: 5px;
+    width: 17px;
+    height: 17px;
+    background-color: red;
+    outline: 2px solid white;
+    color: white;
+    font-size: 14px;
+    border-radius: 50%;
+    font-weight: 600;
+    text-align: center;
+  }
 }
 </style>

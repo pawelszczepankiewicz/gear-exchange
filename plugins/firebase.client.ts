@@ -15,7 +15,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     storageBucket: config.public.storageBucket,
     messagingSenderId: config.public.messagingSenderId,
     appId: config.public.appId,
-    databaseURL: config.publicdatabaseURL,
+    databaseURL: config.public.databaseURL,
   };
 
   const app = initializeApp(firebaseConfig);

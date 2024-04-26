@@ -1,28 +1,30 @@
 <template>
-  <header class="site-header">
-    <button
-      class="header-filters-button"
-      @click="toggleFiltersSidebar"
-    ></button>
-    <div class="header-brand">
-      <img src="~/assets/logo_200x200.png" alt="My Logo" class="logo" />
-      <h1 class="header-title">Gitarovo</h1>
-      <h2 class="header-subtitle">Gitary używane</h2>
-    </div>
-    <button
-      class="header-account-button"
-      @click="toggleAccountSidebar"
-    ></button>
-  </header>
+  <div>
+    <header class="site-header">
+      <button
+        class="header-filters-button"
+        @click="toggleFiltersSidebar"
+      ></button>
+      <div class="header-brand">
+        <img src="~/assets/logo_200x200.png" alt="My Logo" class="logo" />
+        <h1 class="header-title">Gitarovo</h1>
+        <h2 class="header-subtitle">Gitary używane</h2>
+      </div>
+      <button
+        class="header-account-button"
+        @click="toggleAccountSidebar"
+      ></button>
+    </header>
 
-  <main class="main-content">
-    <FiltersSidebar />
-    <ProductsListing />
-    <AccountSidebar />
-    <MenuButtons />
-    <ChatBox v-if="user && currentUserChatProduct?.userId && isChatboxOpen" />
-    <ChatUnreadIcon />
-  </main>
+    <main class="main-content">
+      <FiltersSidebar />
+      <ProductsListing />
+      <AccountSidebar />
+      <MenuButtons />
+      <ChatBox v-if="user && currentUserChatProduct?.userId && isChatboxOpen" />
+      <ChatUnreadIcon />
+    </main>
+  </div>
 </template>
 
 <script setup lang="ts">

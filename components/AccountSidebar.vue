@@ -13,7 +13,7 @@
         </Accordion>
       </div>
       <div v-if="user" class="account-my-messages">
-        <Accordion label="Wiadomości">
+        <Accordion label="Wiadomości" :is-active="true">
           <ChatIcon v-if="user" />
         </Accordion>
       </div>
