@@ -19,8 +19,6 @@ export function useChatListner() {
         messages.value = snapshot.val();
         globalUnreadMessages.value = countUnreadMessages(messages.value);
       });
-
-      console.log('messages watcher ', messages.value);
     },
     { immediate: true }
   );

@@ -4,9 +4,11 @@
     @click="openMessages"
     class="unread-messages-global"
   >
-    <span class="unread-messages-global-counter">{{
-      globalUnreadMessages
-    }}</span>
+    <span
+      v-if="globalUnreadMessages != 0"
+      class="unread-messages-global-counter"
+      >{{ globalUnreadMessages }}</span
+    >
   </div>
 </template>
 

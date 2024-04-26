@@ -10,7 +10,7 @@
       <img
         v-else
         class="chat-product-image"
-        src="/assets/stock-guitar.jpg"
+        src="/assets//guitar-bg.jpg"
         alt="Guitar"
       />
 
@@ -68,6 +68,11 @@ const whoWroteToMeId = useState('whoWroteToMeId');
 
 const { user } = useUser();
 const clickedFromPlp = useState('clickedFromPlp');
+
+// here problem mixin the ids
+console.log('chat mounted');
+console.log(whoWroteToMeId.value);
+console.log(currentUserChatProduct.value.userId);
 const { messages, sendMessage, messagesLoaded } = useChat(
   clickedFromPlp.value
     ? currentUserChatProduct.value.userId
@@ -97,8 +102,6 @@ watch(
 
 const send = () => {
   sendMessage(message.value);
-  console.log();
-
   message.value = '';
 };
 </script>

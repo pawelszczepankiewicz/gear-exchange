@@ -22,9 +22,10 @@ export function useChat(recipientUid: string) {
   watch(
     currentUserChatProduct,
     (newValue) => {
-      // console.log(
-      //   `messages/${user.value.uid}/${currentUserChatProduct.value.id}/${recipientUid}`
-      // );
+      console.log(
+        `messages/${user.value.uid}/${currentUserChatProduct.value.id}/${recipientUid}`
+      );
+      console.log(user.value);
 
       if (user) {
         messagesRef = dbRef(
@@ -33,8 +34,6 @@ export function useChat(recipientUid: string) {
         );
 
         unsubscribe = onValue(messagesRef, (snapshot) => {
-          console.log('onValueRun');
-
           const data = snapshot.val();
 
           // TODO for each message marked as read onValue triggers
@@ -72,7 +71,7 @@ export function useChat(recipientUid: string) {
   });
 
   const sendMessage = (text: string) => {
-    if (!user.value) return;
+    if (!user.value && recipientUid) return;
 
     const messageData = {
       username: user.value.displayName,
@@ -87,6 +86,8 @@ export function useChat(recipientUid: string) {
       $database,
       `messages/${user.value.uid}/${currentUserChatProduct.value.id}/${recipientUid}`
     );
+    console.log(recipientUid);
+
     const recipientRef = dbRef(
       $database,
       `messages/${recipientUid}/${currentUserChatProduct.value.id}/${user.value.uid}`

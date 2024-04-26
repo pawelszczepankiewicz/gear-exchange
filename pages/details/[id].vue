@@ -1,0 +1,22 @@
+<template>
+  <div class="product-details-page">
+    <ProductDetails v-if="product" :product="product.product" />
+  </div>
+</template>
+
+<script setup lang="ts">
+const route = useRoute();
+const product = ref();
+onMounted(async () => {
+  product.value = await useSingleProduct(route.params.id);
+});
+</script>
+
+<style lang="scss" scoped>
+.product-details-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+</style>

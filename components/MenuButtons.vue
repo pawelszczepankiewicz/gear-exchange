@@ -1,6 +1,10 @@
 <template>
-  <div class="filters-button-section">
-    <button class="menu-button-filters" @click="toggleFilersSidebar">
+  <div class="menu-buttons-section">
+    <button
+      v-if="!$route.params.id"
+      class="menu-button-filters"
+      @click="toggleFilersSidebar"
+    >
       <p class="menu-button-filters-icon"></p>
       <p class="menu-button-text">Filtruj</p>
     </button>
@@ -45,7 +49,7 @@ const toggleAccountSidebar = () => {
 </script>
 
 <style lang="scss" scoped>
-.filters-button-section {
+.menu-buttons-section {
   display: flex;
   gap: 5px;
   justify-content: space-around;
@@ -56,6 +60,8 @@ const toggleAccountSidebar = () => {
   box-shadow: 3px 6px 19px -5px rgba(66, 68, 90, 1);
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
+  position: fixed;
+  inset: auto 0 0 0;
   z-index: 5;
 }
 

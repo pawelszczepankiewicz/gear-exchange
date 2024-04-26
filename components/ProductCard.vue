@@ -1,25 +1,12 @@
 <template>
   <div class="product-card">
-    <div class="image-wrapper">
-      <img
-        v-if="!product.images?.[0]?.url"
-        class="product-image"
-        src="/assets/stock-guitar.jpg"
-        :alt="product.name"
-      />
-      <ImagesCarousel
-        v-else-if="product.images.length > 1"
-        :images-urls="product.images"
-      />
-      <img
-        v-else
-        class="product-image"
-        :src="product.images[0].url"
-        :alt="product.name"
-      />
-    </div>
+    <ProductImages :product="product" />
     <div class="product-description">
-      <div class="product-title">{{ product.name.slice(0, 150) }}</div>
+      <div class="product-title">
+        <NuxtLink :to="`/details/${product.id}`">{{
+          product.name.slice(0, 150)
+        }}</NuxtLink>
+      </div>
       <div class="product-price">
         {{ product.price.amount + getCurrency(product.price.currency) }}
       </div>
@@ -85,10 +72,6 @@
 
 <script setup lang="ts">
 const props = defineProps({
-  seed: {
-    type: Number,
-    required: true,
-  },
   product: {
     type: Object,
     required: true,
@@ -183,18 +166,6 @@ const initializeNewChat = (product) => {
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
 }
 
-.image-wrapper {
-  max-height: 1000px;
-  overflow: hidden;
-}
-
-.product-image {
-  width: 100%;
-  height: 400px;
-  border-radius: 25px;
-  object-fit: cover;
-}
-
 .product-price {
   display: inline-block;
   flex-shrink: 100%;
@@ -203,7 +174,7 @@ const initializeNewChat = (product) => {
   padding: 5px 10px;
   font-weight: 700;
   font-size: 20px;
-  color: #1f2041;
+  color: var(--dark-blue);
 }
 
 .product-title {
@@ -211,6 +182,11 @@ const initializeNewChat = (product) => {
   font-size: 20px;
   font-weight: 600;
   word-wrap: break-word;
+
+  a {
+    text-decoration: none;
+    color: var(--dark-blue);
+  }
 }
 
 .product-specs {

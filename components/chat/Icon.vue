@@ -1,17 +1,22 @@
 <template>
   <div class="chat-icon-wrapper">
-    <div
-      v-for="(message, productId) in messages"
-      class="main-chat-content"
-      @click="openChatbox(message, productId)"
-    >
-      <p class="chat-icon"></p>
-      <div class="chat-info">
-        <p class="chat-product">{{ getProductById(productId) }}</p>
-        <p class="chat-name">{{ getNameById(message) }}</p>
-        <p class="chat-counter">
-          {{ getUnreadMessagesCount(message) }}
-        </p>
+    <!-- this iterates over current user products -->
+    <div v-for="(message, productId) in messages">
+      <!-- this iterates over respients of those chats -->
+      <div
+        v-for="(mes, recId) in message"
+        class="main-chat-content"
+        @click="openChatbox(recId, productId)"
+      >
+        <p class="chat-icon"></p>
+        <div class="chat-info">
+          <p class="chat-product">{{ getProductById(productId) }}</p>
+          <p class="chat-name">{{ getNameById(mes) }}</p>
+          <ChatCounter
+            class="chat-counter"
+            :count="getUnreadMessagesCount(mes)"
+          />
+        </div>
       </div>
     </div>
   </div>
@@ -25,6 +30,20 @@ const currentProducts = ref([]);
 const currentUserChatProduct = useState('currentUserChatProduct');
 const whoWroteToMeId = useState('whoWroteToMeId');
 
+const openChatbox = async (recId, productId: string) => {
+  const clickedFromPlp = useState('clickedFromPlp');
+  clickedFromPlp.value = false;
+
+  //here need recipient ID
+  whoWroteToMeId.value = recId;
+
+  const currentProduct = await useSingleProduct(productId);
+  currentUserChatProduct.value = currentProduct.product.value;
+
+  const isChatboxOpen = useState('isChatboxOpen');
+  isChatboxOpen.value = !isChatboxOpen.value;
+};
+
 watch(messages, async () => {
   if (!messages.value) return;
   const productsIds = Object.keys(messages.value);
@@ -37,10 +56,8 @@ watch(messages, async () => {
 
 const getNameById = (id) => {
   if (!id) return;
-  const firstKey = Object.keys(id)[0];
-  const firstObject = id[firstKey];
-  const secondObject = Object.values(firstObject);
-  const mes = secondObject.find((message) => {
+  const messageArray = Object.values(id);
+  const mes = messageArray.find((message) => {
     return message.userId != user.value.uid;
   });
 
@@ -54,34 +71,17 @@ const getProductById = (id) => {
 const getUnreadMessagesCount = (chat) => {
   let unreadMessages = 0;
 
-  for (const userId in chat) {
-    const userMessages = chat[userId];
+  // Iterate through each message in the user's messages
+  for (const messageId in chat) {
+    const message = chat[messageId];
 
-    // Iterate through each message in the user's messages
-    for (const messageId in userMessages) {
-      const message = userMessages[messageId];
-
-      // If the message is unread, increment the unread count
-      if (message.unread === true) {
-        unreadMessages++;
-      }
+    // If the message is unread, increment the unread count
+    if (message.unread === true) {
+      unreadMessages++;
     }
   }
 
   return unreadMessages;
-};
-
-const openChatbox = async (message, productId: string) => {
-  const clickedFromPlp = useState('clickedFromPlp');
-  clickedFromPlp.value = false;
-
-  whoWroteToMeId.value = Object.keys(message)[0];
-
-  const currentProduct = await useSingleProduct(productId);
-  currentUserChatProduct.value = currentProduct.product.value;
-
-  const isChatboxOpen = useState('isChatboxOpen');
-  isChatboxOpen.value = !isChatboxOpen.value;
 };
 </script>
 

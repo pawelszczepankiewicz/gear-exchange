@@ -22,8 +22,6 @@ export default async function useuseProductsCollectionCollection(
     let docSnap;
 
     if (limitDocs) {
-      console.log('in lim');
-
       const q = query(
         colRef,
         where('name', '>', lastVisible ? lastVisible.id : ''),

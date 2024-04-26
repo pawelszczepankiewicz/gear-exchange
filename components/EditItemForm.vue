@@ -97,7 +97,6 @@ const emit = defineEmits(['editComplete', 'cancel']);
 
 const { user } = useUser();
 const filters = useState<Filter[]>('filters');
-console.log(filters.value);
 
 const originalFilters = computed(() => {
   const originalFilters = [];

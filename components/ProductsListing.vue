@@ -8,7 +8,6 @@
       <ProductCard
         v-for="(product, index) in filteredProducts.slice(0, productsVisible)"
         :product="product"
-        :seed="index"
       />
     </div>
     <div class="not-found" v-else-if="(filteredProducts.length = 0)">
@@ -21,18 +20,19 @@
 </template>
 
 <script setup lang="ts">
-import { collection, getDocs } from 'firebase/firestore';
-
-const products = ref([]);
 const loader = ref<HTMLElement | null>(null);
 const observer = ref(null);
 const productsVisible = ref(9);
 const showLoader = ref(true);
 
-const loadProducts = async () => {
-  const { documents } = await useProductsCollection('guitars');
-  products.value = documents.value;
-};
+const props = defineProps({
+  products: {
+    type: Object,
+    required: true,
+  },
+});
+
+const products = computed(() => props.products);
 
 const appednMoreProducts = () => {
   productsVisible.value += 9;
@@ -45,36 +45,7 @@ const appednMoreProducts = () => {
   }
 };
 
-onMounted(async () => {
-  await loadProducts();
-
-  // Add count to filters
-  const currentFilters = useState('filters');
-
-  products.value.forEach((product) => {
-    const productFilters = product.filters;
-    productFilters.forEach((selectedFilter) => {
-      // Find the corresponding filter option in the filterOptions array
-      const filterOption = currentFilters.value.find(
-        (option) => option.name === selectedFilter.name
-      );
-      if (filterOption) {
-        // Increment the count if the selected filter matches the filter option
-        const selectedOption = filterOption.options.find(
-          (option) => option.name === selectedFilter.selected
-        );
-        if (selectedOption) {
-          if (!selectedOption.hasOwnProperty('count')) {
-            selectedOption.count = 1;
-          } else {
-            selectedOption.count++;
-          }
-        }
-      }
-    });
-  });
-  useState('filters', () => currentFilters.value);
-
+onMounted(() => {
   const handleIntersection = (entries: IntersectionObserverEntry[]) => {
     const entry = entries[0];
     if (entry.isIntersecting) {

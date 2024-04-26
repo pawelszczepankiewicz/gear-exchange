@@ -10,7 +10,7 @@
       <img
         v-else
         class="mini-product-image"
-        src="/assets/stock-guitar.jpg"
+        src="/assets/guitar-bg.jpg"
         alt="Guitar"
       />
     </div>

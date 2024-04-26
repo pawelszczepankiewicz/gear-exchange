@@ -2,10 +2,12 @@
   <div>
     <header class="site-header">
       <button
+        v-if="!$route.params.id"
         class="header-filters-button"
         @click="toggleFiltersSidebar"
       ></button>
-      <div class="header-brand">
+      <p class="go-back-button" @click="goHome" v-else></p>
+      <div class="header-brand" @click="goHome">
         <img src="~/assets/logo_200x200.png" alt="My Logo" class="logo" />
         <h1 class="header-title">Gitarovo</h1>
         <h2 class="header-subtitle">Gitary używane</h2>
@@ -17,12 +19,12 @@
     </header>
 
     <main class="main-content">
-      <FiltersSidebar />
-      <ProductsListing />
+      <FiltersSidebar v-show="!$route.params.id" />
+      <NuxtPage />
       <AccountSidebar />
       <MenuButtons />
       <ChatBox v-if="user && currentUserChatProduct?.userId && isChatboxOpen" />
-      <ChatUnreadIcon />
+      <ChatUnreadIcon v-if="user" />
     </main>
   </div>
 </template>
@@ -30,9 +32,16 @@
 <script setup lang="ts">
 const currentUserChatProduct = useState('currentUserChatProduct');
 const isChatboxOpen = useState('isChatboxOpen');
+const filtersCalculated = useState('filtersCalculated', () => false);
 const { user } = useUser();
 
 useChatListner();
+
+const goHome = () => {
+  navigateTo({
+    path: '/',
+  });
+};
 
 const filtersSidebarHidden = useState('filtersSidebarHidden');
 const toggleFiltersSidebar = () => {
@@ -67,6 +76,19 @@ onBeforeMount(async () => {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  cursor: pointer;
+}
+
+.go-back-button {
+  border: none;
+  background-color: white;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url('@/assets/icons/angle-circle-left-icon.svg');
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  margin: 0 auto 0 10px;
 }
 
 .header-filters-button {
