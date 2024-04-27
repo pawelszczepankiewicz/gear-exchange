@@ -8,7 +8,7 @@
       <p class="menu-button-filters-icon"></p>
       <p class="menu-button-text">Filtruj</p>
     </button>
-    <button v-if="user" class="menu-button-add" @click="toggleAddItemModal">
+    <button class="menu-button-add" @click="toggleAddItemModal">
       <p class="menu-button-add-icon"></p>
       <p class="menu-button-text">Dodaj</p>
     </button>
@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-const { user, loading } = useUser();
+const { user } = useUser();
 
 const filtersSidebarHidden = useState('filtersSidebarHidden');
 const toggleFilersSidebar = () => {
@@ -32,10 +32,14 @@ const toggleFilersSidebar = () => {
 
 const addItemModalVisible = useState('addItemModalVisible');
 const toggleAddItemModal = () => {
-  addItemModalVisible.value = !addItemModalVisible.value;
-  if (window.innerWidth < 700) {
-    accoutSidebarHidden.value = true;
-    filtersSidebarHidden.value = true;
+  if (!user.value) {
+    toggleAccountSidebar();
+  } else {
+    addItemModalVisible.value = !addItemModalVisible.value;
+    if (window.innerWidth < 700) {
+      accoutSidebarHidden.value = true;
+      filtersSidebarHidden.value = true;
+    }
   }
 };
 

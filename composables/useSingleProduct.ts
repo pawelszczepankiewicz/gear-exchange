@@ -17,6 +17,7 @@ export default async function useSingleProduct(productId: string) {
     }
   } catch (error) {
     console.log(error);
+    product.value = {};
   }
 
   return { product };

@@ -150,7 +150,8 @@ const initializeNewChat = (product) => {
 
 .product-specs {
   &-description {
-    margin: 5px 0 10px 0;
+    margin: 10px 0 10px 0;
+    font-size: 18px;
   }
 
   &-more {

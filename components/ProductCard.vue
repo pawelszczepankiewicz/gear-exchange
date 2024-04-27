@@ -145,6 +145,7 @@ const getCreatedDate = (product) => {
 const initializeNewChat = (product) => {
   const clickedFromPlp = useState('clickedFromPlp');
   clickedFromPlp.value = true;
+
   const currentUserChatProduct = useState('currentUserChatProduct');
   currentUserChatProduct.value = product;
 

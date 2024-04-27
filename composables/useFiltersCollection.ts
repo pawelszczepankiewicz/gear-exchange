@@ -19,6 +19,7 @@ export default async function useFiltersCollection(collectionName: string) {
     documents.value = docs;
   } catch (error) {
     console.log(error);
+    documents.value = [];
   }
 
   return { documents };

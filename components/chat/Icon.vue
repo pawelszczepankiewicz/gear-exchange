@@ -44,15 +44,19 @@ const openChatbox = async (recId, productId: string) => {
   isChatboxOpen.value = !isChatboxOpen.value;
 };
 
-watch(messages, async () => {
-  if (!messages.value) return;
-  const productsIds = Object.keys(messages.value);
+watch(
+  messages,
+  async () => {
+    if (!messages.value) return;
+    const productsIds = Object.keys(messages.value);
 
-  for (const productId of productsIds) {
-    const prod = await useSingleProduct(productId);
-    currentProducts.value.push(prod.product.value);
-  }
-});
+    for (const productId of productsIds) {
+      const prod = await useSingleProduct(productId);
+      currentProducts.value.push(prod.product.value);
+    }
+  },
+  { immediate: true }
+);
 
 const getNameById = (id) => {
   if (!id) return;

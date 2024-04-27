@@ -55,6 +55,7 @@
         class="main-input location-input"
         @place-changed="placeChanged"
       />
+      <p v-if="!isLocationCorrect">⚠️ Wprowadź poprawną lokalizację</p>
     </div>
     <InfoText>Tylko miejscowość będzie wyświetlana na ogłoszeniu</InfoText>
     <div class="images-add-section">
@@ -85,13 +86,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-  collection,
-  getDoc,
-  getDocs,
-  setDoc,
-  addDoc,
-} from 'firebase/firestore';
+import { collection, addDoc } from 'firebase/firestore';
 
 const { user } = useUser();
 const filters = useState<Filter[]>('filters');
@@ -103,8 +98,13 @@ const address = ref();
 const ownersName = ref();
 const ownersNumber = ref();
 const transFilter = ref([]);
+const isLocationCorrect = ref(true);
 
 const placeChanged = (place) => {
+  if (place?.address_components) {
+    isLocationCorrect.value = true;
+  }
+
   address.value = {
     address: place.address_components,
     lat: place.geometry.location.lat(),
@@ -124,47 +124,68 @@ watch(itemFiltersData.value, () => {
   }));
 });
 
+function setMissingFiltersToOther(possibleFilters, userSelectedFilters) {
+  // Iterate over possible filters
+  possibleFilters.forEach((possibleFilter) => {
+    // Check if the filter is not already selected by the user
+    const filterExists = userSelectedFilters.some(
+      (userFilter) => userFilter.name === possibleFilter.name
+    );
+
+    // If the filter doesn't exist, add it with the value set to 'other'
+    if (!filterExists) {
+      userSelectedFilters.push({
+        name: possibleFilter.name,
+        selected: 'other',
+      });
+    }
+  });
+}
+
 const submitForm = async () => {
   if (!user) return;
 
+  if (!address.value?.address) {
+    isLocationCorrect.value = false;
+    return;
+  } else {
+    isLocationCorrect.value = true;
+  }
+
   const { $firestore } = useNuxtApp();
   const colRef = collection($firestore, 'guitars');
-
-  // TEMP for adding sample products
-  // const products = useState('products');
-  // products.value.forEach(async (product) => {
-  //   await addDoc(colRef, product);
-  // });
 
   const imageUrls = images.value.map((image) => {
     return { url: image.url, path: `images/${user.value.uid}/${image.name}` };
   });
 
-  await addDoc(colRef, {
-    filters: transFilter.value,
-    name: itemTitle.value.slice(0, 150),
-    description: itemDescription.value?.slice(0, 1500) || '',
-    price: {
-      amount: price.value,
-      currency: 'PLN',
-    },
-    userId: user.value.uid,
-    location: address.value,
-    createdAt: Date.now(),
-    images: imageUrls,
-    owner: {
-      name: ownersName.value,
-      number: ownersNumber.value,
-    },
-    archived: false,
-  });
+  setMissingFiltersToOther(filters.value, transFilter.value);
+  try {
+    await addDoc(colRef, {
+      filters: transFilter.value,
+      name: itemTitle.value.slice(0, 150),
+      description: itemDescription.value?.slice(0, 1500) || '',
+      price: {
+        amount: price.value,
+        currency: 'PLN',
+      },
+      userId: user.value.uid,
+      location: address.value,
+      createdAt: Date.now(),
+      images: imageUrls,
+      owner: {
+        name: ownersName.value,
+        number: ownersNumber.value,
+      },
+      archived: false,
+    });
 
-  // const data = await $fetch('/api/hello');
-  // console.log(data);
-
-  //resetFrom()
-  const addItemModalVisible = useState('addItemModalVisible');
-  addItemModalVisible.value = false;
+    const addItemModalVisible = useState('addItemModalVisible');
+    addItemModalVisible.value = false;
+    window.location.reload();
+  } catch (error) {
+    console.error('Error adding document to Firestore');
+  }
 };
 </script>
 

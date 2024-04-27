@@ -42,7 +42,7 @@
       <p class="delete-product" @click="confirmDelete"></p>
       <BasicModal
         v-if="showDeleteModal"
-        title="Usuń"
+        modal-title="Usuń"
         @confirm="deleteProduct(product)"
         @cancel="closeDeleteModal"
       >
@@ -55,7 +55,13 @@
 
 <script setup lang="ts">
 import { doc, updateDoc, deleteDoc } from 'firebase/firestore';
-import { getStorage, ref as fbRef, deleteObject } from 'firebase/storage';
+import {
+  getStorage,
+  ref as fbRef,
+  deleteObject,
+  uploadString,
+  updateMetadata,
+} from 'firebase/storage';
 
 const props = defineProps({
   seed: {
@@ -93,33 +99,23 @@ const { $firestore } = useNuxtApp();
 
 const editProduct = async (newProductData) => {
   const colRef = doc($firestore, 'guitars', props.product.id);
-  await updateDoc(colRef, newProductData);
-  closeEditModal();
+  try {
+    await updateDoc(colRef, newProductData);
+    closeEditModal();
+  } catch (error) {
+    console.error('Cannot delete.');
+  }
 };
 const deleteProduct = async (product) => {
-  await updateDoc(doc($firestore, 'guitars', product.id), {
-    archived: true,
-  });
-
-  // await deleteDoc(doc($firestore, 'guitars', product.id));
-
-  // const storage = getStorage();
-
-  // product.images.forEach((image) => {
-  //   // Create a reference to the file to delete
-  //   const desertRef = fbRef(storage, image.path);
-
-  //   // Delete the file
-  //   deleteObject(desertRef)
-  //     .then(() => {
-  //       console.log('Deleted!');
-  //     })
-  //     .catch((error) => {
-  //       console.log(error);
-  //     });
-  // });
-
-  closeDeleteModal();
+  try {
+    await updateDoc(doc($firestore, 'guitars', product.id), {
+      archived: true,
+      archivedDate: Date.now(),
+    });
+    closeDeleteModal();
+  } catch (error) {
+    console.error('Cannot delete');
+  }
 };
 </script>
 

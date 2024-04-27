@@ -22,11 +22,6 @@ export function useChat(recipientUid: string) {
   watch(
     currentUserChatProduct,
     (newValue) => {
-      console.log(
-        `messages/${user.value.uid}/${currentUserChatProduct.value.id}/${recipientUid}`
-      );
-      console.log(user.value);
-
       if (user) {
         messagesRef = dbRef(
           $database,

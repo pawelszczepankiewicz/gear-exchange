@@ -28,9 +28,11 @@ const openMessages = () => {
   right: 20px;
   bottom: 70px;
   z-index: 9;
-
   width: 50px;
   height: 50px;
+  background-color: white;
+  border-radius: 50%;
+  border: 1px solid var(--light-dark-color);
   background-image: url('@/assets/icons/speech-bubble-icon.svg');
   background-size: 70%;
   background-repeat: no-repeat;

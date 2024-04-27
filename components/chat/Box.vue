@@ -1,5 +1,5 @@
 <template>
-  <div class="chat-box">
+  <div ref="chatboxRef" class="chat-box">
     <span class="close-chat-button" @click="isChatboxOpen = false"></span>
     <div v-if="currentUserChatProduct" class="chat-product-info">
       <img
@@ -69,10 +69,6 @@ const whoWroteToMeId = useState('whoWroteToMeId');
 const { user } = useUser();
 const clickedFromPlp = useState('clickedFromPlp');
 
-// here problem mixin the ids
-console.log('chat mounted');
-console.log(whoWroteToMeId.value);
-console.log(currentUserChatProduct.value.userId);
 const { messages, sendMessage, messagesLoaded } = useChat(
   clickedFromPlp.value
     ? currentUserChatProduct.value.userId
@@ -83,12 +79,27 @@ const isChatboxOpen = useState('isChatboxOpen');
 
 const bottom = ref(null);
 const message = ref('');
+const chatboxRef = ref();
 
 onMounted(() => {
   nextTick(() => {
     bottom.value?.scrollIntoView({ behavior: 'smooth' });
   });
+
+  setTimeout(() => {
+    document.addEventListener('click', handleClickInside);
+  }, 500);
 });
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleClickInside);
+});
+
+const handleClickInside = (event) => {
+  if (!(chatboxRef.value && chatboxRef.value.contains(event.target))) {
+    isChatboxOpen.value = false;
+  }
+};
 
 watch(
   messages,

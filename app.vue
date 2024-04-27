@@ -9,7 +9,7 @@
       <p class="go-back-button" @click="goHome" v-else></p>
       <div class="header-brand" @click="goHome">
         <img src="~/assets/logo_200x200.png" alt="My Logo" class="logo" />
-        <h1 class="header-title">Gitarovo</h1>
+        <h1 class="header-title">Muzovo</h1>
         <h2 class="header-subtitle">Gitary używane</h2>
       </div>
       <button

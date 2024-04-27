@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 const streeRef = ref();
-const nuxtApp = useNuxtApp();
+let autocomplete;
 
 const logLoc = () => {
   streeRef.value;
@@ -21,7 +21,7 @@ const emit = defineEmits(['placeChanged']);
 
 onMounted(() => {
   if (!google) return;
-  const autocomplete = new google.maps.places.Autocomplete(streeRef.value, {
+  autocomplete = new google.maps.places.Autocomplete(streeRef.value, {
     types: ['address'],
     componentRestrictions: { country: 'pl' },
     fields: ['address_components', 'geometry'],
@@ -30,6 +30,10 @@ onMounted(() => {
   google.maps.event.addListener(autocomplete, 'place_changed', () => {
     emit('placeChanged', autocomplete.getPlace());
   });
+});
+
+onUnmounted(() => {
+  google.maps.event.clearInstanceListeners(autocomplete);
 });
 </script>
 

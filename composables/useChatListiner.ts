@@ -9,6 +9,7 @@ export function useChatListner() {
   let newMessagesRef = null;
   let unsubscribe = null;
 
+  // can use here onAuthStateChanges()
   watch(
     user,
     (newValue) => {

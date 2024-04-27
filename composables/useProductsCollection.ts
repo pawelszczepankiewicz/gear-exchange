@@ -10,7 +10,7 @@ import {
 const documents = ref([]);
 const lastFetched = ref(null);
 
-export default async function useuseProductsCollectionCollection(
+export default async function useProductsCollection(
   collectionName: string,
   limitDocs?: number,
   lastVisible?: Object

@@ -7,6 +7,7 @@
         @click="toggleFilersSidebar"
       ></p>
     </div>
+    <h3 class="filter-location-title">Moja lokalizacja 📌</h3>
     <LocationInput class="filter-location" @place-changed="placeChanged" />
     <div class="sidebar-filters" v-for="filter in filters" :key="filter.name">
       <Accordion
@@ -34,7 +35,6 @@
 </template>
 
 <script setup lang="ts">
-import { collection, getDocs, addDoc } from 'firebase/firestore';
 const currentLocation = ref();
 const filtersSidebarHidden = useState('filtersSidebarHidden', () => true);
 
@@ -157,6 +157,10 @@ const getSelectedFiltersCount = (filter) => {
 }
 
 .filter-location {
+  &-title {
+    margin: 10px 0 0 10px;
+  }
+
   width: 92%;
   height: 45px;
   margin: 10px;

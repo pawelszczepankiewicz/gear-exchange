@@ -20,8 +20,6 @@ import {
 } from 'firebase/firestore';
 const { user } = useUser();
 const documents = ref(null);
-
-// Wait for loading to be false and user data to be available
 const { $firestore } = useNuxtApp();
 
 try {
@@ -30,13 +28,27 @@ try {
     where('userId', '==', user.value.uid)
   );
 
-  const unsub = onSnapshot(q, (querySnapshot) => {
-    let docs = [];
-    querySnapshot.docs.forEach((doc) => {
-      docs.push({ ...doc.data(), id: doc.id });
-    });
-    documents.value = docs;
-  });
+  const unsub = onSnapshot(
+    q,
+    (querySnapshot) => {
+      let docs = [];
+      querySnapshot.docs.forEach((doc) => {
+        docs.push({ ...doc.data(), id: doc.id });
+      });
+
+      docs.sort((a, b) => {
+        if (a.archived && !b.archived) return 1;
+        if (!a.archived && b.archived) return -1;
+        return 0;
+      });
+
+      documents.value = docs;
+    },
+    (error) => {
+      console.error('Error fetching documents: ', error);
+      documents.value = [];
+    }
+  );
 
   watchEffect((onInvalidate) => {
     onInvalidate(() => unsub());

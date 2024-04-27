@@ -40,7 +40,7 @@ const emit = defineEmits(['confirm', 'cancel']);
 }
 
 .modal-title {
-  margin: 0;
+  margin: 0 0 10px 0;
 }
 
 .modal-content {
