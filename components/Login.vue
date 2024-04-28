@@ -14,10 +14,8 @@ const { login, error } = useLogin();
 const loginUser = async () => {
   await login(email.value, password.value);
 
-  if (!error.value) {
-    console.log('LOGIN SUCCESS');
-  } else {
-    console.log('ERROR: ', error);
+  if (error.value) {
+    console.log('Login failed');
   }
 };
 

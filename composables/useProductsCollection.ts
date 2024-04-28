@@ -45,7 +45,7 @@ export default async function useProductsCollection(
     });
     documents.value = docs;
   } catch (error) {
-    console.log(error);
+    console.error(error);
   }
 
   return { documents, lastFetched };

@@ -11,7 +11,6 @@ const { $auth } = useNuxtApp();
 
 const signoutUser = () => {
   signOut($auth);
-  console.log('sign out');
 };
 </script>
 

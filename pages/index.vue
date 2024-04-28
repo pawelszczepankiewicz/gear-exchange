@@ -1,7 +1,5 @@
 <template>
-  <div>
-    <ProductsListing :products="products" />
-  </div>
+  <div><ProductsListing :products="products" /></div>
 </template>
 
 <script setup lang="ts">

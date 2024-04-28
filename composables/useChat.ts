@@ -81,7 +81,6 @@ export function useChat(recipientUid: string) {
       $database,
       `messages/${user.value.uid}/${currentUserChatProduct.value.id}/${recipientUid}`
     );
-    console.log(recipientUid);
 
     const recipientRef = dbRef(
       $database,

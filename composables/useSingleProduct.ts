@@ -16,7 +16,7 @@ export default async function useSingleProduct(productId: string) {
       product.value = { ...docSnapshot.data(), id: docSnapshot.id };
     }
   } catch (error) {
-    console.log(error);
+    console.error(error);
     product.value = {};
   }
 
