@@ -2,7 +2,8 @@
   <Teleport to="body">
     <div class="modal" @click.self="$emit('cancel')">
       <div class="modal-content">
-        <h2 class="modal-title">{{ modalTitle }}</h2>
+        <CloseButton class="close-button" @click="$emit('cancel')" />
+        <h2 v-if="modalTitle" class="modal-title">{{ modalTitle }}</h2>
         <slot></slot>
         <div v-if="showButtons" class="modal-actions">
           <button class="modal-button" @click="$emit('confirm')">Tak</button>
@@ -44,6 +45,7 @@ const emit = defineEmits(['confirm', 'cancel']);
 }
 
 .modal-content {
+  position: relative;
   background-color: white;
   display: flex;
   flex-direction: column;
@@ -53,6 +55,7 @@ const emit = defineEmits(['confirm', 'cancel']);
   max-width: 1300px;
   max-height: calc(100vh - 50px);
   overflow-y: auto;
+  margin: 10px;
 }
 
 .modal-actions {
@@ -65,5 +68,14 @@ const emit = defineEmits(['confirm', 'cancel']);
 .modal-button {
   @include button-primary;
   padding: 10px 15px;
+}
+
+.close-button {
+  position: absolute;
+  right: 10px;
+  top: 0;
+  background-color: white;
+  border-radius: 50%;
+  outline: 3px solid white;
 }
 </style>

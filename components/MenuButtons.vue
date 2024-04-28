@@ -83,6 +83,10 @@ const toggleAccountSidebar = () => {
       height: 25px;
       cursor: pointer;
       margin: 0 10px 0 auto;
+
+      @include for-ultra-small() {
+        display: none;
+      }
     }
   }
 
@@ -100,6 +104,10 @@ const toggleAccountSidebar = () => {
       height: 25px;
       cursor: pointer;
       margin: 0 10px 0 auto;
+
+      @include for-ultra-small() {
+        display: none;
+      }
     }
   }
 
@@ -117,6 +125,10 @@ const toggleAccountSidebar = () => {
       height: 25px;
       cursor: pointer;
       margin: 0 10px 0 auto;
+
+      @include for-ultra-small() {
+        display: none;
+      }
     }
   }
 }

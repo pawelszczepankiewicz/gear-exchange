@@ -5,13 +5,13 @@
         :class="['auth-select-button', { active: loginSelection }]"
         @click="loginSelection = true"
       >
-        Log in
+        Zaloguj
       </button>
       <button
         :class="['auth-select-button', { active: !loginSelection }]"
         @click="loginSelection = false"
       >
-        Sign in
+        Nowe konto
       </button>
     </div>
     <Signup v-if="!user && !loginSelection" />

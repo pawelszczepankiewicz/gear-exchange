@@ -49,7 +49,7 @@
     <div class="bottom">
       <div class="container-sm">
         <form class="message-form" v-if="user" @submit.prevent="send">
-          <input
+          <textarea
             class="message-input"
             v-model="message"
             placeholder="Napisz..."
@@ -219,6 +219,10 @@ const send = () => {
   border-radius: 10px;
   padding: 5px;
   flex-grow: 1;
+  resize: none;
+  font-size: 16px;
+
+  @include hide-scrollbar;
 
   &:focus {
     outline: 1px solid var(--medium-grey);

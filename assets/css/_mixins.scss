@@ -1,3 +1,9 @@
+@mixin for-ultra-small() {
+  @media (max-width: 360px) {
+    @content;
+  }
+}
+
 @mixin for-tablet() {
   @media (min-width: 720px) {
     @content;

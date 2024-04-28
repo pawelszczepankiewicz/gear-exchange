@@ -1,6 +1,8 @@
 <template>
   <div class="product-card">
-    <ProductImages :product="product" />
+    <NuxtLink :to="`/details/${product.id}`">
+      <ProductImages :product="product" />
+    </NuxtLink>
     <div class="product-description">
       <div class="product-title">
         <NuxtLink :to="`/details/${product.id}`">{{
@@ -96,8 +98,10 @@ const getLocation = computed(() => {
     return calculateDistance(
       location.value.lat,
       location.value.lng,
-      52.2338366,
-      21.0213908
+
+      //TODO hardcoded
+      props.product.location.lat,
+      props.product.location.lng
     );
   } else {
     return 'wybierz lokalizację by wyświetlić...';

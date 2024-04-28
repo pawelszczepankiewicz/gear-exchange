@@ -57,7 +57,8 @@ const handleFileUpload = async (event: Event) => {
       contentType: file.type,
     };
 
-    const uploadTask = uploadBytesResumable(fileRef, file, metadata);
+    const resizedBlob = await optimizeImageSize(file, 1000, 1000);
+    const uploadTask = uploadBytesResumable(fileRef, resizedBlob, metadata);
 
     // Listen for state changes, errors, and completion of the upload.
     uploadTask.on(
@@ -83,7 +84,7 @@ const handleFileUpload = async (event: Event) => {
       () => {
         // Upload completed successfully, now we can get the download URL
         getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-          // console.log('File available at', downloadURL);
+          console.log('File available at', downloadURL);
           // Add the uploaded image to the images array
           images.value.push({ name: file.name, url: downloadURL });
 

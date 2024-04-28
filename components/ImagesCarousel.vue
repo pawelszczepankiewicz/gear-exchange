@@ -2,11 +2,23 @@
   <div class="carousel">
     <div class="inner" ref="inner" :style="innerStyles">
       <div class="card" v-for="image in imagesUrls" :key="image.url">
-        <img class="product-image" :src="image.url" />
+        <img
+          class="product-image-carousel"
+          :src="image.url"
+          @click="openImageModal(image.url)"
+          loading="lazy"
+        />
       </div>
     </div>
     <button class="previous-button" @click="prev"></button>
     <button class="next-button" @click="next"></button>
+    <BasicModal
+      v-if="showImageModal"
+      :show-buttons="false"
+      @cancel="showImageModal = false"
+    >
+      <img class="image-in-modal" :src="modalImageUrl" loading="lazy" />
+    </BasicModal>
   </div>
 </template>
 
@@ -22,6 +34,8 @@ export default {
       innerStyles: {},
       step: '',
       transitioning: false,
+      showImageModal: false,
+      modalImageUrl: '',
     };
   },
   mounted() {
@@ -29,6 +43,10 @@ export default {
     this.resetTranslate();
   },
   methods: {
+    openImageModal(url) {
+      this.modalImageUrl = url;
+      this.showImageModal = true;
+    },
     setStep() {
       const innerWidth = this.$refs.inner.scrollWidth;
       const totalCards = this.imagesUrls.length;
@@ -111,7 +129,7 @@ export default {
   border-radius: 25px;
 }
 
-.product-image {
+.product-image-carousel {
   height: 400px;
   width: 100%;
   border-radius: 25px;
@@ -150,5 +168,9 @@ export default {
   bottom: 10px;
   z-index: 2;
   filter: invert(1) drop-shadow(3px 3px 2px rgba(0, 0, 0, 1));
+}
+
+.image-in-modal {
+  width: 100%;
 }
 </style>

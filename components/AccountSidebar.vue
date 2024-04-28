@@ -17,6 +17,11 @@
           <ChatIcon v-if="user" />
         </Accordion>
       </div>
+      <div v-if="user" class="account-more-actions">
+        <Accordion label="Zarządzaj">
+          <button class="delete-button" @click="deleteUser">Usuń konto</button>
+        </Accordion>
+      </div>
       <div class="account-auth">
         <SigninLogin v-if="!user" />
       </div>
@@ -105,5 +110,11 @@ onMounted(() => {
 
 .account-auth {
   margin: auto 0;
+}
+
+.delete-button {
+  @include button-primary;
+  padding: 10px 15px;
+  margin: 10px 0 100px 5px;
 }
 </style>

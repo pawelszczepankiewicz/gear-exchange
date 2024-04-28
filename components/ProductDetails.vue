@@ -117,12 +117,18 @@ const initializeNewChat = (product) => {
 .product-details-card {
   color: var(--dark-color);
   padding: 10px;
+  margin-bottom: 70px;
   width: 90%;
   max-width: 1000px;
   border-radius: 25px;
   -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
+
+  :deep(.product-image) {
+    height: auto;
+    max-height: 800px;
+  }
 }
 
 .product-price {

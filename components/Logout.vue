@@ -8,9 +8,19 @@
 import { signOut } from 'firebase/auth';
 
 const { $auth } = useNuxtApp();
+const { user } = useUser();
 
 const signoutUser = () => {
   signOut($auth);
+};
+
+const deleteUser = async () => {
+  try {
+    await user.value.delete();
+    console.log('User deleted successfully');
+  } catch (error) {
+    console.error('Error deleting user:', error.message);
+  }
 };
 </script>
 

@@ -1,7 +1,7 @@
 <template>
   <div class="chat-icon-wrapper">
     <!-- this iterates over current user products -->
-    <div v-for="(message, productId) in messages">
+    <div v-if="messages" v-for="(message, productId) in messages">
       <!-- this iterates over respients of those chats -->
       <div
         v-for="(mes, recId) in message"
@@ -19,6 +19,7 @@
         </div>
       </div>
     </div>
+    <div class="chat-no-message" v-else>Brak wiadomości</div>
   </div>
 </template>
 
@@ -157,6 +158,11 @@ const getUnreadMessagesCount = (chat) => {
     outline: 2px solid white;
     font-size: 14px;
     font-weight: 600;
+  }
+
+  &-no-message {
+    text-align: center;
+    font-style: italic;
   }
 }
 </style>

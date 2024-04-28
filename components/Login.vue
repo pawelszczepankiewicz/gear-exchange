@@ -2,7 +2,7 @@
   <form class="login-form" v-if="!user" @submit.prevent="loginUser">
     <input type="email" name="email" id="email" v-model="email" />
     <input type="password" name="password" id="password" v-model="password" />
-    <button class="login-button" type="submit">Login</button>
+    <button class="login-button" type="submit">Zaloguj</button>
     {{ error }}
   </form>
 </template>

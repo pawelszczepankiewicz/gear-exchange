@@ -5,6 +5,7 @@
       class="product-image"
       src="/assets//guitar-bg.jpg"
       :alt="product.name"
+      loading="lazy"
     />
     <ImagesCarousel
       v-else-if="product.images.length > 1"
@@ -15,6 +16,7 @@
       class="product-image"
       :src="product.images[0].url"
       :alt="product.name"
+      loading="lazy"
     />
   </div>
 </template>
@@ -30,7 +32,7 @@ const props = defineProps({
 
 <style lang="scss" scoped>
 .image-wrapper {
-  max-height: 1000px;
+  max-height: 1400px;
   overflow: hidden;
 }
 

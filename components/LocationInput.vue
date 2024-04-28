@@ -20,7 +20,6 @@ const logLoc = () => {
 const emit = defineEmits(['placeChanged']);
 
 onMounted(() => {
-  if (!google) return;
   autocomplete = new google.maps.places.Autocomplete(streeRef.value, {
     types: ['address'],
     componentRestrictions: { country: 'pl' },

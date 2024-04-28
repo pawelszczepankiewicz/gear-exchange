@@ -1,5 +1,5 @@
 <template>
-  <div class="my-items-wrapper">
+  <div v-if="documents && documents.length > 0" class="my-items-wrapper">
     <MiniProductCard
       v-for="(product, index) in documents"
       class="mini-product-card"
@@ -8,16 +8,11 @@
       :seed="index"
     />
   </div>
+  <div class="no-my-items" v-else>Brak ogłoszeń</div>
 </template>
 
 <script setup lang="ts">
-import {
-  collection,
-  query,
-  where,
-  getDocs,
-  onSnapshot,
-} from 'firebase/firestore';
+import { collection, query, where, onSnapshot } from 'firebase/firestore';
 const { user } = useUser();
 const documents = ref(null);
 const { $firestore } = useNuxtApp();
@@ -66,5 +61,11 @@ try {
   max-height: calc(100vh - 350px);
 
   @include hide-scrollbar;
+}
+
+.no-my-items {
+  text-align: center;
+  font-style: italic;
+  margin-top: 5px;
 }
 </style>
