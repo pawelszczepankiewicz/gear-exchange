@@ -50,19 +50,13 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps({
-  product: {
-    type: Object,
-    required: true,
-  },
-});
-
 const { user } = useUser();
-
-const showNumber = ref(false);
-
+const route = useRoute();
 const filters = useState('filters');
-const location = useState('location');
+const currentProduct = await useSingleProduct(route.params.id);
+
+const product = ref(currentProduct.product);
+const showNumber = ref(false);
 
 const getFilterName = (selectedFilter: SelectedFilter) => {
   if (!filters.value) return;

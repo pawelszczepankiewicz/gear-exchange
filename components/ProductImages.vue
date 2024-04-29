@@ -17,7 +17,20 @@
       :src="product.images[0].url"
       :alt="product.name"
       loading="lazy"
+      @click="showSingleImageModal = true"
     />
+    <BasicModal
+      v-if="showSingleImageModal"
+      :show-buttons="false"
+      @cancel="showSingleImageModal = false"
+    >
+      <img
+        class="product-image-modal"
+        :src="product.images[0].url"
+        :alt="product.name"
+        loading="lazy"
+      />
+    </BasicModal>
   </div>
 </template>
 
@@ -28,6 +41,8 @@ const props = defineProps({
     required: true,
   },
 });
+
+const showSingleImageModal = ref(false);
 </script>
 
 <style lang="scss" scoped>
@@ -41,5 +56,9 @@ const props = defineProps({
   height: 400px;
   border-radius: 25px;
   object-fit: cover;
+}
+
+.product-image-modal {
+  width: 100%;
 }
 </style>

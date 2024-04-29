@@ -19,7 +19,17 @@
       </div>
       <div v-if="user" class="account-more-actions">
         <Accordion label="Zarządzaj">
-          <button class="delete-button" @click="deleteUser">Usuń konto</button>
+          <p class="delete-button" @click="showDeleteAccountModal = true">
+            Usuń konto
+          </p>
+          <BasicModal
+            v-if="showDeleteAccountModal"
+            modal-title="Usuń konto"
+            @confirm="deleteUser"
+            @cancel="showDeleteAccountModal = false"
+          >
+            Napewno chcesz usunąć konto?
+          </BasicModal>
         </Accordion>
       </div>
       <div class="account-auth">
@@ -35,9 +45,19 @@
 const { user, loading } = useUser();
 
 const accoutSidebarHidden = useState('accoutSidebarHidden', () => true);
+const showDeleteAccountModal = ref(false);
 
 const hideAccountSidebar = () => {
   accoutSidebarHidden.value = true;
+};
+
+const deleteUser = async () => {
+  try {
+    await user.value.delete();
+    console.log('User deleted successfully');
+  } catch (error) {
+    console.error('Error deleting user');
+  }
 };
 
 onMounted(() => {
@@ -113,8 +133,11 @@ onMounted(() => {
 }
 
 .delete-button {
-  @include button-primary;
-  padding: 10px 15px;
-  margin: 10px 0 100px 5px;
+  padding: 0;
+  margin: 10px 0 0 5px;
+  font-style: italic;
+  text-decoration: underline;
+  color: red;
+  cursor: pointer;
 }
 </style>

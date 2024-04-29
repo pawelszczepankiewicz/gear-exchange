@@ -26,6 +26,10 @@
       <ChatBox v-if="user && currentUserChatProduct?.userId && isChatboxOpen" />
       <ChatUnreadIcon v-if="user" />
     </main>
+
+    <footer>
+      <Footer />
+    </footer>
   </div>
 </template>
 

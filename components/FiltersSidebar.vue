@@ -9,6 +9,8 @@
     </div>
     <h3 class="filter-location-title">Moja lokalizacja 📌</h3>
     <LocationInput class="filter-location" @place-changed="placeChanged" />
+    <h3 class="filter-location-title">Cena</h3>
+    <PriceFilter />
     <div class="sidebar-filters" v-for="filter in filters" :key="filter.name">
       <Accordion
         :label="filter.label"

@@ -58,8 +58,8 @@ const addItemModalVisible = useState('addItemModalVisible', () => false);
   top: 10px;
   left: 10px;
   right: 10px;
+  bottom: 10px;
   max-width: 1300px;
-  max-height: calc(100vh - 50px);
   background-color: white;
   padding: 10px;
   border-radius: 10px;
@@ -69,6 +69,12 @@ const addItemModalVisible = useState('addItemModalVisible', () => false);
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    max-height: 90%;
+  }
+
+  @include for-tablet() {
+    bottom: auto;
+    max-height: 90%;
   }
 }
 

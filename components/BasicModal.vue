@@ -53,9 +53,13 @@ const emit = defineEmits(['confirm', 'cancel']);
   padding: 20px;
   border-radius: 8px;
   max-width: 1300px;
-  max-height: calc(100vh - 50px);
+  max-height: 90%;
   overflow-y: auto;
-  margin: 10px;
+
+  @include for-tablet() {
+    bottom: auto;
+    max-height: 90%;
+  }
 }
 
 .modal-actions {

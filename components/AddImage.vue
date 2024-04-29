@@ -9,6 +9,7 @@
         width="100"
         height="100"
         alt="Uploaded Image"
+        @click="setAsMainImage(index)"
       />
     </div>
     <label class="custom-label" for="file-upload"></label>
@@ -97,6 +98,18 @@ const handleFileUpload = async (event: Event) => {
     );
   }
 };
+
+const setAsMainImage = (index: number) => {
+  if (index !== 0) {
+    // Swap the clicked image with the first image
+    const clickedImage = images.value[index];
+    images.value.splice(index, 1);
+    images.value.unshift(clickedImage);
+
+    // Emit the 'images-uploaded' event with the updated images array
+    emits('images-uploaded', images.value);
+  }
+};
 </script>
 
 <style lang="scss" scoped>
@@ -109,6 +122,11 @@ const handleFileUpload = async (event: Event) => {
   border-radius: 10px;
   margin-right: 10px;
   object-fit: cover;
+  position: relative;
+
+  &:hover {
+    transform: scale(105%);
+  }
 }
 
 .custom-label {

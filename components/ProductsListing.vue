@@ -24,6 +24,7 @@ const loader = ref<HTMLElement | null>(null);
 const observer = ref(null);
 const productsVisible = ref(9);
 const showLoader = ref(true);
+const priceFilter = useState('priceFilter');
 
 const props = defineProps({
   products: {
@@ -69,7 +70,7 @@ onMounted(() => {
 const selectedFilters = useState('selectedFilters');
 
 const filteredProducts = computed(() => {
-  if (Object.keys(selectedFilters).length === 0) {
+  if (Object.keys(selectedFilters).length === 0 && !priceFilter.value) {
     return products.value;
   }
 
@@ -85,22 +86,33 @@ const filteredProducts = computed(() => {
     {}
   );
 
-  // Filter products
-  return products.value.filter((product) => {
-    return Object.entries(selectedFiltersByCategory).every(
-      ([category, values]) => {
-        // Check if at least one filter in the product matches the selected filters in the same category
-        return values.some((selectedValue) =>
-          product.filters.some((productFilter) => {
-            return (
-              productFilter.name === category &&
-              productFilter.selected === selectedValue
-            );
-          })
-        );
-      }
-    );
-  });
+  const filteredProducts = products.value
+    .filter((product) => {
+      return Object.entries(selectedFiltersByCategory).every(
+        ([category, values]) => {
+          // Check if at least one filter in the product matches the selected filters in the same category
+          return values.some((selectedValue) =>
+            product.filters.some((productFilter) => {
+              return (
+                productFilter.name === category &&
+                productFilter.selected === selectedValue
+              );
+            })
+          );
+        }
+      );
+    })
+    .filter((product) => {
+      if (!(priceFilter.value?.minPrice || priceFilter.value?.maxPrice))
+        return product;
+
+      return (
+        product.price.amount >= priceFilter.value.minPrice &&
+        product.price.amount <= priceFilter.value.maxPrice
+      );
+    });
+
+  return filteredProducts;
 });
 </script>
 

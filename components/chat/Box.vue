@@ -54,6 +54,7 @@
             v-model="message"
             placeholder="Napisz..."
             required
+            @keydown.enter.prevent="send"
           />
           <button class="message-send-button" type="submit"></button>
         </form>
@@ -112,6 +113,8 @@ watch(
 );
 
 const send = () => {
+  if (!message.value.trim()) return;
+
   sendMessage(message.value);
   message.value = '';
 };

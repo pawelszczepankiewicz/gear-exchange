@@ -3,7 +3,7 @@
     <input type="email" name="email" id="email" v-model="email" />
     <input type="password" name="password" id="password" v-model="password" />
     <button class="login-button" type="submit">Zaloguj</button>
-    {{ error }}
+    <p v-if="error" class="login-error-meassage">Błąd logowania</p>
   </form>
 </template>
 
@@ -60,5 +60,11 @@ input {
   margin: 0 auto;
   padding: 10px 20px;
   width: 215px;
+}
+
+.login-error-meassage {
+  color: red;
+  font-style: italic;
+  margin: 0;
 }
 </style>

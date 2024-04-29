@@ -59,7 +59,7 @@
     </div>
     <InfoText>Tylko miejscowość będzie wyświetlana na ogłoszeniu</InfoText>
     <div class="images-add-section">
-      <h5>Dodaj zdjęcia</h5>
+      <h5>Dodaj zdjęcia (kliknij by ustawić jako główne)</h5>
       <AddImage class="add-image" @images-uploaded="setImages" />
     </div>
     <InfoText

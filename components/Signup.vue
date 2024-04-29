@@ -24,7 +24,10 @@ onMounted(() => {
     },
     signInFlow: 'popup',
     signInOptions: [
-      firebase.auth.EmailAuthProvider.PROVIDER_ID,
+      {
+        provider: firebase.auth.EmailAuthProvider.PROVIDER_ID,
+        customParameters: { locale: 'pl_PL' },
+      },
       firebase.auth.GoogleAuthProvider.PROVIDER_ID,
     ],
     signInSuccessUrl: '/',

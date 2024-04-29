@@ -24,8 +24,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   const firestore = getFirestore(app);
   const database = getDatabase(app);
   const auth = getAuth(app);
+  const fbui = new firebaseui.auth.AuthUI(auth);
   const analytics = getAnalytics(app);
-  const fbui = new firebaseui.auth.AuthUI(getAuth());
 
   nuxtApp.vueApp.provide('firestore', firestore);
   nuxtApp.provide('firestore', firestore);
