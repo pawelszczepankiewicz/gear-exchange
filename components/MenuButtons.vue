@@ -135,5 +135,9 @@ const toggleAccountSidebar = () => {
 
 .menu-button-text {
   margin: 0 auto 0 0;
+
+  @include for-ultra-small() {
+    margin: 0 auto;
+  }
 }
 </style>

@@ -10,8 +10,8 @@
         :product="product"
       />
     </div>
-    <div class="not-found" v-else-if="(filteredProducts.length = 0)">
-      Brak wyników!
+    <div class="not-found" v-else-if="filteredProducts.length == 0">
+      <LoadSpinner class="loader-spinner" />
     </div>
     <div v-if="showLoader" ref="loader">
       <LoadSpinner class="loader-spinner" />
@@ -123,7 +123,8 @@ const filteredProducts = computed(() => {
   flex-wrap: wrap;
   justify-content: center;
   max-width: 1350px;
-  margin: 0 auto 80px auto;
+  margin: 0 auto 20px auto;
+  height: 100%;
 }
 
 .loader-spinner {

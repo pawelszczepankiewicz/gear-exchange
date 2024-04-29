@@ -22,17 +22,27 @@
           v-for="option in filter.options"
           :key="option.name"
         >
-          <input
-            class="filters-sidebar-checkbox"
-            type="checkbox"
-            :value="{ name: filter.name, selected: option.name }"
-            @change="onSelectedFilters($event, filter.name, option.name)"
-          />
-          {{ option.label }}
-          <span class="filters-counter">({{ option.count ?? 0 }})</span>
+          <label>
+            <input
+              class="filters-sidebar-checkbox"
+              type="checkbox"
+              :value="{ name: filter.name, selected: option.name }"
+              @change="onSelectedFilters($event, filter.name, option.name)"
+            />
+            {{ option.label }}
+          </label>
+          <span class="filters-counter"> ({{ option.count ?? 0 }})</span>
         </p>
       </Accordion>
     </div>
+    <div class="accept-filters-button-wrapper">
+      <button @click="toggleFilersSidebar" class="accept-filters-button">
+        Zatwierdź
+      </button>
+    </div>
+    <p class="filter-missing">
+      Brakuje filtra? <span class="filter-missing-link">Daj nam znać!</span>
+    </p>
   </div>
 </template>
 
@@ -190,5 +200,31 @@ const getSelectedFiltersCount = (filter) => {
   position: fixed;
   inset: auto 0 0 0;
   text-align: center;
+}
+
+.accept-filters-button {
+  &-wrapper {
+    width: 100%;
+    position: sticky;
+    bottom: 10px;
+    text-align: center;
+  }
+
+  @include button-primary;
+  margin: 10px 0 0 0;
+  padding: 10px;
+  -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
+  -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
+  box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
+}
+
+.filter-missing {
+  text-align: center;
+  font-style: italic;
+
+  &-link {
+    text-decoration: underline;
+    cursor: pointer;
+  }
 }
 </style>

@@ -61,7 +61,14 @@
       >
         <button @click="showNumber = true" class="contact-button">
           <span v-if="!showNumber">Zadzwoń / SMS</span
-          ><span v-else>{{ product.owner?.number || '...' }}</span>
+          ><span v-else
+            ><a
+              v-if="product.owner?.number"
+              :href="`tel:${product.owner?.number}`"
+              >{{ product.owner?.number }}</a
+            >
+            <span v-else>...</span></span
+          >
         </button>
         <button
           @click="initializeNewChat(product)"
@@ -284,6 +291,10 @@ const initializeNewChat = (product) => {
   @include button-primary;
   padding: 15px;
   width: 100%;
+
+  a {
+    color: var(--dark-blue);
+  }
 }
 
 .chat-button {
