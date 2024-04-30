@@ -1,10 +1,24 @@
 <template>
   <div class="footer-wrapper">
     <ul class="footer-list">
-      <li class="footer-link">Regulamin</li>
-      <li class="footer-link">Polityka prywatności</li>
-      <li class="footer-link">Polityka cookies</li>
-      <li class="footer-link">Pomoc</li>
+      <li class="footer-link">
+        <NuxtLink to="/terms"
+          ><span class="footer-link">Regulamin</span></NuxtLink
+        >
+      </li>
+      <li class="footer-link">
+        <NuxtLink to="/privacy"
+          ><span class="footer-link">Polityka prywatności</span></NuxtLink
+        >
+      </li>
+      <li class="footer-link">
+        <NuxtLink to="/cookies"
+          ><span class="footer-link">Polityka cookies</span></NuxtLink
+        >
+      </li>
+      <li class="footer-link">
+        <NuxtLink to="/help"><span class="footer-link">Pomoc</span></NuxtLink>
+      </li>
     </ul>
   </div>
 </template>
@@ -29,5 +43,6 @@
   margin: 5px 0;
   text-decoration: underline;
   cursor: pointer;
+  color: var(--dark-color);
 }
 </style>

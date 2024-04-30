@@ -1,15 +1,17 @@
 <template>
   <div class="carousel">
-    <div class="inner" ref="inner" :style="innerStyles">
-      <div class="card" v-for="image in imagesUrls" :key="image.url">
-        <img
-          class="product-image-carousel"
-          :src="image.url"
-          @click="openImageModal(image.url)"
-          loading="lazy"
-        />
+    <NuxtLink :to="`/details/${product.id}`">
+      <div class="inner" ref="inner" :style="innerStyles">
+        <div class="card" v-for="image in imagesUrls" :key="image.url">
+          <img
+            class="product-image-carousel"
+            :src="image.url"
+            @click="openImageModal(image.url)"
+            loading="lazy"
+          />
+        </div>
       </div>
-    </div>
+    </NuxtLink>
     <button class="previous-button" @click="prev"></button>
     <button class="next-button" @click="next"></button>
     <BasicModal
@@ -27,6 +29,10 @@ export default {
   props: {
     imagesUrls: {
       type: Array,
+    },
+    product: {
+      type: Object,
+      required: true,
     },
   },
   data() {
@@ -149,6 +155,7 @@ export default {
   background-position: center;
   left: 10px;
   bottom: 10px;
+  cursor: pointer;
   z-index: 2;
   filter: invert(1) drop-shadow(3px 3px 2px rgba(0, 0, 0, 1));
 }
@@ -166,6 +173,7 @@ export default {
   background-position: center;
   right: 10px;
   bottom: 10px;
+  cursor: pointer;
   z-index: 2;
   filter: invert(1) drop-shadow(3px 3px 2px rgba(0, 0, 0, 1));
 }

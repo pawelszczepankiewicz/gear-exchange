@@ -1,24 +1,27 @@
 <template>
   <div class="image-wrapper">
-    <img
-      v-if="!product.images?.[0]?.url"
-      class="product-image"
-      src="/assets//guitar-bg.jpg"
-      :alt="product.name"
-      loading="lazy"
-    />
+    <NuxtLink v-if="!product.images?.[0]?.url" :to="`/details/${product.id}`">
+      <img
+        class="product-image"
+        src="/assets//guitar-bg.jpg"
+        :alt="product.name"
+        loading="lazy"
+      />
+    </NuxtLink>
     <ImagesCarousel
       v-else-if="product.images.length > 1"
       :images-urls="product.images"
+      :product="product"
     />
-    <img
-      v-else
-      class="product-image"
-      :src="product.images[0].url"
-      :alt="product.name"
-      loading="lazy"
-      @click="showSingleImageModal = true"
-    />
+    <NuxtLink v-else :to="`/details/${product.id}`">
+      <img
+        class="product-image"
+        :src="product.images[0].url"
+        :alt="product.name"
+        loading="lazy"
+        @click="showSingleImageModal = true"
+      />
+    </NuxtLink>
     <BasicModal
       v-if="showSingleImageModal"
       :show-buttons="false"

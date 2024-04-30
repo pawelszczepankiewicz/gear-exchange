@@ -1,8 +1,6 @@
 <template>
   <div class="product-card">
-    <NuxtLink :to="`/details/${product.id}`">
-      <ProductImages :product="product" />
-    </NuxtLink>
+    <ProductImages :product="product" />
     <div class="product-description">
       <div class="product-title">
         <NuxtLink :to="`/details/${product.id}`">{{

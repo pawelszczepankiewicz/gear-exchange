@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="all-content">
     <header class="site-header">
       <button
         v-if="!$route.params.id"
@@ -27,7 +27,7 @@
       <ChatUnreadIcon v-if="user" />
     </main>
 
-    <footer>
+    <footer class="footer-main-wrapper">
       <Footer />
     </footer>
   </div>
@@ -68,6 +68,12 @@ onBeforeMount(async () => {
 </script>
 
 <style lang="scss" scoped>
+.all-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 .site-header {
   text-align: center;
   display: flex;
@@ -132,7 +138,11 @@ onBeforeMount(async () => {
 }
 
 .logo {
-  width: 50px; /* Adjust the width as needed */
-  height: auto; /* Maintain aspect ratio */
+  width: 50px;
+  height: auto;
+}
+
+.footer-main-wrapper {
+  flex-shrink: 0;
 }
 </style>

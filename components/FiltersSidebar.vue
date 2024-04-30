@@ -41,13 +41,25 @@
       </button>
     </div>
     <p class="filter-missing">
-      Brakuje filtra? <span class="filter-missing-link">Daj nam znać!</span>
+      Brakuje filtra lub jest błąd?
+      <span @click="isSuggestionModalOpened = true" class="filter-missing-link"
+        >Daj nam znać!</span
+      >
     </p>
+    <BasicModal
+      class="suggestion-modal"
+      v-if="isSuggestionModalOpened"
+      :show-buttons="false"
+      @cancel="isSuggestionModalOpened = false"
+    >
+      <SuggestionBox @close="isSuggestionModalOpened = false" />
+    </BasicModal>
   </div>
 </template>
 
 <script setup lang="ts">
 const currentLocation = ref();
+const isSuggestionModalOpened = ref(false);
 const filtersSidebarHidden = useState('filtersSidebarHidden', () => true);
 
 const toggleFilersSidebar = () => {
