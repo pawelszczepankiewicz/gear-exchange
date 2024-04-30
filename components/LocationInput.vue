@@ -2,7 +2,7 @@
   <input
     type="text"
     id="autocomplete"
-    placeholder="Wprowadź ulicę i miejscowość..."
+    placeholder="Wprowadź miejscowość..."
     ref="streeRef"
     @input="logLoc"
     required
@@ -21,7 +21,7 @@ const emit = defineEmits(['placeChanged']);
 
 onMounted(() => {
   autocomplete = new google.maps.places.Autocomplete(streeRef.value, {
-    types: ['address'],
+    types: ['(cities)'],
     componentRestrictions: { country: 'pl' },
     fields: ['address_components', 'geometry'],
   });

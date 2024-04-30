@@ -57,11 +57,14 @@ export const filtersConstantData = [
         label: 'Rezofoniczna',
       },
       {
+        name: 'digital',
+        label: 'MIDI / Digital',
+      },
+      {
         label: 'Inny typ',
         name: 'other',
       },
     ],
-    id: 'piyX09JGf6jG4dD8iyyl',
   },
   {
     name: 'manufacturer',
@@ -153,7 +156,6 @@ export const filtersConstantData = [
     ],
     sortOrder: 2,
     label: 'Marka',
-    id: 'r7BD5LBhkubqSm0lmiFz',
   },
   {
     label: 'Liczba strun',
@@ -213,7 +215,6 @@ export const filtersConstantData = [
       },
     ],
     name: 'stringsCount',
-    id: 'bRTG4CKufq0tttN0ae2d',
   },
   {
     name: 'hand',
@@ -233,7 +234,6 @@ export const filtersConstantData = [
         name: 'other',
       },
     ],
-    id: 'K5nZ7FyfR1CeP7rZ4x52',
   },
   {
     label: 'Progi',
@@ -325,10 +325,6 @@ export const filtersConstantData = [
         name: '30',
       },
       {
-        name: 'fan',
-        label: 'Wachlarzowe',
-      },
-      {
         name: 'fretless',
         label: 'Bezprogowa',
       },
@@ -337,20 +333,11 @@ export const filtersConstantData = [
         label: 'Inne',
       },
     ],
-    id: 'YQtIsdTK9G1ixFVEsQYd',
   },
   {
     name: 'pickup',
     label: 'Przetworniki',
     options: [
-      {
-        name: 'aktiv',
-        label: 'Aktywny',
-      },
-      {
-        name: 'passive',
-        label: 'Pasywny',
-      },
       {
         label: 'H',
         name: 'h',
@@ -444,10 +431,6 @@ export const filtersConstantData = [
         label: 'T-Style',
       },
       {
-        label: 'Piezo',
-        name: 'pizeo',
-      },
-      {
         label: 'Sustainiac',
         name: 'sustainiac',
       },
@@ -457,7 +440,6 @@ export const filtersConstantData = [
       },
     ],
     sortOrder: 6,
-    id: 'SuWa4N8CAagYJ7CjhKzs',
   },
   {
     name: 'construction',
@@ -481,7 +463,6 @@ export const filtersConstantData = [
       },
     ],
     label: 'Konstruckja',
-    id: '7HBbyH8wstAe0Bx47KFl',
   },
   {
     label: 'Menzura',
@@ -652,12 +633,15 @@ export const filtersConstantData = [
         label: '>980mm',
       },
       {
+        name: 'fan',
+        label: 'Wachlarzowe (zmienna)',
+      },
+      {
         label: 'Inna',
         name: 'other',
       },
     ],
     sortOrder: 8,
-    id: '38IDvaGn9PN4UnvNc4lC',
   },
   {
     label: 'Materiał gryfu',
@@ -773,7 +757,6 @@ export const filtersConstantData = [
         name: 'other',
       },
     ],
-    id: '0FyfkvslmWN2ZbJXJrcF',
   },
   {
     name: 'bridge',
@@ -805,7 +788,6 @@ export const filtersConstantData = [
         name: 'other',
       },
     ],
-    id: '8Ud47wbmVUrc9E8hoQkF',
   },
   {
     sortOrder: 11,
@@ -865,7 +847,6 @@ export const filtersConstantData = [
     ],
     label: 'Grupa kolorystyczna',
     name: 'colour',
-    id: 'Zi6QVdwWwIhOXTBQ8BKy',
   },
   {
     name: 'size',
@@ -901,7 +882,6 @@ export const filtersConstantData = [
     ],
     sortOrder: 12,
     label: 'Rozmiar',
-    id: 'cjQb4dkEiyMlkKPB1lb3',
   },
   {
     label: 'Główka gryfu',
@@ -921,7 +901,6 @@ export const filtersConstantData = [
     ],
     name: 'stockType',
     sortOrder: 13,
-    id: 'n7iH1NtNBP5Mm2ZbXCOI',
   },
   {
     label: 'Styl',
@@ -945,6 +924,18 @@ export const filtersConstantData = [
         name: 'doubleCut',
       },
       {
+        label: 'Explorer',
+        name: 'explorer',
+      },
+      {
+        label: 'X-Style',
+        name: 'xstyle',
+      },
+      {
+        label: 'V-Style',
+        name: 'v-style',
+      },
+      {
         label: 'Heavy',
         name: 'heavy',
       },
@@ -953,7 +944,6 @@ export const filtersConstantData = [
         name: 'other',
       },
     ],
-    id: 'p4tiwQg4byCQh5ti2bMa',
   },
   {
     label: 'Materiał korpusu',
@@ -1069,7 +1059,6 @@ export const filtersConstantData = [
     ],
     sortOrder: 15,
     name: 'body',
-    id: 'qYJ0dQTxNPFShj0WI8U8',
   },
   {
     name: 'freatboard',
@@ -1185,6 +1174,280 @@ export const filtersConstantData = [
     ],
     sortOrder: 16,
     label: 'Materiał podstrunicy',
-    id: 'w4WKev58Q8PnHTMV0Dny',
+  },
+  {
+    name: 'tuners',
+    options: [
+      {
+        name: 'normal',
+        label: 'Zwykłe',
+      },
+      {
+        name: 'locking',
+        label: 'Blokowane',
+      },
+      {
+        name: 'other',
+        label: 'Inny',
+      },
+    ],
+    sortOrder: 17,
+    label: 'Typ kluczy',
+  },
+  {
+    name: 'pickuptype',
+    options: [
+      {
+        name: 'aktiv',
+        label: 'Aktywny',
+      },
+      {
+        name: 'passive',
+        label: 'Pasywny',
+      },
+      {
+        label: 'Piezo',
+        name: 'pizeo',
+      },
+      {
+        label: 'midi',
+        name: 'MIDI',
+      },
+      {
+        name: 'mixed',
+        label: 'Mieszane',
+      },
+      {
+        name: 'other',
+        label: 'Inny',
+      },
+    ],
+    sortOrder: 18,
+    label: 'Typ przetworników',
+  },
+  {
+    name: 'input',
+    options: [
+      {
+        name: 'Jack 1/4',
+        label: 'Aktywny',
+      },
+      {
+        name: 'usb',
+        label: 'USB',
+      },
+      {
+        name: 'mixed',
+        label: 'Mieszane',
+      },
+      {
+        name: 'other',
+        label: 'Inny',
+      },
+    ],
+    sortOrder: 19,
+    label: 'Złącza',
+  },
+  {
+    name: 'neckcount',
+    options: [
+      {
+        name: '1',
+        label: '1',
+      },
+      {
+        name: '2',
+        label: '2',
+      },
+      {
+        name: 'other',
+        label: 'Inna',
+      },
+    ],
+    sortOrder: 20,
+    label: 'Liczba gryfów',
+  },
+  {
+    label: 'Szerokość siodełka',
+    name: 'nutsize',
+    options: [
+      {
+        name: 'short',
+        label: '<220mm',
+      },
+      {
+        name: '20',
+        label: '20 mm',
+      },
+      {
+        name: '21',
+        label: '21 mm',
+      },
+      {
+        name: '22',
+        label: '22 mm',
+      },
+      {
+        name: '23',
+        label: '23 mm',
+      },
+      {
+        name: '24',
+        label: '24 mm',
+      },
+      {
+        name: '25',
+        label: '25 mm',
+      },
+      {
+        name: '26',
+        label: '26 mm',
+      },
+      {
+        name: '27',
+        label: '27 mm',
+      },
+      {
+        name: '28',
+        label: '28 mm',
+      },
+      {
+        name: '29',
+        label: '29 mm',
+      },
+      {
+        name: '30',
+        label: '30 mm',
+      },
+      {
+        name: '31',
+        label: '31 mm',
+      },
+      {
+        name: '32',
+        label: '32 mm',
+      },
+      {
+        name: '33',
+        label: '33 mm',
+      },
+      {
+        name: '34',
+        label: '34 mm',
+      },
+      {
+        name: '35',
+        label: '35 mm',
+      },
+      {
+        name: '36',
+        label: '36 mm',
+      },
+      {
+        name: '37',
+        label: '37 mm',
+      },
+      {
+        name: '38',
+        label: '38 mm',
+      },
+      {
+        name: '39',
+        label: '39 mm',
+      },
+      {
+        name: '40',
+        label: '40 mm',
+      },
+      {
+        name: '41',
+        label: '41 mm',
+      },
+      {
+        name: '42',
+        label: '42 mm',
+      },
+      {
+        name: '43',
+        label: '43 mm',
+      },
+      {
+        name: '44',
+        label: '44 mm',
+      },
+      {
+        name: '45',
+        label: '45 mm',
+      },
+      {
+        name: '46',
+        label: '46 mm',
+      },
+      {
+        name: '47',
+        label: '47 mm',
+      },
+      {
+        name: '48',
+        label: '48 mm',
+      },
+      {
+        name: '49',
+        label: '49 mm',
+      },
+      {
+        name: '50',
+        label: '50 mm',
+      },
+      {
+        name: '51',
+        label: '51 mm',
+      },
+      {
+        name: '52',
+        label: '52 mm',
+      },
+      {
+        name: '53',
+        label: '53 mm',
+      },
+      {
+        name: '54',
+        label: '54 mm',
+      },
+      {
+        name: '55',
+        label: '55 mm',
+      },
+      {
+        name: '56',
+        label: '56 mm',
+      },
+      {
+        name: '57',
+        label: '57 mm',
+      },
+      {
+        name: '58',
+        label: '58 mm',
+      },
+      {
+        name: '59',
+        label: '59 mm',
+      },
+      {
+        name: '60',
+        label: '60 mm',
+      },
+      {
+        name: 'long',
+        label: '>60mm',
+      },
+      {
+        label: 'Inna',
+        name: 'other',
+      },
+    ],
+    sortOrder: 21,
   },
 ];

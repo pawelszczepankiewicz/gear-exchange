@@ -1,5 +1,6 @@
 <template>
   <div class="help-wrapper">
+    <p class="help-sent" v-if="helpSent">Wysłano wiadomość!</p>
     <textarea
       name="help"
       id="help"
@@ -14,7 +15,7 @@
 <script setup lang="ts">
 import { collection, addDoc } from 'firebase/firestore';
 const { user } = useUser();
-
+const helpSent = ref(false);
 const helpText = ref('');
 
 const submitHelp = async () => {
@@ -28,6 +29,7 @@ const submitHelp = async () => {
     });
 
     helpText.value = '';
+    helpSent.value = true;
   } catch (error) {
     console.error('Error sending help');
   }
@@ -38,6 +40,13 @@ const submitHelp = async () => {
 .help-wrapper {
   padding: 10px 30px 30px 30px;
   text-align: center;
+}
+
+.help-sent {
+  border: 2px solid green;
+  border-radius: 15px;
+  text-align: center;
+  padding: 10px;
 }
 
 #help {

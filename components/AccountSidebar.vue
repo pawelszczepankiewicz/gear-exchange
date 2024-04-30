@@ -42,7 +42,16 @@
 </template>
 
 <script setup lang="ts" scoped>
+import {
+  runTransaction,
+  query,
+  collection,
+  getDocs,
+  where,
+} from 'firebase/firestore';
+
 const { user, loading } = useUser();
+const { $firestore } = useNuxtApp();
 
 const accoutSidebarHidden = useState('accoutSidebarHidden', () => true);
 const showDeleteAccountModal = ref(false);
@@ -53,6 +62,20 @@ const hideAccountSidebar = () => {
 
 const deleteUser = async () => {
   try {
+    await runTransaction($firestore, async (transaction) => {
+      // Get query snapshot for documents in the 'guitars' collection
+      const q = query(
+        collection($firestore, 'guitars'),
+        where('userId', '==', user.value.uid)
+      );
+      const querySnapshot = await getDocs(q);
+
+      // Iterate through the query snapshot and update each document's 'archived' field
+      querySnapshot.forEach((doc) => {
+        // Update the 'archived' field using an increment operation
+        transaction.update(doc.ref, { archived: true });
+      });
+    });
     await user.value.delete();
     console.log('User deleted successfully');
   } catch (error) {

@@ -57,7 +57,6 @@
       />
       <p v-if="!isLocationCorrect">⚠️ Wprowadź poprawną lokalizację</p>
     </div>
-    <InfoText>Tylko miejscowość będzie wyświetlana na ogłoszeniu</InfoText>
     <div class="images-add-section">
       <h5>Dodaj zdjęcia (kliknij by ustawić jako główne)</h5>
       <AddImage class="add-image" @images-uploaded="setImages" />

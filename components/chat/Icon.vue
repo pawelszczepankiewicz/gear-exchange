@@ -66,7 +66,10 @@ const getNameById = (id) => {
     return message.userId != user.value.uid;
   });
 
-  return mes?.username || 'oczekiwanie na odpowiedź...';
+  return (
+    mes?.username.substring(0, mes?.username.indexOf(' ')) ||
+    'oczekiwanie na odpowiedź...'
+  );
 };
 
 const getProductById = (id) => {

@@ -10,8 +10,8 @@
         :product="product"
       />
     </div>
-    <div class="not-found" v-else-if="filteredProducts.length == 0">
-      <LoadSpinner class="loader-spinner" />
+    <div class="not-found" v-if="filteredProducts.length == 0">
+      Brak wyników!
     </div>
     <div v-if="showLoader" ref="loader">
       <LoadSpinner class="loader-spinner" />
