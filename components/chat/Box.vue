@@ -217,10 +217,9 @@ const send = () => {
 }
 
 .message-input {
-  padding: 10px 0;
+  padding: 5px 15px;
   border: none;
   border-radius: 10px;
-  padding: 5px;
   flex-grow: 1;
   resize: none;
   font-size: 16px;

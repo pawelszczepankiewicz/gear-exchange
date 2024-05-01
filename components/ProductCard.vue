@@ -6,6 +6,9 @@
         <NuxtLink :to="`/details/${product.id}`">{{
           product.name.slice(0, 150)
         }}</NuxtLink>
+        <div class="product-go-details">
+          <NuxtLink :to="`/details/${product.id}`">Otwórz</NuxtLink>
+        </div>
       </div>
       <div class="product-price">
         {{ product.price.amount + getCurrency(product.price.currency) }}
@@ -25,7 +28,7 @@
         </p>
         <Accordion
           class="product-filters-accordion"
-          label="Szczegóły"
+          label="Parametry"
           :isTextCenter="true"
         >
           <ul class="product-filters">
@@ -35,24 +38,7 @@
           </ul>
         </Accordion>
       </div>
-      <div class="additional-data">
-        <div class="product-owner">
-          <p class="icon icon-owner"></p>
-          Użytkownik: {{ product.owner?.name ?? 'Anonim' }}
-        </div>
-        <div class="product-city">
-          <p class="icon icon-city"></p>
-          Lokalizacja: {{ getCity(product) }}
-        </div>
-        <div class="product-creation-date">
-          <p class="icon icon-date"></p>
-          Data dodania: {{ getCreatedDate(product) }}
-        </div>
-        <div class="product-distance">
-          <p class="icon icon-distance"></p>
-          Odlełość:<span class="product-distance-text">{{ getLocation }}</span>
-        </div>
-      </div>
+      <ProductInfo :product="product" />
       <div
         v-if="user && user.uid != product.userId"
         class="contact-button-wrapper"
@@ -72,6 +58,12 @@
           @click="initializeNewChat(product)"
           class="chat-button"
         ></button>
+      </div>
+      <div v-else-if="user && user.uid == product.userId" class="login-to-see">
+        Twoja oferta
+      </div>
+      <div v-else-if="!user" class="login-to-see">
+        Zaloguj się by się skontaktować
       </div>
     </div>
   </div>
@@ -96,22 +88,6 @@ if (props.product.description.length < 100) {
 }
 
 const filters = useState('filters');
-const location = useState('location');
-
-const getLocation = computed(() => {
-  if (location.value?.lat && location.value?.lng) {
-    return calculateDistance(
-      location.value.lat,
-      location.value.lng,
-
-      //TODO hardcoded
-      props.product.location.lat,
-      props.product.location.lng
-    );
-  } else {
-    return 'wybierz lokalizację by wyświetlić...';
-  }
-});
 
 const getFilterName = (selectedFilter: SelectedFilter) => {
   if (!filters.value) return;
@@ -124,31 +100,6 @@ const getFilterName = (selectedFilter: SelectedFilter) => {
   );
 
   return selectedFilterData?.label + ': ' + selectedFilterValue?.label;
-};
-
-const getCity = (product) => {
-  if (product.location) {
-    return product.location.address.find((addresElement) =>
-      addresElement.types.find((type) => type == 'locality')
-    ).long_name;
-  } else {
-    return 'Brak';
-  }
-};
-
-const getCreatedDate = (product) => {
-  if (product.createdAt) {
-    const options = {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      timeZone: 'Europe/Warsaw',
-    };
-    return new Intl.DateTimeFormat('pl-PL', options).format(product.createdAt);
-  } else {
-    return 'Brak';
-  }
 };
 
 const initializeNewChat = (product) => {
@@ -170,7 +121,7 @@ const initializeNewChat = (product) => {
   padding: 10px;
   margin: 10px;
   max-width: 400px;
-  border-radius: 25px;
+  border-radius: 10px;
   -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
@@ -179,19 +130,20 @@ const initializeNewChat = (product) => {
 .product-price {
   display: inline-block;
   flex-shrink: 100%;
-  border: 2px solid var(--dark-color);
+  // border: 2px solid var(--dark-color);
   border-radius: 10px;
-  padding: 5px 10px;
-  font-weight: 700;
+  // padding: 5px 10px;
+  font-weight: 800;
   font-size: 20px;
   color: var(--dark-blue);
 }
 
 .product-title {
-  margin-bottom: 10px;
+  margin-bottom: 5px;
   font-size: 20px;
   font-weight: 600;
   word-wrap: break-word;
+  position: relative;
 
   a {
     text-decoration: none;
@@ -199,9 +151,23 @@ const initializeNewChat = (product) => {
   }
 }
 
+.product-go-details {
+  position: absolute;
+  right: 0;
+  top: 7px;
+  padding: 5px 10px 10px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--light-color);
+
+  a {
+    font-size: 16px;
+    color: var(--med);
+  }
+}
+
 .product-specs {
   &-description {
-    margin: 5px 0 10px 0;
+    margin: 15px 0 20px 0;
   }
 
   &-more {
@@ -234,50 +200,6 @@ const initializeNewChat = (product) => {
   font-size: 12px;
 }
 
-.additional-data {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-
-.product-city,
-.product-creation-date,
-.product-owner,
-.product-distance {
-  color: var(--dark-grey);
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.product-distance-text {
-  color: var(--medium-grey);
-  font-style: italic;
-  margin-left: -5px;
-}
-
-.icon {
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  background-repeat: no-repeat;
-  background-position: center;
-
-  &-owner {
-    background-image: url('@/assets/icons/id-card-line-icon.svg');
-  }
-  &-city {
-    background-image: url('@/assets/icons/maps-pin-line-icon.svg');
-  }
-  &-date {
-    background-image: url('@/assets/icons/calendar-plus-line-icon.svg');
-  }
-  &-distance {
-    background-image: url('@/assets/icons/road-route-map-icon.svg');
-  }
-}
-
 .contact-button {
   &-wrapper {
     display: flex;
@@ -304,5 +226,14 @@ const initializeNewChat = (product) => {
   background-size: 40%;
   background-position: center;
   background-image: url('@/assets/icons/speech-bubble-icon.svg');
+}
+
+.login-to-see {
+  border: 1px solid var(--light-color);
+  color: var(--medium-grey);
+  font-style: italic;
+  text-align: center;
+  padding: 13px;
+  border-radius: 10px;
 }
 </style>

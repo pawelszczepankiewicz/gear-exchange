@@ -6,6 +6,7 @@
     ref="streeRef"
     @input="logLoc"
     required
+    @blur="emit('placeChanged', null)"
   />
 </template>
 
@@ -13,13 +14,11 @@
 const streeRef = ref();
 let autocomplete;
 
-const logLoc = () => {
-  streeRef.value;
-};
-
 const emit = defineEmits(['placeChanged']);
 
 onMounted(() => {
+  if (!google) return;
+
   autocomplete = new google.maps.places.Autocomplete(streeRef.value, {
     types: ['(cities)'],
     componentRestrictions: { country: 'pl' },
@@ -32,6 +31,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  if (!google) return;
   google.maps.event.clearInstanceListeners(autocomplete);
 });
 </script>

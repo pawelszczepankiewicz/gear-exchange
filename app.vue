@@ -8,12 +8,16 @@
       ></button>
       <p class="go-back-button" @click="goHome" v-else></p>
       <div class="header-brand" @click="goHome">
-        <img src="~/assets/logo_200x200.png" alt="My Logo" class="logo" />
-        <h1 class="header-title">Muzovo</h1>
-        <h2 class="header-subtitle">Gitary używane</h2>
+        <img src="/assets/new-logo.png" alt="My Logo" class="logo" />
       </div>
       <button
-        class="header-account-button"
+        v-if="!user"
+        class="header-account-button-not"
+        @click="toggleAccountSidebar"
+      ></button>
+      <button
+        v-else
+        class="header-account-button-log"
         @click="toggleAccountSidebar"
       ></button>
     </header>
@@ -78,8 +82,8 @@ onBeforeMount(async () => {
   text-align: center;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  margin: 20px 0;
+  align-items: center;
+  margin: 10px 0;
 }
 
 .header-brand {
@@ -112,12 +116,32 @@ onBeforeMount(async () => {
   cursor: pointer;
   margin: 0 auto 0 10px;
 }
-.header-account-button {
+.header-account-button-log {
   border: none;
   background-color: white;
   background-repeat: no-repeat;
   background-position: center;
-  background-image: url('@/assets/icons/enrollment-icon.svg');
+  background-image: url('@/assets/icons/approved-profile-icon.svg');
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  margin: 0 10px 0 auto;
+  position: relative;
+
+  &::after {
+    content: 'Zalogowano';
+    position: absolute;
+    bottom: -10px;
+    left: -11px;
+    font-size: 10px;
+  }
+}
+.header-account-button-not {
+  border: none;
+  background-color: white;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url('@/assets/icons/login-icon.svg');
   width: 35px;
   height: 35px;
   cursor: pointer;
@@ -133,13 +157,15 @@ onBeforeMount(async () => {
   color: var(--light-dark-color);
 }
 
-.header-title {
-  margin: 0;
-}
-
 .logo {
-  width: 50px;
-  height: auto;
+  width: 150px;
+
+  @include for-desktop() {
+    width: 100%;
+    min-width: 50px;
+    max-width: 200px;
+    height: auto;
+  }
 }
 
 .footer-main-wrapper {

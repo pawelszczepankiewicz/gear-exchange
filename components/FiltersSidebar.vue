@@ -16,6 +16,7 @@
         :label="filter.label"
         :counter="getSelectedFiltersCount(filter)"
         :is-active="filter.sortOrder == 1"
+        :show-fold="true"
       >
         <p
           class="filters-sidebar-option"

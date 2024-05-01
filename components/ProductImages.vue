@@ -57,7 +57,7 @@ const showSingleImageModal = ref(false);
 .product-image {
   width: 100%;
   height: 400px;
-  border-radius: 25px;
+  border-radius: 10px;
   object-fit: cover;
 }
 

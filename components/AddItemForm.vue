@@ -2,7 +2,7 @@
   <form class="filters-form" @submit.prevent="submitForm">
     <div class="owners-details">
       <div class="product-name">
-        <h5>Tytuł</h5>
+        <h5>Tytuł oferty *</h5>
         <input
           class="main-input"
           v-model="itemTitle"
@@ -12,7 +12,7 @@
         />
       </div>
       <div class="product-price-select">
-        <h5>Cena</h5>
+        <h5>Cena *</h5>
         <input
           class="main-input"
           v-model="price"
@@ -24,11 +24,11 @@
         />
       </div>
       <div class="owners-name">
-        <h5>Imię na ogłoszeniu</h5>
+        <h5>Imię na ogłoszeniu *</h5>
         <input class="main-input" v-model="ownersName" type="text" required />
       </div>
       <div class="owners-phone">
-        <h5>Telefon</h5>
+        <h5>Telefon *</h5>
         <input
           class="main-input"
           v-model="ownersNumber"
@@ -50,13 +50,14 @@
       ></textarea>
     </div>
     <div class="location-input">
-      <h5>Lokalizacja</h5>
+      <h5>Lokalizacja *</h5>
       <LocationInput
         class="main-input location-input"
         @place-changed="placeChanged"
       />
       <p v-if="!isLocationCorrect">⚠️ Wprowadź poprawną lokalizację</p>
     </div>
+    <p class="required-text">* wymagane</p>
     <div class="images-add-section">
       <h5>Dodaj zdjęcia (kliknij by ustawić jako główne)</h5>
       <AddImage class="add-image" @images-uploaded="setImages" />
@@ -102,6 +103,9 @@ const isLocationCorrect = ref(true);
 const placeChanged = (place) => {
   if (place?.address_components) {
     isLocationCorrect.value = true;
+  } else {
+    isLocationCorrect.value = false;
+    return;
   }
 
   address.value = {
@@ -219,6 +223,14 @@ h5 {
 
 .product-description-add {
   flex-basis: 100%;
+}
+
+.required-text {
+  width: 100%;
+  margin: 0;
+  text-align: right;
+  font-size: 14px;
+  font-style: italic;
 }
 
 .images-add-section {

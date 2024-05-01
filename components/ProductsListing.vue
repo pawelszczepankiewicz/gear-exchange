@@ -1,5 +1,13 @@
 <template>
   <div>
+    <div class="show-selected-filters">
+      <p class="show-selected-filters-text">
+        WYBRANCYH FILTRÓW: {{ selectedFilters.length }}
+      </p>
+      <p class="show-selected-filters-text">
+        DOSTĘPNYCH OFERT: {{ filteredProducts.length }}
+      </p>
+    </div>
     <div
       v-if="filteredProducts.length > 0"
       class="listing"
@@ -9,9 +17,6 @@
         v-for="(product, index) in filteredProducts.slice(0, productsVisible)"
         :product="product"
       />
-    </div>
-    <div class="not-found" v-if="filteredProducts.length == 0">
-      Brak wyników!
     </div>
     <div v-if="showLoader" ref="loader">
       <LoadSpinner class="loader-spinner" />
@@ -116,9 +121,8 @@ const filteredProducts = computed(() => {
 });
 </script>
 
-<style>
-.listing,
-.not-found {
+<style lang="scss" scoped>
+.listing {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -128,6 +132,24 @@ const filteredProducts = computed(() => {
 }
 
 .loader-spinner {
+  margin-top: 100px;
   margin-bottom: 100px;
+}
+
+.show-selected-filters {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 5px 0;
+  gap: 5px;
+
+  &-text {
+    margin: 0;
+    border: 1px solid var(--light-color);
+    color: var(--medium-grey);
+    padding: 5px;
+    font-size: 12px;
+    border-radius: 10px;
+    font-style: italic;
+  }
 }
 </style>

@@ -20,6 +20,11 @@
       ]"
     >
       <slot></slot>
+      <div v-if="showFold" class="close-filter-side">
+        <p class="close-filter-side-text" @click="toggleAccordion">
+          Zwiń filtr
+        </p>
+      </div>
     </div>
   </div>
 </template>
@@ -42,6 +47,10 @@ const props = defineProps({
   isTextCenter: {
     default: false,
   },
+  showFold: {
+    type: Boolean,
+    deafult: false,
+  },
 });
 
 const accordionHidden = ref(true);
@@ -53,7 +62,7 @@ const toggleAccordion = () => {
 const { label } = props;
 </script>
 
-<style>
+<style lang="scss">
 .accordion {
   background-color: white;
   color: var(--dark-color);
@@ -84,6 +93,7 @@ const { label } = props;
   text-align: left;
   max-height: 0;
   transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+  position: relative;
 }
 
 .panel-open {
@@ -100,5 +110,25 @@ const { label } = props;
   font-style: italic;
   font-weight: 600;
   color: var(--medium-grey);
+}
+
+.close-filter-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  overflow-y: auto;
+
+  &-text {
+    font-size: 14px;
+    border: 1px solid var(--medium-grey);
+    border-radius: 5px;
+    color: var(--dark-color);
+    padding: 5px;
+    margin: 0 0 10px 0;
+    cursor: pointer;
+  }
 }
 </style>

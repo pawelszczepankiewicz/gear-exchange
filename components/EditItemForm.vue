@@ -2,7 +2,7 @@
   <form class="filters-form" @submit.prevent="submitForm">
     <div class="owners-details">
       <div class="product-name">
-        <h5>Tytuł</h5>
+        <h5>Tytuł *</h5>
         <input
           class="main-input"
           v-model="itemTitle"
@@ -12,7 +12,7 @@
         />
       </div>
       <div class="product-price-select">
-        <h5>Cena</h5>
+        <h5>Cena *</h5>
         <input
           class="main-input"
           v-model="price"
@@ -24,11 +24,11 @@
         />
       </div>
       <div class="owners-name">
-        <h5>Imię na ogłoszeniu</h5>
+        <h5>Imię na ogłoszeniu *</h5>
         <input class="main-input" v-model="ownersName" type="text" required />
       </div>
       <div class="owners-phone">
-        <h5>Telefon</h5>
+        <h5>Telefon *</h5>
         <input
           class="main-input"
           v-model="ownersNumber"
@@ -38,7 +38,7 @@
         />
       </div>
     </div>
-
+    <p class="required-text">* wymagane</p>
     <div class="product-description-add">
       <label for="product-description">
         <h5>Opis</h5>
@@ -172,6 +172,14 @@ h5 {
 
 .product-description-add {
   flex-basis: 100%;
+}
+
+.required-text {
+  width: 100%;
+  margin: 0;
+  text-align: right;
+  font-size: 14px;
+  font-style: italic;
 }
 
 .images-add-section {
