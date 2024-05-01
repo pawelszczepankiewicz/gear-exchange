@@ -32,7 +32,7 @@
           :isTextCenter="true"
         >
           <ul class="product-filters">
-            <li class="product-filters-items" v-for="filter in product.filters">
+            <li class="product-filters-items" v-for="filter in nonOtherFilters">
               {{ getFilterName(filter) }}
             </li>
           </ul>
@@ -88,6 +88,10 @@ if (props.product.description.length < 100) {
 }
 
 const filters = useState('filters');
+
+const nonOtherFilters = computed(() =>
+  props.product.filters.filter((filter) => filter.selected !== 'other')
+);
 
 const getFilterName = (selectedFilter: SelectedFilter) => {
   if (!filters.value) return;

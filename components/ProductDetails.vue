@@ -14,7 +14,7 @@
           {{ product.description }}
         </p>
         <ul class="product-filters">
-          <li class="product-filters-items" v-for="filter in product.filters">
+          <li class="product-filters-items" v-for="filter in nonOtherFilters">
             {{ getFilterName(filter) }}
           </li>
         </ul>
@@ -66,30 +66,9 @@ const getFilterName = (selectedFilter: SelectedFilter) => {
   return selectedFilterData?.label + ': ' + selectedFilterValue?.label;
 };
 
-// const getCity = (product) => {
-//   if (product.location) {
-//     return product.location.address.find((addresElement) =>
-//       addresElement.types.find((type) => type == 'locality')
-//     ).long_name;
-//   } else {
-//     return 'Brak';
-//   }
-// };
-
-// const getCreatedDate = (product) => {
-//   if (product.createdAt) {
-//     const options = {
-//       weekday: 'long',
-//       year: 'numeric',
-//       month: 'long',
-//       day: 'numeric',
-//       timeZone: 'Europe/Warsaw',
-//     };
-//     return new Intl.DateTimeFormat('pl-PL', options).format(product.createdAt);
-//   } else {
-//     return 'Brak';
-//   }
-// };
+const nonOtherFilters = computed(() =>
+  product.value.filters.filter((filter) => filter.selected !== 'other')
+);
 
 const initializeNewChat = (product) => {
   const clickedFromPlp = useState('clickedFromPlp');
