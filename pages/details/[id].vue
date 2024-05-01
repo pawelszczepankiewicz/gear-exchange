@@ -6,9 +6,16 @@
 
 <script setup lang="ts">
 const route = useRoute();
+const router = useRouter();
 const product = ref();
+
 onMounted(async () => {
   product.value = await useSingleProduct(route.params.id);
+  console.log(product.value.product);
+
+  if (!product.value.product) {
+    router.push('/');
+  }
 });
 </script>
 

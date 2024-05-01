@@ -28,13 +28,13 @@ onMounted(() => {
         provider: firebase.auth.EmailAuthProvider.PROVIDER_ID,
         customParameters: { locale: 'pl_PL' },
       },
-      firebase.auth.GoogleAuthProvider.PROVIDER_ID,
+      // firebase.auth.GoogleAuthProvider.PROVIDER_ID,
     ],
     signInSuccessUrl: '/',
     // Terms of service url.
-    //   tosUrl: '<your-tos-url>',
+    tosUrl: '/terms',
     // Privacy policy url.
-    //   privacyPolicyUrl: '<your-privacy-policy-url>'
+    privacyPolicyUrl: '/privacy',
   });
 });
 </script>

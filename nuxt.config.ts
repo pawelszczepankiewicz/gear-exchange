@@ -34,8 +34,7 @@ export default defineNuxtConfig({
     head: {
       script: [
         {
-          src: 'https://maps.googleapis.com/maps/api/js?key=AIzaSyAOomYI-ScgD-AXVjqo3feZZxF6JCDA9Tw&loading=async&libraries=places',
-          // src: 'https://maps.googleapis.com/maps/api/js?key=AIzaSyAOomYI-ScgD-AXVjqo3feZZxF6JCDA9Tw&loading=async&libraries=places&callback=initMap',
+          src: 'https://maps.googleapis.com/maps/api/js?key=AIzaSyAOomYI-ScgD-AXVjqo3feZZxF6JCDA9Tw&loading=async&libraries=places&callback=initMap',
           async: true,
         },
       ],
