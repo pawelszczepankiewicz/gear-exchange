@@ -58,7 +58,7 @@ const location = useState('location');
 
 const getLocation = computed(() => {
   if (location.value?.lat && location.value?.lng) {
-    return calculateDistance(
+    const distance = calculateDistance(
       location.value.lat,
       location.value.lng,
 
@@ -66,6 +66,14 @@ const getLocation = computed(() => {
       props.product.location.lat,
       props.product.location.lng
     );
+
+    if (distance < 2) {
+      return 'oferta w pobliżu!';
+    } else {
+      return distance + ' km';
+    }
+
+    return;
   } else {
     return 'wybierz lokalizację...';
   }

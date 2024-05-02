@@ -1,6 +1,7 @@
 <template>
   <div class="help-wrapper">
     <p class="help-sent" v-if="helpSent">Wysłano wiadomość!</p>
+    <h1>Jak możemy Ci pomóc?</h1>
     <textarea
       name="help"
       id="help"
@@ -40,6 +41,7 @@ const submitHelp = async () => {
 .help-wrapper {
   padding: 10px 30px 30px 30px;
   text-align: center;
+  height: 100vh;
 }
 
 .help-sent {

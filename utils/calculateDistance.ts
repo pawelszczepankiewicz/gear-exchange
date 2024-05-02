@@ -3,7 +3,7 @@ export default function calculateDistance(
   lon1: number,
   lat2: number,
   lon2: number
-) {
+): number {
   const R = 6371; // Radius of the earth in kilometers
   const dLat = deg2rad(lat2 - lat1); // Convert degrees to radians
   const dLon = deg2rad(lon2 - lon1);
@@ -15,7 +15,7 @@ export default function calculateDistance(
       Math.sin(dLon / 2);
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   const distance = R * c; // Distance in kilometers
-  return distance.toFixed(2) + ' km';
+  return Math.round(distance * 10) / 10;
 }
 
 function deg2rad(deg: number) {

@@ -51,10 +51,13 @@ const emit = defineEmits(['confirm', 'cancel']);
   flex-direction: column;
   align-items: center;
   padding: 20px;
+  margin: 10px;
   border-radius: 8px;
   max-width: 1300px;
   max-height: 90%;
   overflow-y: auto;
+
+  @include hide-scrollbar;
 
   @include for-tablet() {
     bottom: auto;

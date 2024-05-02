@@ -116,8 +116,11 @@ const placeChanged = (place) => {
 };
 
 const images = ref([]);
+
 const setImages = (uploadedImages) => {
-  images.value = uploadedImages;
+  images.value = uploadedImages.map((image, index) => {
+    return { ...image, order: index };
+  });
 };
 
 watch(itemFiltersData.value, () => {
@@ -159,7 +162,11 @@ const submitForm = async () => {
   const colRef = collection($firestore, 'guitars');
 
   const imageUrls = images.value.map((image) => {
-    return { url: image.url, path: `images/${user.value.uid}/${image.name}` };
+    return {
+      url: image.url,
+      path: `images/${user.value.uid}/${image.name}`,
+      order: image.order,
+    };
   });
 
   setMissingFiltersToOther(filters.value, transFilter.value);

@@ -2,22 +2,22 @@
   <div>
     <div class="show-selected-filters">
       <p class="show-selected-filters-text">
-        WYBRANCYH FILTRÓW: {{ selectedFilters.length }}
+        WYBRANCYH FILTRÓW: <b>{{ selectedFilters.length }}</b>
       </p>
       <p class="show-selected-filters-text">
-        DOSTĘPNYCH OFERT: {{ filteredProducts.length }}
+        DOSTĘPNYCH OFERT: <b>{{ filteredProducts.length }}</b>
       </p>
     </div>
-    <div
-      v-if="filteredProducts.length > 0"
-      class="listing"
-      :key="filteredProducts.id"
-    >
+    <div v-if="products.length > 0" class="listing" :key="filteredProducts.id">
       <ProductCard
-        v-for="(product, index) in filteredProducts.slice(0, productsVisible)"
+        v-for="product in filteredProducts.slice(0, productsVisible)"
         :product="product"
       />
     </div>
+    <div v-if="products.length == 0">
+      <LoadSpinner class="loader-spinner" />
+    </div>
+    <div class="no-items" v-else>Brak wyników!</div>
     <div v-if="showLoader" ref="loader">
       <LoadSpinner class="loader-spinner" />
     </div>
@@ -151,5 +151,10 @@ const filteredProducts = computed(() => {
     border-radius: 10px;
     font-style: italic;
   }
+}
+
+.no-items {
+  text-align: center;
+  height: 100vh;
 }
 </style>

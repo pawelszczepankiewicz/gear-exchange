@@ -11,6 +11,12 @@
       <h3 class="fil-label">
         {{ label }}
       </h3>
+      <p
+        class="accordion-chevron"
+        :class="[
+          { 'chevron-active': isActive ? accordionHidden : !accordionHidden },
+        ]"
+      ></p>
       <span v-if="counter" class="fil-counter"> ({{ counter }})</span>
     </button>
     <div
@@ -51,6 +57,10 @@ const props = defineProps({
     type: Boolean,
     deafult: false,
   },
+  showChevron: {
+    type: Boolean,
+    deafult: false,
+  },
 });
 
 const accordionHidden = ref(true);
@@ -72,6 +82,7 @@ const { label } = props;
   width: 100%;
   text-align: left;
   border: 1px solid var(--light-dark-color);
+  position: relative;
 }
 
 .accordion-active,
@@ -130,5 +141,21 @@ const { label } = props;
     margin: 0 0 10px 0;
     cursor: pointer;
   }
+}
+
+.accordion-chevron {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 15px;
+  height: 15px;
+  background-image: url('@/assets/icons/line-angle-down-icon.svg');
+  background-repeat: no-repeat;
+  transition: all 0.2s;
+}
+
+.chevron-active {
+  transform: rotate(180deg);
+  top: 0;
 }
 </style>

@@ -2,6 +2,7 @@
   <div>
     <button class="modal-button" @click="togglenAddItemModal">
       <h3>{{ buttonText }}</h3>
+      <p class="add-plus"></p>
     </button>
     <Teleport to="body">
       <div v-if="addItemModalVisible" class="backdrop"></div>
@@ -38,6 +39,7 @@ const addItemModalVisible = useState('addItemModalVisible', () => false);
   padding: 0 18px;
   width: 100%;
   text-align: left;
+  position: relative;
 }
 
 .modal-button:hover {
@@ -65,6 +67,8 @@ const addItemModalVisible = useState('addItemModalVisible', () => false);
   border-radius: 10px;
   overflow-y: auto;
 
+  @include hide-scrollbar;
+
   @include for-desktop() {
     top: 50%;
     left: 50%;
@@ -87,5 +91,15 @@ const addItemModalVisible = useState('addItemModalVisible', () => false);
   position: absolute;
   right: 20px;
   top: 0;
+}
+
+.add-plus {
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  width: 15px;
+  height: 15px;
+  background-image: url('@/assets/icons/plus-line-icon.svg');
+  background-repeat: no-repeat;
 }
 </style>
