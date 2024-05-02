@@ -17,7 +17,6 @@
     <div v-if="products.length == 0">
       <LoadSpinner class="loader-spinner" />
     </div>
-    <div class="no-items" v-else>Brak wyników!</div>
     <div v-if="showLoader" ref="loader">
       <LoadSpinner class="loader-spinner" />
     </div>
@@ -151,10 +150,5 @@ const filteredProducts = computed(() => {
     border-radius: 10px;
     font-style: italic;
   }
-}
-
-.no-items {
-  text-align: center;
-  height: 100vh;
 }
 </style>

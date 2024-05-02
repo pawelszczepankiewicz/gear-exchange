@@ -168,6 +168,7 @@ const send = () => {
     height: 60px;
     border: 1pix solid var(--medium-grey);
     border-radius: 10px;
+    object-fit: cover;
   }
 
   &-name {
