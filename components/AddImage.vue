@@ -45,8 +45,22 @@ const emits = defineEmits(['images-uploaded']);
 const handleFileUpload = async (event: Event) => {
   if (!user.value) return;
 
-  const fileList = (event.target as HTMLInputElement).files;
+  const files = (event.target as HTMLInputElement).files;
+  if (!files) return;
+
+  const updatedFiles: File[] = [];
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    const newName = `${Date.now()}_${file.name}`;
+    const updatedFile = new File([file], newName, { type: file.type });
+    updatedFiles.push(updatedFile);
+  }
+
+  const fileList = updatedFiles;
   if (!fileList || fileList.length === 0) return;
+
+  let completedUploads = 0;
 
   for (let i = 0; i < fileList.length; i++) {
     const file = fileList[i];
@@ -88,9 +102,10 @@ const handleFileUpload = async (event: Event) => {
           // console.log('File available at', downloadURL);
           // Add the uploaded image to the images array
           images.value.push({ name: file.name, url: downloadURL });
+          completedUploads++;
 
           // Emit the 'images-uploaded' event with the uploaded images array
-          if (i === fileList.length - 1) {
+          if (completedUploads === fileList.length) {
             emits('images-uploaded', images.value);
           }
         });

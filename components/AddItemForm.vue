@@ -118,9 +118,11 @@ const placeChanged = (place) => {
 const images = ref([]);
 
 const setImages = (uploadedImages) => {
-  images.value = uploadedImages.map((image, index) => {
+  const mappedImages = uploadedImages.map((image, index) => {
     return { ...image, order: index };
   });
+
+  images.value = mappedImages;
 };
 
 watch(itemFiltersData.value, () => {

@@ -59,6 +59,7 @@ export default {
         const innerWidth = this.$refs.inner.scrollWidth;
         const totalCards = this.imagesUrls.length;
         this.step = `${innerWidth / totalCards}px`;
+        console.log(this.product.name, this.imagesUrls);
       }, 1000);
     },
     next() {
