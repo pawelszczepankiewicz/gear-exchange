@@ -13,8 +13,11 @@
         v-for="product in filteredProducts.slice(0, productsVisible)"
         :product="product"
       />
+      <div class="no-products" v-if="filteredProducts.length == 0">
+        Brak wyników!
+      </div>
     </div>
-    <div v-if="products.length == 0">
+    <div class="loading-products" v-if="products.length == 0">
       <LoadSpinner class="loader-spinner" />
     </div>
     <div v-if="showLoader" ref="loader">
@@ -128,6 +131,16 @@ const filteredProducts = computed(() => {
   max-width: 1350px;
   margin: 0 auto 20px auto;
   height: 100%;
+  min-height: 100vh;
+}
+
+.no-products {
+  text-align: center;
+  margin: 50px 0;
+}
+
+.loading-products {
+  height: 80vh;
 }
 
 .loader-spinner {

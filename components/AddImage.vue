@@ -85,7 +85,7 @@ const handleFileUpload = async (event: Event) => {
       () => {
         // Upload completed successfully, now we can get the download URL
         getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-          console.log('File available at', downloadURL);
+          // console.log('File available at', downloadURL);
           // Add the uploaded image to the images array
           images.value.push({ name: file.name, url: downloadURL });
 

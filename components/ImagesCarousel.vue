@@ -54,9 +54,12 @@ export default {
       this.showImageModal = true;
     },
     setStep() {
-      const innerWidth = this.$refs.inner.scrollWidth;
-      const totalCards = this.imagesUrls.length;
-      this.step = `${innerWidth / totalCards}px`;
+      //workaround
+      setTimeout(() => {
+        const innerWidth = this.$refs.inner.scrollWidth;
+        const totalCards = this.imagesUrls.length;
+        this.step = `${innerWidth / totalCards}px`;
+      }, 1000);
     },
     next() {
       if (this.transitioning) return;

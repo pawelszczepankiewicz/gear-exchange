@@ -5,7 +5,7 @@
     class="unread-messages-global"
   >
     <span
-      v-if="globalUnreadMessages != 0"
+      v-if="globalUnreadMessages > 0"
       class="unread-messages-global-counter"
       >{{ globalUnreadMessages }}</span
     >

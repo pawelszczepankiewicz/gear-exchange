@@ -3,9 +3,17 @@
     ".read": false,
     ".write": false,
     "messages": {
+      ".read": false,
+      ".write": false,
       "$user_id": {
-        ".read": "auth != null",
-        ".write": "auth != null"
+        ".read": "auth != null && $user_id.contains(auth.uid)",
+        ".write": false,
+        "$product_id": {
+          ".write": false,
+          "$recipient_id": {
+            ".write": "auth != null"
+          }
+        }
       }
     }
   }

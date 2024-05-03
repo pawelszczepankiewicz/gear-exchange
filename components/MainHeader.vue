@@ -9,8 +9,9 @@
     <div class="header-brand" @click="goHome">
       <img src="/assets/new-logo.png" alt="My Logo" class="logo" />
     </div>
+    <LoadSpinner v-if="loading" class="loader-spinner-head" />
     <button
-      v-if="!user"
+      v-else-if="!user"
       class="header-account-button-not"
       @click="toggleAccountSidebar"
     ></button>
@@ -23,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-const { user } = useUser();
+const { user, loading } = useUser();
 
 const goHome = () => {
   navigateTo({
@@ -105,13 +106,17 @@ const toggleAccountSidebar = () => {
   margin: 0 10px 0 auto;
 }
 
-.header-subtitle {
-  flex-basis: 100%;
+.loader-spinner-head {
+  width: 25px;
+  height: 25px;
   margin: 0;
-  font-style: italic;
-  letter-spacing: 2px;
-  font-weight: 400;
-  color: var(--light-dark-color);
+  padding: 0;
+  margin: 0 10px 0 auto;
+
+  :deep(.spinner-icon) {
+    width: 15px;
+    height: 15px;
+  }
 }
 
 .logo {
