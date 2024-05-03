@@ -37,7 +37,7 @@ const emit = defineEmits(['confirm', 'cancel']);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 6;
+  z-index: 7;
 }
 
 .modal-title {

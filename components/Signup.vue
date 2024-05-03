@@ -3,6 +3,7 @@
 </template>
 
 <script setup>
+import { sendEmailVerification } from 'firebase/auth';
 import firebase from 'firebase/compat/app';
 
 const { $fbui } = useNuxtApp();
@@ -10,10 +11,12 @@ const { $fbui } = useNuxtApp();
 onMounted(() => {
   $fbui.start('#firebaseui-auth-container', {
     callbacks: {
-      signInSuccessWithAuthResult: function (authResult, redirectUrl) {
+      signInSuccessWithAuthResult: async function (authResult, redirectUrl) {
         // User successfully signed in.
         // Return type determines whether we continue the redirect automatically
         // or whether we leave that to developer to handle.
+        await sendEmailVerification(authResult.user);
+
         return true;
       },
       //   uiShown: function () {

@@ -8,7 +8,11 @@
       <p class="menu-button-filters-icon"></p>
       <p class="menu-button-text">Filtruj</p>
     </button>
-    <button class="menu-button-add" @click="toggleAddItemModal">
+    <button
+      v-if="user && user.emailVerified"
+      class="menu-button-add"
+      @click="toggleAddItemModal"
+    >
       <p class="menu-button-add-icon"></p>
       <p class="menu-button-text">Dodaj</p>
     </button>

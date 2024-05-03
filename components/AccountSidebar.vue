@@ -4,9 +4,14 @@
       <h2 class="account-title">Moje konto</h2>
       <p class="hide-icon" @click="hideAccountSidebar"></p>
       <p class="user-email" v-if="user">{{ user.email }}</p>
-      <AddItemModal v-if="user" button-text="Dodaj ofertę" title="Dodaj ofertę">
+      <AddItemModal
+        v-if="user && user.emailVerified"
+        button-text="Dodaj ofertę"
+        title="Dodaj ofertę"
+      >
         <AddItemForm />
       </AddItemModal>
+      <div class="verify-to-add" v-else>Zweryfikuj email by dodać ofertę</div>
       <div v-if="user" class="account-my-itmes">
         <Accordion label="Moje ogłoszenia">
           <AccountMyItems />
@@ -114,6 +119,15 @@ onMounted(() => {
   }
 
   @include hide-scrollbar;
+}
+
+.verify-to-add {
+  border-radius: 10px;
+  font-style: italic;
+  margin: 5px 0;
+  padding: 15px;
+  border: 1px solid var(--light-dark-color);
+  color: var(--medium-grey);
 }
 
 .account-title {

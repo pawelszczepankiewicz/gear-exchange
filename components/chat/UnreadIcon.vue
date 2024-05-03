@@ -27,7 +27,7 @@ const openMessages = () => {
   position: fixed;
   right: 20px;
   bottom: 70px;
-  z-index: 9;
+  z-index: 6;
   width: 50px;
   height: 50px;
   background-color: white;
