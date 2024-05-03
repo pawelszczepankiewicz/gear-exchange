@@ -23,16 +23,16 @@
           v-for="option in filter.options"
           :key="option.name"
         >
-          <label>
+          <label class="filters-sidebar-checkbox-label">
             <input
               class="filters-sidebar-checkbox"
               type="checkbox"
               :value="{ name: filter.name, selected: option.name }"
               @change="onSelectedFilters($event, filter.name, option.name)"
             />
-            {{ option.label }}
+            <span class="filters-sidebar-checkbox-text">{{ option.label }}</span
+            ><span class="filters-counter"> ({{ option.count ?? 0 }})</span>
           </label>
-          <span class="filters-counter"> ({{ option.count ?? 0 }})</span>
         </p>
       </Accordion>
     </div>
@@ -200,7 +200,15 @@ const getSelectedFiltersCount = (filter) => {
 }
 
 .filters-sidebar-checkbox {
-  border: 5px solid red;
+  &-label {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+
+  &-text {
+    padding-bottom: 1px;
+  }
 }
 
 .filters-counter {
