@@ -11,7 +11,9 @@
       >
         <AddItemForm />
       </AddItemModal>
-      <div class="verify-to-add" v-else>Zweryfikuj email by dodać ofertę</div>
+      <div class="verify-to-add" v-if="user && !user.emailVerified">
+        Zweryfikuj email by dodać ofertę
+      </div>
       <div v-if="user" class="account-my-itmes">
         <Accordion label="Moje ogłoszenia">
           <AccountMyItems />
@@ -35,6 +37,19 @@
           >
             Napewno chcesz usunąć konto?
           </BasicModal>
+          <p
+            v-if="!user.emailVerified && showVerifyEmailLink"
+            class="verify-email-button"
+            @click="sendVerifyEmailLink"
+          >
+            Zwerifikuj email
+          </p>
+          <p
+            class="verify-email-sent"
+            v-else-if="user.emailVerified && !showVerifyEmailLink"
+          >
+            Link wysłany!
+          </p>
         </Accordion>
       </div>
       <div class="account-auth">
@@ -54,12 +69,14 @@ import {
   getDocs,
   where,
 } from 'firebase/firestore';
+import { sendEmailVerification } from 'firebase/auth';
 
 const { user, loading } = useUser();
 const { $firestore } = useNuxtApp();
 
 const accoutSidebarHidden = useState('accoutSidebarHidden', () => true);
 const showDeleteAccountModal = ref(false);
+const showVerifyEmailLink = ref(true);
 
 const hideAccountSidebar = () => {
   accoutSidebarHidden.value = true;
@@ -85,6 +102,15 @@ const deleteUser = async () => {
     console.log('User deleted successfully');
   } catch (error) {
     console.error('Error deleting user');
+  }
+};
+
+const sendVerifyEmailLink = async () => {
+  try {
+    await sendEmailVerification(user.value);
+    showVerifyEmailLink.value = false;
+  } catch (error) {
+    console.error('Błąd verifikacji');
   }
 };
 
@@ -176,5 +202,22 @@ onMounted(() => {
   text-decoration: underline;
   color: red;
   cursor: pointer;
+}
+
+.verify-email-button {
+  padding: 0;
+  margin: 10px 0 0 5px;
+  font-style: italic;
+  text-decoration: underline;
+  color: var(--dark-color);
+  cursor: pointer;
+}
+
+.verify-email-sent {
+  padding: 0;
+  margin: 10px 0 0 5px;
+  font-style: italic;
+  text-decoration: underline;
+  color: green;
 }
 </style>

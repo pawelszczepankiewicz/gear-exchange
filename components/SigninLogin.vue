@@ -3,25 +3,52 @@
     <div class="auth-select-wrapper">
       <button
         :class="['auth-select-button', { active: loginSelection }]"
-        @click="loginSelection = true"
+        @click="showLoginSection"
       >
         Zaloguj
       </button>
       <button
-        :class="['auth-select-button', { active: !loginSelection }]"
-        @click="loginSelection = false"
+        :class="['auth-select-button', { active: newAccountSelection }]"
+        @click="showNewAccountSection"
       >
         Nowe konto
       </button>
     </div>
-    <Signup v-if="!user && !loginSelection" />
+    <Signup v-if="!user && newAccountSelection" />
     <Login v-if="!user && loginSelection" />
+    <ResetPassword v-if="!user && resetSelection" />
+    <button
+      v-if="!resetSelection && !newAccountSelection"
+      class="forgott-password"
+      @click="showResetSection"
+    >
+      Nie pamiętasz hasła?
+    </button>
   </div>
 </template>
 
 <script setup lang="ts">
 const { user } = useUser();
 const loginSelection = ref(true);
+const newAccountSelection = ref(false);
+const resetSelection = ref(false);
+
+const showLoginSection = () => {
+  loginSelection.value = true;
+  newAccountSelection.value = false;
+  resetSelection.value = false;
+};
+const showNewAccountSection = () => {
+  loginSelection.value = false;
+  newAccountSelection.value = true;
+  resetSelection.value = false;
+};
+
+const showResetSection = () => {
+  loginSelection.value = false;
+  newAccountSelection.value = false;
+  resetSelection.value = true;
+};
 </script>
 
 <style lang="scss" scoped>
@@ -42,9 +69,24 @@ const loginSelection = ref(true);
   font-size: 16px;
   font-weight: 400;
   margin: 0 20px;
+  color: var(--medium-grey);
+  padding: 5px;
 }
 
 .active {
   font-weight: 600;
+  background-color: var(--light-color);
+  border-radius: 10px;
+  color: var(--dark-color);
+}
+
+.forgott-password {
+  border: none;
+  background-color: transparent;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--medium-grey);
+  margin-top: 10px;
+  cursor: pointer;
 }
 </style>
