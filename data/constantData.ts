@@ -14,11 +14,15 @@ export const filtersConstantData = [
       },
       {
         name: 'acusticElectric',
-        label: 'Elektroakustyczna',
+        label: 'Elektro-akustyczna',
       },
       {
         name: 'classic',
         label: 'Klasyczna',
+      },
+      {
+        name: 'electricClassic',
+        label: 'Elektro-klasyczna',
       },
       {
         name: 'bass',
@@ -34,7 +38,11 @@ export const filtersConstantData = [
       },
       {
         label: 'Barytonowa',
-        name: 'baritone',
+        name: 'baritoneElectric',
+      },
+      {
+        label: 'Barytonowa akustyczna',
+        name: 'baritoneAcustic',
       },
       {
         name: 'ukulele',

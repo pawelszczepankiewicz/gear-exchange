@@ -11,6 +11,8 @@
     <LocationInput class="filter-location" @place-changed="placeChanged" />
     <h3 class="filter-location-title">Cena</h3>
     <PriceFilter />
+    <h3 class="filter-param-title">Parametry</h3>
+    <p class="clear-filters" @click="clearFilters">wyczyść filtry</p>
     <div class="sidebar-filters" v-for="filter in filters" :key="filter.name">
       <Accordion
         :label="filter.label"
@@ -28,6 +30,7 @@
               class="filters-sidebar-checkbox"
               type="checkbox"
               :value="{ name: filter.name, selected: option.name }"
+              :checked="isOptionSelected(filter.name, option.name)"
               @change="onSelectedFilters($event, filter.name, option.name)"
             />
             <span class="filters-sidebar-checkbox-text">{{ option.label }}</span
@@ -129,6 +132,16 @@ const getSelectedFiltersCount = (filter) => {
   const selFil = selectedFilters.value.filter((fil) => fil.name == filter.name);
   return selFil.length;
 };
+
+const isOptionSelected = (filterName, optionName) => {
+  return selectedFilters.value.some(
+    (filter) => filter.name === filterName && filter.selected === optionName
+  );
+};
+
+const clearFilters = () => {
+  selectedFilters.value = [];
+};
 </script>
 
 <style lang="scss">
@@ -179,6 +192,24 @@ const getSelectedFiltersCount = (filter) => {
 
 .filters-sidebar-title {
   text-align: center;
+}
+
+.filter-param-title {
+  margin: 20px 0 10px 10px;
+  display: inline-block;
+}
+
+.clear-filters {
+  border: 1px solid var(--light-dark-color);
+  font-style: italic;
+  color: var(--medium-grey);
+  border-radius: 10px;
+  padding: 5px;
+  display: inline-block;
+  margin: 0 0 0 10px;
+  transform: translateY(-3px);
+  font-size: 12px;
+  cursor: pointer;
 }
 
 .filter-location {

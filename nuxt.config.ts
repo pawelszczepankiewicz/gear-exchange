@@ -2,6 +2,7 @@
 export default defineNuxtConfig({
   devtools: { enabled: true },
   css: ['~/assets/css/main.scss'],
+
   vite: {
     css: {
       preprocessorOptions: {
@@ -11,11 +12,13 @@ export default defineNuxtConfig({
       },
     },
   },
+
   nitro: {
     firebase: {
       gen: 2,
     },
   },
+
   runtimeConfig: {
     public: {
       apiKey: 'AIzaSyAOomYI-ScgD-AXVjqo3feZZxF6JCDA9Tw',
@@ -30,6 +33,7 @@ export default defineNuxtConfig({
         'https://gearexchange-66033-default-rtdb.europe-west1.firebasedatabase.app',
     },
   },
+
   app: {
     head: {
       script: [
@@ -50,5 +54,11 @@ export default defineNuxtConfig({
         },
       ],
     },
+  },
+  modules: ['@nuxtjs/i18n'],
+  i18n: {
+    vueI18n: './i18n.config.ts',
+    locales: ['pl', 'en'],
+    defaultLocale: 'pl',
   },
 });

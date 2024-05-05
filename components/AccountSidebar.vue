@@ -46,7 +46,7 @@
           </p>
           <p
             class="verify-email-sent"
-            v-else-if="user.emailVerified && !showVerifyEmailLink"
+            v-else-if="!user.emailVerified && !showVerifyEmailLink"
           >
             Link wysłany!
           </p>
@@ -219,5 +219,6 @@ onMounted(() => {
   font-style: italic;
   text-decoration: underline;
   color: green;
+  text-decoration: none;
 }
 </style>
