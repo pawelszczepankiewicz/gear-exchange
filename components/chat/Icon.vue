@@ -1,7 +1,9 @@
 <template>
   <div class="chat-icon-wrapper">
     <!-- this iterates over current user products chats -->
-    <p class="offer-type-label">Kupuję</p>
+    <p v-if="Object.keys(buyingMessages).length != 0" class="offer-type-label">
+      Kupuję
+    </p>
     <div v-if="messages" v-for="(message, productId) in buyingMessages">
       <!-- this iterates over respients of those chats -->
       <div
@@ -20,7 +22,9 @@
         </div>
       </div>
     </div>
-    <p class="offer-type-label">Sprzedaję</p>
+    <p v-if="Object.keys(sellingMessages).length != 0" class="offer-type-label">
+      Sprzedaję
+    </p>
     <div v-if="messages" v-for="(message, productId) in sellingMessages">
       <!-- this iterates over respients of those chats -->
       <div
@@ -168,7 +172,6 @@ const getUnreadMessagesCount = (chat) => {
 
 .offer-type-label {
   margin: 0;
-  text-align: center;
   color: var(--medium-grey);
   font-style: italic;
   font-size: 14px;

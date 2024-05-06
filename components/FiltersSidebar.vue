@@ -36,7 +36,7 @@
           <label
             v-if="
               !searchInputs[filter.name] ||
-              option.name.includes(searchInputs[filter.name])
+              option.label.includes(searchInputs[filter.name])
             "
             class="filters-sidebar-checkbox-label"
           >

@@ -167,6 +167,7 @@ const filteredProducts = computed(() => {
 
 .show-selected-filters {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   margin: 20px 0 5px 0;
   gap: 5px;
@@ -179,6 +180,7 @@ const filteredProducts = computed(() => {
     font-size: 12px;
     border-radius: 10px;
     font-style: italic;
+    text-align: center;
   }
 }
 
@@ -191,7 +193,7 @@ const filteredProducts = computed(() => {
   font-style: italic;
 
   &:focus {
-    outline: 1px solid var(--light-color);
+    outline: none;
   }
 }
 </style>
