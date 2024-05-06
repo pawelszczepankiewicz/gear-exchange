@@ -1,3 +1,154 @@
+const materialTypes = [
+  {
+    name: 'akacja',
+    label: 'Akacja',
+  },
+  {
+    name: 'alder',
+    label: 'Olcha',
+  },
+  {
+    name: 'basswood',
+    label: 'Lipa',
+  },
+  {
+    name: 'bubinga',
+    label: 'Bubinga',
+  },
+  {
+    name: 'cedar',
+    label: 'Cedr',
+  },
+  {
+    name: 'cherry',
+    label: 'Wiśnia',
+  },
+  {
+    name: 'cocobolo',
+    label: 'Cocobolo',
+  },
+  {
+    name: 'cypress',
+    label: 'Cypres',
+  },
+  {
+    name: 'ebony',
+    label: 'Heban',
+  },
+  {
+    name: 'fir',
+    label: 'Jodła',
+  },
+  {
+    name: 'jatoba',
+    label: 'Jatoba',
+  },
+  {
+    name: 'koa',
+    label: 'Koa',
+  },
+  {
+    name: 'laurel',
+    label: 'Laurowe',
+  },
+  {
+    name: 'mahogany',
+    label: 'Mahoń',
+  },
+  {
+    name: 'maple',
+    label: 'Klon',
+  },
+  {
+    name: 'meranti',
+    label: 'Meranti',
+  },
+  {
+    name: 'metal',
+    label: 'Metal',
+  },
+  {
+    name: 'nato',
+    label: 'Nato',
+  },
+  {
+    name: 'okoume',
+    label: 'Okoume',
+  },
+  {
+    name: 'ovangkol',
+    label: 'Ovangkol',
+  },
+  {
+    name: 'padouk',
+    label: 'Padouk',
+  },
+  {
+    name: 'palisander',
+    label: 'Palisander',
+  },
+  {
+    name: 'pine',
+    label: 'Sosna',
+  },
+  {
+    name: 'poplar',
+    label: 'Topola',
+  },
+  {
+    name: 'pauFerro',
+    label: 'Pau Ferro',
+  },
+  {
+    name: 'plastic',
+    label: 'Plastik',
+  },
+  {
+    name: 'redwood',
+    label: 'Sekwoja',
+  },
+  {
+    name: 'plywood',
+    label: 'Sklejka',
+  },
+  {
+    name: 'richlite',
+    label: 'Richlite',
+  },
+  {
+    name: 'rosewood',
+    label: 'Palisander',
+  },
+  {
+    name: 'spruce',
+    label: 'Świerk',
+  },
+  {
+    name: 'sapele',
+    label: 'Sapele',
+  },
+  {
+    name: 'teak',
+    label: 'Tek',
+  },
+  {
+    name: 'walnut',
+    label: 'Orzech',
+  },
+  {
+    name: 'zebrawood',
+    label: 'Zebrawood',
+  },
+  {
+    name: 'carbon',
+    label: 'Włókno węglowe',
+  },
+  {
+    name: 'other',
+    label: 'Inny',
+  },
+];
+
 export const filtersConstantData = [
   {
     label: 'Typ gitary',
@@ -82,10 +233,6 @@ export const filtersConstantData = [
         name: 'fender',
       },
       {
-        name: 'other',
-        label: 'Inna',
-      },
-      {
         name: 'chapman',
         label: 'Chapman',
       },
@@ -160,6 +307,190 @@ export const filtersConstantData = [
       {
         name: 'yamaha',
         label: 'Yamaha',
+      },
+      {
+        name: 'bg',
+        label: 'B&G',
+      },
+      {
+        name: 'brummer',
+        label: 'Brümmer',
+      },
+      {
+        name: 'coleclark',
+        label: 'Cole Clark',
+      },
+      {
+        name: 'duesenberg',
+        label: 'Duesenberg',
+      },
+      {
+        name: 'evh',
+        label: 'EVH',
+      },
+      {
+        name: 'fgn',
+        label: 'FGN',
+      },
+      {
+        name: 'flamma',
+        label: 'Flamma',
+      },
+      {
+        name: 'framus',
+        label: 'Framus',
+      },
+      {
+        name: 'friedman',
+        label: 'Friedman',
+      },
+      {
+        name: 'gl',
+        label: 'G&L',
+      },
+      {
+        name: 'godin',
+        label: 'Godin',
+      },
+      {
+        name: 'goldtone',
+        label: 'Godld Tone',
+      },
+      {
+        name: 'hangstrom',
+        label: 'Hangstrom',
+      },
+      {
+        name: 'hamaril',
+        label: 'Hamaril',
+      },
+      {
+        name: 'heritage',
+        label: 'Heritage',
+      },
+      {
+        name: 'journey',
+        label: 'Journey',
+      },
+      {
+        name: 'larycarlton',
+        label: 'Larry Carlton',
+      },
+      {
+        name: 'legator',
+        label: 'Legator',
+      },
+      {
+        name: 'lerxst',
+        label: 'Leexst',
+      },
+      {
+        name: 'lsl',
+        label: 'LSL',
+      },
+      {
+        name: 'behringer',
+        label: 'Behringer',
+      },
+      {
+        name: 'gewa',
+        label: 'Gewa',
+      },
+      {
+        name: 'milenium',
+        label: 'Milenium',
+      },
+      {
+        name: 'meinl',
+        label: 'Meinl',
+      },
+      {
+        name: 'maybach',
+        label: 'Maybach',
+      },
+      {
+        name: 'mooer',
+        label: 'Mooer',
+      },
+      {
+        name: 'ortega',
+        label: 'Ortega',
+      },
+      {
+        name: 'rickenbacker',
+        label: 'Rickenbancker',
+      },
+      {
+        name: 'sonor',
+        label: 'Sonor',
+      },
+      {
+        name: 'sennheiser',
+        label: 'Sennheiser',
+      },
+      {
+        name: 'sure',
+        label: 'Sure',
+      },
+      {
+        name: 'solar',
+        label: 'Solar',
+      },
+      {
+        name: 'stanford',
+        label: 'Stanford',
+      },
+      {
+        name: 'steinberg',
+        label: 'Steinberg',
+      },
+      {
+        name: 'sterling',
+        label: 'Sterling',
+      },
+      {
+        name: 'strandberg',
+        label: 'Strandberg',
+      },
+      {
+        name: 'defil',
+        label: 'Defil',
+      },
+      {
+        name: 'mayones',
+        label: 'Mayones',
+      },
+      {
+        name: 'taylor',
+        label: 'Taylor',
+      },
+      {
+        name: 'theloar',
+        label: 'The Loar',
+      },
+      {
+        name: 'traveler',
+        label: 'Traveler',
+      },
+      {
+        name: 'valiant',
+        label: 'Valiant',
+      },
+      {
+        name: 'vox',
+        label: 'Vox',
+      },
+      {
+        name: 'xotic',
+        label: 'Xotic',
+      },
+      {
+        name: 'zivix',
+        label: 'Zivix',
+      },
+      {
+        name: 'other',
+        label: 'Inna',
       },
     ],
     sortOrder: 2,
@@ -655,116 +986,7 @@ export const filtersConstantData = [
     label: 'Materiał gryfu',
     name: 'neck',
     sortOrder: 9,
-    options: [
-      {
-        name: 'spruce',
-        label: 'Świerk',
-      },
-      {
-        name: 'cedar',
-        label: 'Cedr',
-      },
-      {
-        label: 'Mahoń',
-        name: 'mahogany',
-      },
-      {
-        label: 'Palisander',
-        name: 'Rosewood',
-      },
-      {
-        label: 'Klon',
-        name: 'maple',
-      },
-      {
-        label: 'Heban',
-        name: 'ebony',
-      },
-      {
-        name: 'walnut',
-        label: 'Orzech',
-      },
-      {
-        name: 'alder',
-        label: 'Olcha',
-      },
-      {
-        name: 'ash',
-        label: 'Jesion',
-      },
-      {
-        name: 'koa',
-        label: 'Koa',
-      },
-      {
-        label: 'Lipa',
-        name: 'basswood',
-      },
-      {
-        name: 'sapele',
-        label: 'Sapele',
-      },
-      {
-        name: 'ovangkol',
-        label: 'Ovangkol',
-      },
-      {
-        label: 'Cocobolo',
-        name: 'cocobolo',
-      },
-      {
-        name: 'bubinga',
-        label: 'Bubinga',
-      },
-      {
-        label: 'Zebrawood',
-        name: 'zebrawood',
-      },
-      {
-        name: 'padouk',
-        label: 'Padouk',
-      },
-      {
-        label: 'Tek',
-        name: 'teak',
-      },
-      {
-        label: 'Pau Ferro',
-        name: 'pauFerro',
-      },
-      {
-        name: 'cherry',
-        label: 'Wiśnia',
-      },
-      {
-        name: 'poplar',
-        label: 'Topola',
-      },
-      {
-        name: 'cypress',
-        label: 'cypres',
-      },
-      {
-        label: 'Jodła',
-        name: 'fir',
-      },
-      {
-        name: 'redwood',
-        label: 'Sekwoja',
-      },
-      {
-        name: 'pine',
-        label: 'Sosna',
-      },
-      {
-        name: 'carbon',
-        label: 'Włókno węglowe',
-      },
-      {
-        label: 'Inne',
-        name: 'other',
-      },
-    ],
+    options: materialTypes,
   },
   {
     name: 'bridge',
@@ -839,6 +1061,10 @@ export const filtersConstantData = [
       {
         label: 'Sunburst',
         name: 'sunburst',
+      },
+      {
+        label: 'Redburst',
+        name: 'redburst',
       },
       {
         name: 'art',
@@ -955,231 +1181,13 @@ export const filtersConstantData = [
   },
   {
     label: 'Materiał korpusu',
-    options: [
-      {
-        name: 'spruce',
-        label: 'Świerk',
-      },
-      {
-        label: 'Cedr',
-        name: 'cedar',
-      },
-      {
-        label: 'Mahoń',
-        name: 'mahogany',
-      },
-      {
-        name: 'Rosewood',
-        label: 'Palisander',
-      },
-      {
-        name: 'maple',
-        label: 'Klon',
-      },
-      {
-        label: 'Heban',
-        name: 'ebony',
-      },
-      {
-        name: 'walnut',
-        label: 'Orzech',
-      },
-      {
-        name: 'alder',
-        label: 'Olcha',
-      },
-      {
-        name: 'ash',
-        label: 'Jesion',
-      },
-      {
-        name: 'koa',
-        label: 'Koa',
-      },
-      {
-        name: 'basswood',
-        label: 'Lipa',
-      },
-      {
-        label: 'Sapele',
-        name: 'sapele',
-      },
-      {
-        label: 'Ovangkol',
-        name: 'ovangkol',
-      },
-      {
-        label: 'Cocobolo',
-        name: 'cocobolo',
-      },
-      {
-        name: 'bubinga',
-        label: 'Bubinga',
-      },
-      {
-        name: 'zebrawood',
-        label: 'Zebrawood',
-      },
-      {
-        name: 'padouk',
-        label: 'Padouk',
-      },
-      {
-        name: 'teak',
-        label: 'Tek',
-      },
-      {
-        name: 'pauFerro',
-        label: 'Pau Ferro',
-      },
-      {
-        name: 'cherry',
-        label: 'Wiśnia',
-      },
-      {
-        label: 'Topola',
-        name: 'poplar',
-      },
-      {
-        name: 'cypress',
-        label: 'cypres',
-      },
-      {
-        label: 'Jodła',
-        name: 'fir',
-      },
-      {
-        label: 'Sekwoja',
-        name: 'redwood',
-      },
-      {
-        name: 'pine',
-        label: 'Sosna',
-      },
-      {
-        name: 'carbon',
-        label: 'Włókno węglowe',
-      },
-      {
-        label: 'Inny',
-        name: 'other',
-      },
-    ],
+    options: materialTypes,
     sortOrder: 15,
     name: 'body',
   },
   {
     name: 'freatboard',
-    options: [
-      {
-        name: 'spruce',
-        label: 'Świerk',
-      },
-      {
-        label: 'Cedr',
-        name: 'cedar',
-      },
-      {
-        name: 'mahogany',
-        label: 'Mahoń',
-      },
-      {
-        label: 'Palisander',
-        name: 'rosewood',
-      },
-      {
-        name: 'maple',
-        label: 'Klon',
-      },
-      {
-        label: 'Heban',
-        name: 'ebony',
-      },
-      {
-        name: 'walnut',
-        label: 'Orzech',
-      },
-      {
-        name: 'alder',
-        label: 'Olcha',
-      },
-      {
-        label: 'Jesion',
-        name: 'ash',
-      },
-      {
-        name: 'koa',
-        label: 'Koa',
-      },
-      {
-        label: 'Lipa',
-        name: 'basswood',
-      },
-      {
-        label: 'Sapele',
-        name: 'sapele',
-      },
-      {
-        name: 'ovangkol',
-        label: 'Ovangkol',
-      },
-      {
-        label: 'Cocobolo',
-        name: 'cocobolo',
-      },
-      {
-        name: 'bubinga',
-        label: 'Bubinga',
-      },
-      {
-        name: 'zebrawood',
-        label: 'Zebrawood',
-      },
-      {
-        name: 'padouk',
-        label: 'Padouk',
-      },
-      {
-        label: 'Tek',
-        name: 'teak',
-      },
-      {
-        name: 'pauFerro',
-        label: 'Pau Ferro',
-      },
-      {
-        name: 'cherry',
-        label: 'Wiśnia',
-      },
-      {
-        label: 'Topola',
-        name: 'poplar',
-      },
-      {
-        name: 'cypress',
-        label: 'cypres',
-      },
-      {
-        label: 'Jodła',
-        name: 'fir',
-      },
-      {
-        label: 'Sekwoja',
-        name: 'redwood',
-      },
-      {
-        label: 'Sosna',
-        name: 'pine',
-      },
-      {
-        name: 'carbon',
-        label: 'Włókno węglowe',
-      },
-      {
-        name: 'other',
-        label: 'Inny',
-      },
-    ],
+    options: materialTypes,
     sortOrder: 16,
     label: 'Materiał podstrunicy',
   },
@@ -1457,5 +1465,67 @@ export const filtersConstantData = [
       },
     ],
     sortOrder: 21,
+  },
+  {
+    name: 'openback',
+    options: [
+      {
+        name: 'openback',
+        label: 'Otwarty tył',
+      },
+      {
+        name: 'closedback',
+        label: 'Zamknięty tył',
+      },
+      {
+        name: 'other',
+        label: 'Inna',
+      },
+    ],
+    sortOrder: 22,
+    label: 'Budowa tyłu',
+  },
+  {
+    name: 'nackshape',
+    options: [
+      {
+        name: 'cshape',
+        label: 'C',
+      },
+      {
+        name: 'dshape',
+        label: 'D',
+      },
+      {
+        name: 'ushape',
+        label: 'U',
+      },
+      {
+        name: 'vshape',
+        label: 'V',
+      },
+      {
+        name: 'vshape',
+        label: 'V',
+      },
+      {
+        name: 'flatoval',
+        label: 'Płaski owalny',
+      },
+      {
+        name: 'slim',
+        label: 'Wąski',
+      },
+      {
+        name: 'compund',
+        label: 'Zmienny',
+      },
+      {
+        name: 'other',
+        label: 'Inny',
+      },
+    ],
+    sortOrder: 23,
+    label: 'Kształt gryfu',
   },
 ];

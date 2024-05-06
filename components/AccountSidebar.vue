@@ -42,7 +42,7 @@
             class="verify-email-button"
             @click="sendVerifyEmailLink"
           >
-            Zwerifikuj email
+            Zweryfikuj email
           </p>
           <p
             class="verify-email-sent"
@@ -110,7 +110,7 @@ const sendVerifyEmailLink = async () => {
     await sendEmailVerification(user.value);
     showVerifyEmailLink.value = false;
   } catch (error) {
-    console.error('Błąd verifikacji');
+    console.error('Błąd weryfikacji');
   }
 };
 

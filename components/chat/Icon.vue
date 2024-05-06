@@ -1,6 +1,6 @@
 <template>
   <div class="chat-icon-wrapper">
-    <!-- this iterates over current user products -->
+    <!-- this iterates over current user products chats -->
     <div v-if="messages" v-for="(message, productId) in messages">
       <!-- this iterates over respients of those chats -->
       <div
