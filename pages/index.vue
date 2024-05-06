@@ -5,6 +5,38 @@
 <script setup lang="ts">
 const products = ref([]);
 const filtersCalculated = useState('filtersCalculated');
+const sorting = useState('sortingType');
+
+watch(sorting, async (newValue) => {
+  switch (newValue) {
+    case 'createdAt':
+      const { documents: guitarsByCreatedDesc } = await useProductsCollection(
+        'guitars',
+        'createdAt',
+        'desc'
+      );
+      products.value = guitarsByCreatedDesc.value;
+      break;
+    case 'priceDesc':
+      const { documents: guitarsByPriceDesc } = await useProductsCollection(
+        'guitars',
+        'price',
+        'desc'
+      );
+      products.value = guitarsByPriceDesc.value;
+      break;
+    case 'priceAsc':
+      const { documents: guitarsByPriceAsc } = await useProductsCollection(
+        'guitars',
+        'price',
+        'asc'
+      );
+      products.value = guitarsByPriceAsc.value;
+      break;
+    default:
+      console.error('Invalid sorting option');
+  }
+});
 
 onMounted(async () => {
   const { documents } = await useProductsCollection('guitars');

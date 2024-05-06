@@ -60,6 +60,10 @@ const materialTypes = [
     label: 'Klon',
   },
   {
+    name: 'composite',
+    label: 'Kompozyt',
+  },
+  {
     name: 'meranti',
     label: 'Meranti',
   },
@@ -101,7 +105,7 @@ const materialTypes = [
   },
   {
     name: 'plastic',
-    label: 'Plastik',
+    label: 'Tworzywo sztuczne',
   },
   {
     name: 'redwood',
@@ -214,6 +218,10 @@ export const filtersConstantData = [
       {
         name: 'resophonic',
         label: 'Rezofoniczna',
+      },
+      {
+        name: 'lapsteel',
+        label: 'Lapsteel',
       },
       {
         name: 'digital',
@@ -734,44 +742,44 @@ export const filtersConstantData = [
         name: 'p90p90',
       },
       {
-        label: 'HP',
+        label: 'H-P',
         name: 'hp',
       },
       {
+        label: 'H-J',
+        name: 'hj',
+      },
+      {
+        label: 'J-H',
+        name: 'jh',
+      },
+      {
         name: 'j',
-        label: 'J',
+        label: 'J-Style',
       },
       {
         name: 'jj',
-        label: 'JJ',
+        label: 'J-J',
       },
       {
         name: 'jp',
-        label: 'JP',
+        label: 'J-P',
       },
       {
         name: 'p',
-        label: 'P',
+        label: 'P-Style',
       },
       {
         name: 'ph',
-        label: 'PH',
+        label: 'P-H',
       },
       {
         name: 'pj',
-        label: 'PJ',
+        label: 'P-J',
       },
       {
         label: 'S',
         name: 's',
-      },
-      {
-        name: 't',
-        label: 'T-Style',
-      },
-      {
-        label: 'Sustainiac',
-        name: 'sustainiac',
       },
       {
         label: 'Inne',
@@ -797,6 +805,10 @@ export const filtersConstantData = [
         name: 'semiHollow',
       },
       {
+        label: 'Pudło rezonansowe',
+        name: 'resonanceBox',
+      },
+      {
         label: 'Inna',
         name: 'other',
       },
@@ -809,7 +821,7 @@ export const filtersConstantData = [
     options: [
       {
         name: 'short',
-        label: '<220mm',
+        label: '<220 mm',
       },
       {
         name: '200',
@@ -969,11 +981,11 @@ export const filtersConstantData = [
       },
       {
         name: 'long',
-        label: '>980mm',
+        label: '>980 mm',
       },
       {
         name: 'fan',
-        label: 'Wachlarzowe (zmienna)',
+        label: 'Zmienna (wachlarzowe)',
       },
       {
         label: 'Inna',
@@ -1000,6 +1012,10 @@ export const filtersConstantData = [
       {
         label: 'Stały wraparound',
         name: 'fixedWraparound',
+      },
+      {
+        label: 'Stały tele-style',
+        name: 'fixedTele',
       },
       {
         label: 'Ruchomy jednostronny',
@@ -1047,6 +1063,14 @@ export const filtersConstantData = [
         name: 'orange',
       },
       {
+        label: 'Odcienie fioletowego',
+        name: 'violet',
+      },
+      {
+        label: 'Odcienie różowego',
+        name: 'pink',
+      },
+      {
         label: 'Odcienie szarego',
         name: 'grey',
       },
@@ -1057,6 +1081,10 @@ export const filtersConstantData = [
       {
         name: 'white',
         label: 'Biały',
+      },
+      {
+        name: 'gold',
+        label: 'Złoty',
       },
       {
         label: 'Sunburst',
@@ -1167,7 +1195,23 @@ export const filtersConstantData = [
       },
       {
         label: 'V-Style',
-        name: 'v-style',
+        name: 'vstyle',
+      },
+      {
+        label: 'Jazz',
+        name: 'jazz',
+      },
+      {
+        label: 'Precision',
+        name: 'precision',
+      },
+      {
+        label: 'Jumbo',
+        name: 'jumbo',
+      },
+      {
+        label: 'dreadnought',
+        name: 'Dreadnought',
       },
       {
         label: 'Heavy',
@@ -1222,12 +1266,16 @@ export const filtersConstantData = [
         label: 'Pasywny',
       },
       {
-        label: 'Piezo',
         name: 'pizeo',
+        label: 'Piezo',
       },
       {
-        label: 'midi',
-        name: 'MIDI',
+        name: 'microphone',
+        label: 'Mikrofon',
+      },
+      {
+        name: 'midi',
+        label: 'MIDI',
       },
       {
         name: 'mixed',
@@ -1289,175 +1337,175 @@ export const filtersConstantData = [
     options: [
       {
         name: 'short',
-        label: '<220mm',
+        label: '<19 mm',
       },
       {
         name: '20',
-        label: '20 mm',
+        label: '19-20 mm',
       },
       {
         name: '21',
-        label: '21 mm',
+        label: '20-21 mm',
       },
       {
         name: '22',
-        label: '22 mm',
+        label: '21-22 mm',
       },
       {
         name: '23',
-        label: '23 mm',
+        label: '22-23 mm',
       },
       {
         name: '24',
-        label: '24 mm',
+        label: '23-24 mm',
       },
       {
         name: '25',
-        label: '25 mm',
+        label: '24-25 mm',
       },
       {
         name: '26',
-        label: '26 mm',
+        label: '25-26 mm',
       },
       {
         name: '27',
-        label: '27 mm',
+        label: '26-27 mm',
       },
       {
         name: '28',
-        label: '28 mm',
+        label: '27-28 mm',
       },
       {
         name: '29',
-        label: '29 mm',
+        label: '28-29 mm',
       },
       {
         name: '30',
-        label: '30 mm',
+        label: '29-30 mm',
       },
       {
         name: '31',
-        label: '31 mm',
+        label: '30-31 mm',
       },
       {
         name: '32',
-        label: '32 mm',
+        label: '31-32 mm',
       },
       {
         name: '33',
-        label: '33 mm',
+        label: '32-33 mm',
       },
       {
         name: '34',
-        label: '34 mm',
+        label: '33-34 mm',
       },
       {
         name: '35',
-        label: '35 mm',
+        label: '34-35 mm',
       },
       {
         name: '36',
-        label: '36 mm',
+        label: '35-36 mm',
       },
       {
         name: '37',
-        label: '37 mm',
+        label: '36-37 mm',
       },
       {
         name: '38',
-        label: '38 mm',
+        label: '37-38 mm',
       },
       {
         name: '39',
-        label: '39 mm',
+        label: '38-39 mm',
       },
       {
         name: '40',
-        label: '40 mm',
+        label: '39-40 mm',
       },
       {
         name: '41',
-        label: '41 mm',
+        label: '40-41 mm',
       },
       {
         name: '42',
-        label: '42 mm',
+        label: '41-42 mm',
       },
       {
         name: '43',
-        label: '43 mm',
+        label: '42-43 mm',
       },
       {
         name: '44',
-        label: '44 mm',
+        label: '43-44 mm',
       },
       {
         name: '45',
-        label: '45 mm',
+        label: '44-45 mm',
       },
       {
         name: '46',
-        label: '46 mm',
+        label: '45-46 mm',
       },
       {
         name: '47',
-        label: '47 mm',
+        label: '46-47 mm',
       },
       {
         name: '48',
-        label: '48 mm',
+        label: '47-48 mm',
       },
       {
         name: '49',
-        label: '49 mm',
+        label: '48-49 mm',
       },
       {
         name: '50',
-        label: '50 mm',
+        label: '49-50 mm',
       },
       {
         name: '51',
-        label: '51 mm',
+        label: '50-51 mm',
       },
       {
         name: '52',
-        label: '52 mm',
+        label: '51-52 mm',
       },
       {
         name: '53',
-        label: '53 mm',
+        label: '52-53 mm',
       },
       {
         name: '54',
-        label: '54 mm',
+        label: '53-54 mm',
       },
       {
         name: '55',
-        label: '55 mm',
+        label: '54-55 mm',
       },
       {
         name: '56',
-        label: '56 mm',
+        label: '55-56 mm',
       },
       {
         name: '57',
-        label: '57 mm',
+        label: '56-57 mm',
       },
       {
         name: '58',
-        label: '58 mm',
+        label: '57-58 mm',
       },
       {
         name: '59',
-        label: '59 mm',
+        label: '58-59 mm',
       },
       {
         name: '60',
-        label: '60 mm',
+        label: '59-60 mm',
       },
       {
         name: 'long',
-        label: '>60mm',
+        label: '>60 mm',
       },
       {
         label: 'Inna',
@@ -1499,10 +1547,6 @@ export const filtersConstantData = [
       {
         name: 'ushape',
         label: 'U',
-      },
-      {
-        name: 'vshape',
-        label: 'V',
       },
       {
         name: 'vshape',

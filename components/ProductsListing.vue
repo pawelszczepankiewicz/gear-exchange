@@ -7,6 +7,17 @@
       <p class="show-selected-filters-text">
         DOSTĘPNYCH OFERT: <b>{{ filteredProducts.length }}</b>
       </p>
+      <p class="show-selected-filters-text">
+        <select
+          class="sort-dropdown"
+          v-model="selectedSorting"
+          id="sortDropdown"
+        >
+          <option value="createdAt">NAJNOWSZE</option>
+          <option value="priceAsc">NAJTAŃSZE</option>
+          <option value="priceDesc">NAJDROŻSZE</option>
+        </select>
+      </p>
     </div>
     <div v-if="products.length > 0" class="listing" :key="filteredProducts.id">
       <ProductCard
@@ -32,6 +43,12 @@ const observer = ref(null);
 const productsVisible = ref(9);
 const showLoader = ref(true);
 const priceFilter = useState('priceFilter');
+const sorting = useState('sortingType');
+const selectedSorting = ref('createdAt');
+
+watch(selectedSorting, (newValue) => {
+  sorting.value = newValue;
+});
 
 const props = defineProps({
   products: {
@@ -162,6 +179,19 @@ const filteredProducts = computed(() => {
     font-size: 12px;
     border-radius: 10px;
     font-style: italic;
+  }
+}
+
+.sort-dropdown {
+  border: none;
+  margin: 0;
+  color: var(--medium-grey);
+  font-size: 12px;
+  border-radius: 10px;
+  font-style: italic;
+
+  &:focus {
+    outline: 1px solid var(--light-color);
   }
 }
 </style>

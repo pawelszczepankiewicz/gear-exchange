@@ -143,11 +143,13 @@ const initializeNewChat = (product) => {
 }
 
 .product-title {
-  margin-bottom: 5px;
+  margin: 0 0 5px 0;
   font-size: 20px;
   font-weight: 600;
   word-wrap: break-word;
   position: relative;
+  display: flex;
+  align-items: center;
 
   a {
     text-decoration: none;
@@ -156,16 +158,14 @@ const initializeNewChat = (product) => {
 }
 
 .product-go-details {
-  position: absolute;
-  right: 0;
-  top: 7px;
-  padding: 5px 10px 10px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--light-color);
+  margin: 0 0 0 auto;
 
   a {
     font-size: 16px;
-    color: var(--med);
+    color: var(--dark-color);
+    border-radius: 10px;
+    border: 1px solid var(--light-color);
+    padding: 5px;
   }
 }
 

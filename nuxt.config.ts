@@ -27,7 +27,6 @@ export default defineNuxtConfig({
       storageBucket: 'gearexchange-66033.appspot.com',
       messagingSenderId: '494236881471',
       appId: '1:494236881471:web:13b6b494fb1a718e671e8a',
-      googleMapsApiKey: 'AIzaSyAOomYI-ScgD-AXVjqo3feZZxF6JCDA9Tw',
       measurementId: 'G-4PPSJ95ST5',
       databaseURL:
         'https://gearexchange-66033-default-rtdb.europe-west1.firebasedatabase.app',
@@ -38,7 +37,7 @@ export default defineNuxtConfig({
     head: {
       script: [
         {
-          src: 'https://maps.googleapis.com/maps/api/js?key=AIzaSyAOomYI-ScgD-AXVjqo3feZZxF6JCDA9Tw&loading=async&libraries=places&callback=initMap',
+          src: 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBZ8OobxzBCMD95XwgxZtrIi-C_z2M6Eko&loading=async&libraries=places&callback=initMap',
           async: true,
         },
       ],

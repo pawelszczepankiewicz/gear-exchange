@@ -1,7 +1,27 @@
 <template>
   <div class="chat-icon-wrapper">
     <!-- this iterates over current user products chats -->
-    <div v-if="messages" v-for="(message, productId) in messages">
+    <p class="offer-type-label">Kupuje</p>
+    <div v-if="messages" v-for="(message, productId) in buyingMessages">
+      <!-- this iterates over respients of those chats -->
+      <div
+        v-for="(mes, recId) in message"
+        class="main-chat-content"
+        @click="openChatbox(recId, productId)"
+      >
+        <p class="chat-icon"></p>
+        <div class="chat-info">
+          <p class="chat-product">{{ getProductById(productId) }}</p>
+          <p class="chat-name">{{ getNameById(mes) }}</p>
+          <ChatCounter
+            class="chat-counter"
+            :count="getUnreadMessagesCount(mes)"
+          />
+        </div>
+      </div>
+    </div>
+    <p class="offer-type-label">Sprzedaje</p>
+    <div v-if="messages" v-for="(message, productId) in sellingMessages">
       <!-- this iterates over respients of those chats -->
       <div
         v-for="(mes, recId) in message"
@@ -27,9 +47,21 @@
 const messages = useState('messages');
 const { user } = useUser();
 const currentProducts = ref([]);
-
 const currentUserChatProduct = useState('currentUserChatProduct');
 const whoWroteToMeId = useState('whoWroteToMeId');
+
+const buyingMessages = ref({});
+const sellingMessages = ref({});
+
+const isMyOffer = (id) => {
+  const productChat = currentProducts.value.find((prod) => prod.id == id);
+
+  if (productChat?.userId == user.value.uid) {
+    return true;
+  } else {
+    return false;
+  }
+};
 
 const openChatbox = async (recId, productId: string) => {
   const clickedFromPlp = useState('clickedFromPlp');
@@ -55,6 +87,17 @@ watch(
       const prod = await useSingleProduct(productId);
       currentProducts.value.push(prod.product.value);
     }
+
+    for (const key in messages.value) {
+      // Check the condition for each key (e.g., if the key contains 'key3')
+      if (isMyOffer(key)) {
+        // If the condition is met, add the key-value pair to the object with the condition met
+        sellingMessages.value[key] = messages.value[key];
+      } else {
+        // If the condition is not met, add the key-value pair to the object with the condition not met
+        buyingMessages.value[key] = messages.value[key];
+      }
+    }
   },
   { immediate: true }
 );
@@ -73,7 +116,9 @@ const getNameById = (id) => {
 };
 
 const getProductById = (id) => {
-  return currentProducts.value.find((prod) => prod.id == id)?.name;
+  const productChat = currentProducts.value.find((prod) => prod.id == id);
+
+  return productChat?.name;
 };
 
 const getUnreadMessagesCount = (chat) => {
@@ -119,6 +164,14 @@ const getUnreadMessagesCount = (chat) => {
   background-image: url('@/assets/icons/speech-bubble-icon.svg');
   background-repeat: no-repeat;
   background-position: center;
+}
+
+.offer-type-label {
+  margin: 0;
+  text-align: center;
+  color: var(--medium-grey);
+  font-style: italic;
+  font-size: 14px;
 }
 
 .chat {

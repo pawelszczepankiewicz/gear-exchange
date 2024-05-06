@@ -204,6 +204,10 @@ onMounted(() => {
   cursor: pointer;
 }
 
+.account-more-actions {
+  margin-top: 5px;
+}
+
 .verify-email-button {
   padding: 0;
   margin: 10px 0 0 5px;

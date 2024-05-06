@@ -17,22 +17,26 @@ let autocomplete;
 const emit = defineEmits(['placeChanged']);
 
 onMounted(() => {
-  if (!google) return;
+  setTimeout(() => {
+    if (!google) return;
+    autocomplete =
+      google &&
+      new google.maps.places.Autocomplete(streeRef.value, {
+        types: ['(cities)'],
+        componentRestrictions: { country: 'pl' },
+        fields: ['address_components', 'geometry'],
+      });
 
-  autocomplete = new google.maps.places.Autocomplete(streeRef.value, {
-    types: ['(cities)'],
-    componentRestrictions: { country: 'pl' },
-    fields: ['address_components', 'geometry'],
-  });
-
-  google.maps.event.addListener(autocomplete, 'place_changed', () => {
-    emit('placeChanged', autocomplete.getPlace());
-  });
+    google &&
+      google.maps.event.addListener(autocomplete, 'place_changed', () => {
+        emit('placeChanged', autocomplete.getPlace());
+      });
+  }, 1000);
 });
 
 onUnmounted(() => {
   if (!google) return;
-  google.maps.event.clearInstanceListeners(autocomplete);
+  google && google.maps.event.clearInstanceListeners(autocomplete);
 });
 </script>
 

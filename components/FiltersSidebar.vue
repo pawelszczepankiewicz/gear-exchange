@@ -86,6 +86,8 @@ onMounted(async () => {
 });
 
 const placeChanged = (place) => {
+  if (!place) return;
+
   currentLocation.value = {
     address: place.address_components,
     lat: place.geometry.location.lat(),
