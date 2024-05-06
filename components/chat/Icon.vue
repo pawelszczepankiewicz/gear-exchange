@@ -1,7 +1,7 @@
 <template>
   <div class="chat-icon-wrapper">
     <!-- this iterates over current user products chats -->
-    <p class="offer-type-label">Kupuje</p>
+    <p class="offer-type-label">Kupuję</p>
     <div v-if="messages" v-for="(message, productId) in buyingMessages">
       <!-- this iterates over respients of those chats -->
       <div
@@ -20,7 +20,7 @@
         </div>
       </div>
     </div>
-    <p class="offer-type-label">Sprzedaje</p>
+    <p class="offer-type-label">Sprzedaję</p>
     <div v-if="messages" v-for="(message, productId) in sellingMessages">
       <!-- this iterates over respients of those chats -->
       <div

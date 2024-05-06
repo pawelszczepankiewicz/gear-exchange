@@ -20,12 +20,26 @@
         :is-active="filter.sortOrder == 1"
         :show-fold="true"
       >
+        <div class="filters-sidebar-option-wrap">
+          <input
+            class="filters-sidebar-option-search"
+            type="text"
+            v-model="searchInputs[filter.name]"
+            placeholder="Znajdź..."
+          />
+        </div>
         <p
           class="filters-sidebar-option"
           v-for="option in filter.options"
           :key="option.name"
         >
-          <label class="filters-sidebar-checkbox-label">
+          <label
+            v-if="
+              !searchInputs[filter.name] ||
+              option.name.includes(searchInputs[filter.name])
+            "
+            class="filters-sidebar-checkbox-label"
+          >
             <input
               class="filters-sidebar-checkbox"
               type="checkbox"
@@ -65,6 +79,7 @@
 const currentLocation = ref();
 const isSuggestionModalOpened = ref(false);
 const filtersSidebarHidden = useState('filtersSidebarHidden', () => true);
+const searchInputs = ref({});
 
 const toggleFilersSidebar = () => {
   filtersSidebarHidden.value = !filtersSidebarHidden.value;
@@ -230,6 +245,24 @@ const clearFilters = () => {
 .filters-sidebar-option {
   margin: 10px 0;
   padding: 0 0 0 15px;
+
+  &-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &-search {
+    @include input-primary;
+    text-align: center;
+    margin: 5px 5px 5px 5px;
+    padding: 3px;
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 150px;
+    font-size: 14px;
+  }
 }
 
 .filters-sidebar-checkbox {
