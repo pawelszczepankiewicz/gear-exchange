@@ -99,6 +99,7 @@ const ownersName = ref();
 const ownersNumber = ref();
 const transFilter = ref([]);
 const isLocationCorrect = ref(true);
+const images = ref([]);
 
 const placeChanged = (place) => {
   if (place?.address_components) {
@@ -114,8 +115,6 @@ const placeChanged = (place) => {
     lng: place.geometry.location.lng(),
   };
 };
-
-const images = ref([]);
 
 const setImages = (uploadedImages) => {
   const mappedImages = uploadedImages.map((image, index) => {

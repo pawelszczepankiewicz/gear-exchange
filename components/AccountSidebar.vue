@@ -107,15 +107,15 @@ const deleteUser = async () => {
 
 const sendVerifyEmailLink = async () => {
   try {
-    await sendEmailVerification(user.value);
     showVerifyEmailLink.value = false;
+    await sendEmailVerification(user.value);
   } catch (error) {
     console.error('Błąd weryfikacji');
   }
 };
 
 onMounted(() => {
-  if (window.innerWidth > 1300) {
+  if (window.innerWidth > 1000) {
     accoutSidebarHidden.value = false;
   }
 });

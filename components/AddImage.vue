@@ -32,6 +32,12 @@ import {
   getDownloadURL,
 } from 'firebase/storage';
 
+const props = defineProps({
+  product: {
+    type: Object,
+  },
+});
+
 // Get a reference to the storage service
 const storage = getStorage();
 const { user } = useUser();
@@ -40,6 +46,17 @@ const { user } = useUser();
 const images = ref([]);
 
 const emits = defineEmits(['images-uploaded']);
+
+onMounted(() => {
+  if (props.product) {
+    images.value = props.product.images.map((img) => {
+      return {
+        path: img.path,
+        url: img.url,
+      };
+    });
+  }
+});
 
 // Function to handle file upload
 const handleFileUpload = async (event: Event) => {

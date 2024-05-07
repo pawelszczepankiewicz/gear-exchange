@@ -50,18 +50,21 @@
         maxlength="1000"
       ></textarea>
     </div>
-    <!-- <div class="location-input">
+    <div class="location-input">
       <h5>Lokalizacja</h5>
       <LocationInput
         class="main-input location-input"
         @place-changed="placeChanged"
       />
     </div>
-    <InfoText>Tylko miejscowość będzie wyświetlana na ogłoszeniu</InfoText>
     <div class="images-add-section">
       <h5>Dodaj zdjęcia</h5>
-      <AddImage class="add-image" @images-uploaded="setImages" />
-    </div> -->
+      <AddImage
+        class="add-image"
+        @images-uploaded="setImages"
+        :product="product"
+      />
+    </div>
     <InfoText
       >Uzupełnij tylko filtry, które dotyczą Twojej gitary. Im więcej informacji
       dodasz tym łatwiej będzie ją znaleźć.</InfoText
@@ -97,6 +100,24 @@ const emit = defineEmits(['editComplete', 'cancel']);
 
 const { user } = useUser();
 const filters = useState<Filter[]>('filters');
+const images = ref([]);
+const address = ref();
+const isLocationCorrect = ref(true);
+
+const placeChanged = (place) => {
+  if (place?.address_components) {
+    isLocationCorrect.value = true;
+  } else {
+    isLocationCorrect.value = false;
+    return;
+  }
+
+  address.value = {
+    address: place.address_components,
+    lat: place.geometry.location.lat(),
+    lng: place.geometry.location.lng(),
+  };
+};
 
 const originalFilters = computed(() => {
   const originalFilters = [];
@@ -113,8 +134,31 @@ const price = ref(props.product.price.amount);
 const ownersName = ref(props.product.owner.name);
 const ownersNumber = ref(props.product.owner.number);
 
+const setImages = (uploadedImages) => {
+  const mappedImages = uploadedImages.map((image, index) => {
+    return { ...image, order: index };
+  });
+
+  images.value = mappedImages;
+};
+
 const submitForm = () => {
   if (!user) return;
+
+  if (!address.value?.address) {
+    isLocationCorrect.value = false;
+    return;
+  } else {
+    isLocationCorrect.value = true;
+  }
+
+  const imageUrls = images.value.map((image) => {
+    return {
+      url: image.url,
+      path: `images/${user.value.uid}/${image.name}`,
+      order: image.order,
+    };
+  });
 
   emit('editComplete', {
     filters: Object.keys(itemFiltersData.value).map((key) => ({
@@ -128,7 +172,9 @@ const submitForm = () => {
       currency: 'PLN',
     },
     userId: user.value.uid,
+    location: address.value,
     createdAt: Date.now(),
+    images: imageUrls,
     owner: {
       name: ownersName.value,
       number: ownersNumber.value,

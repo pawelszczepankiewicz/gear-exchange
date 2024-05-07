@@ -4,7 +4,6 @@
     id="autocomplete"
     placeholder="Wprowadź miejscowość..."
     ref="streeRef"
-    @input="logLoc"
     required
     @blur="emit('placeChanged', null)"
   />
