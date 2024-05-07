@@ -13,6 +13,7 @@
       </AddItemModal>
       <div class="verify-to-add" v-if="user && !user.emailVerified">
         Zweryfikuj email by dodać ofertę
+        <p class="verify-to-add-sent">Email weryfikacyjny wysłany</p>
       </div>
       <div v-if="user" class="account-my-itmes">
         <Accordion label="Moje ogłoszenia">
@@ -154,6 +155,12 @@ onMounted(() => {
   padding: 15px;
   border: 1px solid var(--light-dark-color);
   color: var(--medium-grey);
+
+  &-sent {
+    font-size: 12px;
+    margin: 0;
+    color: rgb(138, 180, 138);
+  }
 }
 
 .account-title {

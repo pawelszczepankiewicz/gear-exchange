@@ -50,13 +50,13 @@
         maxlength="1000"
       ></textarea>
     </div>
-    <div class="location-input">
+    <!-- <div class="location-input">
       <h5>Lokalizacja</h5>
       <LocationInput
         class="main-input location-input"
         @place-changed="placeChanged"
       />
-    </div>
+    </div> -->
     <div class="images-add-section">
       <h5>Dodaj zdjęcia</h5>
       <AddImage
@@ -100,24 +100,23 @@ const emit = defineEmits(['editComplete', 'cancel']);
 
 const { user } = useUser();
 const filters = useState<Filter[]>('filters');
-const images = ref([]);
-const address = ref();
-const isLocationCorrect = ref(true);
+// const address = ref();
+// const isLocationCorrect = ref(true);
 
-const placeChanged = (place) => {
-  if (place?.address_components) {
-    isLocationCorrect.value = true;
-  } else {
-    isLocationCorrect.value = false;
-    return;
-  }
+// const placeChanged = (place) => {
+//   if (place?.address_components) {
+//     isLocationCorrect.value = true;
+//   } else {
+//     isLocationCorrect.value = false;
+//     return;
+//   }
 
-  address.value = {
-    address: place.address_components,
-    lat: place.geometry.location.lat(),
-    lng: place.geometry.location.lng(),
-  };
-};
+//   address.value = {
+//     address: place.address_components,
+//     lat: place.geometry.location.lat(),
+//     lng: place.geometry.location.lng(),
+//   };
+// };
 
 const originalFilters = computed(() => {
   const originalFilters = [];
@@ -133,6 +132,7 @@ const itemDescription = ref(props.product.description);
 const price = ref(props.product.price.amount);
 const ownersName = ref(props.product.owner.name);
 const ownersNumber = ref(props.product.owner.number);
+const images = ref(props.product.images);
 
 const setImages = (uploadedImages) => {
   const mappedImages = uploadedImages.map((image, index) => {
@@ -145,12 +145,12 @@ const setImages = (uploadedImages) => {
 const submitForm = () => {
   if (!user) return;
 
-  if (!address.value?.address) {
-    isLocationCorrect.value = false;
-    return;
-  } else {
-    isLocationCorrect.value = true;
-  }
+  // if (!address.value?.address) {
+  //   isLocationCorrect.value = false;
+  //   return;
+  // } else {
+  //   isLocationCorrect.value = true;
+  // }
 
   const imageUrls = images.value.map((image) => {
     return {
@@ -172,8 +172,8 @@ const submitForm = () => {
       currency: 'PLN',
     },
     userId: user.value.uid,
-    location: address.value,
-    createdAt: Date.now(),
+    // location: address.value,
+    // createdAt: Date.now(),
     images: imageUrls,
     owner: {
       name: ownersName.value,

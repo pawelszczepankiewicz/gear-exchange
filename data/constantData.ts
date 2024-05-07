@@ -381,6 +381,10 @@ export const filtersConstantData = [
         label: 'Journey',
       },
       {
+        name: 'ltd',
+        label: 'LTD',
+      },
+      {
         name: 'larycarlton',
         label: 'Larry Carlton',
       },
@@ -1010,6 +1014,10 @@ export const filtersConstantData = [
         label: 'Stały tune-o-matic',
       },
       {
+        name: 'fixedTomThru',
+        label: 'Stały t-o-m thorugh body',
+      },
+      {
         label: 'Stały wraparound',
         name: 'fixedWraparound',
       },
@@ -1293,8 +1301,8 @@ export const filtersConstantData = [
     name: 'input',
     options: [
       {
-        name: 'Jack 1/4',
-        label: 'Aktywny',
+        name: 'jack',
+        label: 'Jack',
       },
       {
         name: 'usb',
