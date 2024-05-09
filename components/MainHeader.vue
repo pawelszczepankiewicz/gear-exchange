@@ -1,13 +1,14 @@
 <template>
   <header class="site-header">
     <button
-      v-if="!$route.params.id"
+      v-if="$route.fullPath == '/'"
       class="header-filters-button"
       @click="toggleFiltersSidebar"
     ></button>
     <p class="go-back-button" @click="goHome" v-else></p>
     <div class="header-brand" @click="goHome">
       <img src="/assets/new-logo.png" alt="My Logo" class="logo" />
+      <p class="header-subtitle" @click="goHome">> Gitary używane</p>
     </div>
     <LoadSpinner v-if="loading" class="loader-spinner-head" />
     <button
@@ -57,6 +58,17 @@ const toggleAccountSidebar = () => {
   flex-wrap: wrap;
   justify-content: center;
   cursor: pointer;
+  flex-basis: 100%;
+}
+
+.header-subtitle {
+  margin: 0;
+  color: var(--medium-grey);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  flex-basis: 100%;
 }
 
 .go-back-button {

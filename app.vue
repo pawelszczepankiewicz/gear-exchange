@@ -3,6 +3,9 @@
     <MainHeader />
     <hr class="divider" />
     <main class="main-content">
+      <ClientOnly>
+        <CookieBanner />
+      </ClientOnly>
       <FiltersSidebar v-show="!$route.params.id" />
       <NuxtPage />
       <AccountSidebar />
