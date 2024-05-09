@@ -58,7 +58,7 @@
         Zatwierdź
       </button>
     </div>
-    <p class="filter-missing">
+    <p v-if="user" class="filter-missing">
       Brakuje filtra lub jest błąd?
       <span @click="isSuggestionModalOpened = true" class="filter-missing-link"
         >Daj nam znać!</span
@@ -80,6 +80,7 @@ const currentLocation = ref();
 const isSuggestionModalOpened = ref(false);
 const filtersSidebarHidden = useState('filtersSidebarHidden', () => true);
 const searchInputs = ref({});
+const { user } = useUser();
 
 const toggleFilersSidebar = () => {
   filtersSidebarHidden.value = !filtersSidebarHidden.value;

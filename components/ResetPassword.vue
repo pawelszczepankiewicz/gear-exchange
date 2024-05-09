@@ -1,5 +1,5 @@
 <template>
-  <form class="login-form" v-if="!user" @submit.prevent="passwordReset">
+  <form class="login-form" v-if="!user" @submit.prevent>
     <input
       v-if="!passwordReseted"
       type="email"

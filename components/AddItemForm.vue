@@ -64,7 +64,8 @@
     </div>
     <InfoText
       >Uzupełnij tylko filtry, które dotyczą Twojej gitary. Im więcej informacji
-      dodasz tym łatwiej będzie ją znaleźć.</InfoText
+      dodasz tym łatwiej będzie ją znaleźć. Pozostałe filtry pozostaw
+      puste.</InfoText
     >
     <div class="filters-container" v-for="filter in filters" :key="filter.id">
       <label :for="filter.name">

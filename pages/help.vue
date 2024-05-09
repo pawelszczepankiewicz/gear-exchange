@@ -2,14 +2,14 @@
   <div class="help-wrapper">
     <p class="help-sent" v-if="helpSent">Wysłano wiadomość!</p>
     <h1>Jak możemy Ci pomóc?</h1>
-    <textarea
+    <!-- <textarea
       name="help"
       id="help"
       v-model="helpText"
       cols="50"
       rows="10"
     ></textarea>
-    <button class="help-button" @click="submitHelp">Wyślij</button>
+    <button class="help-button" @click="submitHelp">Wyślij</button> -->
   </div>
 </template>
 

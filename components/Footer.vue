@@ -16,9 +16,9 @@
           ><span class="footer-link">Polityka cookies</span></NuxtLink
         >
       </li>
-      <li class="footer-link">
+      <!-- <li class="footer-link">
         <NuxtLink to="/help"><span class="footer-link">Pomoc</span></NuxtLink>
-      </li>
+      </li> -->
     </ul>
   </div>
 </template>
