@@ -14,6 +14,15 @@
 </template>
 
 <script setup lang="ts">
+useSeoMeta({
+  title: 'Muzovo | Help',
+  ogTitle: 'Muzovo | Help',
+  description: 'Platforma wymiany gitar używanych.',
+  ogDescription: 'Platforma wymiany gitar używanych.',
+  ogImage: '/assets/new-logo.png',
+  twitterCard: 'summary_large_image',
+});
+
 import { collection, addDoc } from 'firebase/firestore';
 const { user } = useUser();
 const helpSent = ref(false);

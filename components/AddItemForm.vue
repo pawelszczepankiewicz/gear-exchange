@@ -68,8 +68,9 @@
       puste.</InfoText
     >
     <div class="filters-container" v-for="filter in filters" :key="filter.id">
-      <label :for="filter.name">
+      <label class="filter-label-wrapper" :for="filter.name">
         <h5 class="filter-label">{{ filter.label }}</h5>
+        <InfoHover :filter="filter" />
       </label>
       <select
         class="option-select"
@@ -264,6 +265,12 @@ h5 {
 }
 
 .filter-label {
+  &-wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  display: inline-block;
   margin: 15px 0 10px 0;
 }
 

@@ -3,6 +3,15 @@
 </template>
 
 <script setup lang="ts">
+useSeoMeta({
+  title: 'Muzovo | Gitary Używane',
+  ogTitle: 'Muzovo | Gitary Używane',
+  description: 'Platforma wymiany gitar używanych.',
+  ogDescription: 'Platforma wymiany gitar używanych.',
+  ogImage: '/assets/new-logo.png',
+  twitterCard: 'summary_large_image',
+});
+
 const products = ref([]);
 const filtersCalculated = useState('filtersCalculated');
 const sorting = useState('sortingType');
