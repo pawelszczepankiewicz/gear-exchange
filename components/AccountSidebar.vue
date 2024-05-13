@@ -130,8 +130,6 @@ onMounted(() => {
 <style lang="scss" scoped>
 .account-sidebar {
   position: fixed;
-  border-top-left-radius: 25px;
-  border-bottom-left-radius: 25px;
   inset: 0 0 0 auto;
   background-color: white;
   width: 100%;

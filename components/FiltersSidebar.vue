@@ -165,8 +165,6 @@ const clearFilters = () => {
 <style lang="scss">
 .sidebar {
   position: fixed;
-  border-top-right-radius: 25px;
-  border-bottom-right-radius: 25px;
   inset: 0 auto 0 0;
   background-color: white;
   width: 100%;
@@ -186,7 +184,8 @@ const clearFilters = () => {
     width: 350px;
   }
 
-  @include hide-scrollbar;
+  // @include hide-scrollbar;
+  @include style-scrollbar;
 }
 
 .filters-hidden {
