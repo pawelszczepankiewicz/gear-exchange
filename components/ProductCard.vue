@@ -6,6 +6,7 @@
         <NuxtLink :to="`/details/${product.id}`">{{
           product.name.slice(0, 150)
         }}</NuxtLink>
+        <AddToFav :product="product" />
         <div class="product-go-details">
           <NuxtLink :to="`/details/${product.id}`">Otwórz</NuxtLink>
         </div>
@@ -158,7 +159,7 @@ const initializeNewChat = (product) => {
 }
 
 .product-go-details {
-  margin: 0 0 0 auto;
+  margin: 0 0 0 0;
 
   a {
     font-size: 16px;

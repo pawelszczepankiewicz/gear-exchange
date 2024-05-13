@@ -32,8 +32,10 @@ onBeforeMount(async () => {
   const sortedDocs = documents.value.sort((a, b) => {
     return a.sortOrder - b.sortOrder;
   });
-
   useState('filters', () => sortedDocs);
+
+  const { loadFavorites } = await useFavouritesCollection();
+  loadFavorites();
 });
 </script>
 

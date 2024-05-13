@@ -23,6 +23,7 @@
       <ProductCard
         v-for="product in filteredProducts.slice(0, productsVisible)"
         :product="product"
+        :key="product.id"
       />
       <div class="no-products" v-if="filteredProducts.length == 0">
         Brak wyników!
