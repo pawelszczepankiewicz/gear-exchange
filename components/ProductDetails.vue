@@ -6,8 +6,11 @@
     </h1>
     <ProductImages :product="product" />
     <div class="product-description">
-      <div class="product-price">
-        {{ product.price.amount + getCurrency(product.price.currency) }}
+      <div class="price-fav">
+        <div class="product-price">
+          {{ product.price.amount + getCurrency(product.price.currency) }}
+        </div>
+        <AddToFav :product="product" />
       </div>
       <div class="product-specs">
         <p class="product-specs-description">
@@ -117,6 +120,11 @@ const initializeNewChat = (product) => {
 .product-title {
   word-wrap: break-word;
   margin: 10px 0 10px 5px;
+}
+
+.price-fav {
+  display: flex;
+  align-items: center;
 }
 
 .product-specs {

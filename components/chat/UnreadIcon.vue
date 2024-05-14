@@ -18,7 +18,7 @@ const accoutSidebarHidden = useState('accoutSidebarHidden');
 const isChatboxOpen = useState('isChatboxOpen');
 
 const openMessages = () => {
-  accoutSidebarHidden.value = false;
+  accoutSidebarHidden.value = !accoutSidebarHidden.value;
 };
 </script>
 
