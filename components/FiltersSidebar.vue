@@ -58,29 +58,16 @@
         Zatwierdź
       </button>
     </div>
-    <p v-if="user" class="filter-missing">
-      Brakuje filtra lub jest błąd?
-      <span @click="isSuggestionModalOpened = true" class="filter-missing-link"
-        >Daj nam znać!</span
-      >
-    </p>
-    <BasicModal
-      class="suggestion-modal"
-      v-if="isSuggestionModalOpened"
-      :show-buttons="false"
-      @cancel="isSuggestionModalOpened = false"
-    >
-      <SuggestionBox @close="isSuggestionModalOpened = false" />
-    </BasicModal>
+    <SuggestionCall modal-title="Jakiego filtra brakuje?"
+      >Brakuje filtra lub jest błąd?
+    </SuggestionCall>
   </div>
 </template>
 
 <script setup lang="ts">
 const currentLocation = ref();
-const isSuggestionModalOpened = ref(false);
 const filtersSidebarHidden = useState('filtersSidebarHidden', () => true);
 const searchInputs = ref({});
-const { user } = useUser();
 
 const toggleFilersSidebar = () => {
   filtersSidebarHidden.value = !filtersSidebarHidden.value;
@@ -303,15 +290,5 @@ const clearFilters = () => {
   -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
-}
-
-.filter-missing {
-  text-align: center;
-  font-style: italic;
-
-  &-link {
-    text-decoration: underline;
-    cursor: pointer;
-  }
 }
 </style>

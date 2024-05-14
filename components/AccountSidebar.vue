@@ -58,6 +58,9 @@
           </p>
         </Accordion>
       </div>
+      <SuggestionCall v-if="user" modal-title="Jakiej funkcjonalności brakuje?"
+        >Brakuje funkcjonalności?
+      </SuggestionCall>
       <div class="account-auth">
         <SigninLogin v-if="!user" />
       </div>
