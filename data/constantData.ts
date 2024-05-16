@@ -568,9 +568,203 @@ export const filtersConstantData = [
     name: 'stringsCount',
   },
   {
+    label: 'Kraj pochodzenia',
+    sortOrder: 4,
+    options: [
+      {
+        label: 'Argentyna',
+        name: 'argentina',
+      },
+      {
+        label: 'Brazylia',
+        name: 'brazil',
+      },
+      {
+        label: 'Chiny',
+        name: 'china',
+      },
+      {
+        label: 'Czechy',
+        name: 'czechRepublic',
+      },
+      {
+        label: 'Francja',
+        name: 'france',
+      },
+      {
+        label: 'Hiszpania',
+        name: 'spain',
+      },
+      {
+        label: 'Indie',
+        name: 'india',
+      },
+      {
+        label: 'Indonezja',
+        name: 'indonesia',
+      },
+      {
+        label: 'Japonia',
+        name: 'japan',
+      },
+      {
+        label: 'Kanada',
+        name: 'canada',
+      },
+      {
+        label: 'Korea Południowa',
+        name: 'southKorea',
+      },
+      {
+        label: 'Meksyk',
+        name: 'mexico',
+      },
+      {
+        label: 'Niemcy',
+        name: 'germany',
+      },
+      {
+        label: 'Polska',
+        name: 'poland',
+      },
+      {
+        label: 'Rosja',
+        name: 'russia',
+      },
+      {
+        label: 'Stany Zjednoczone',
+        name: 'usa',
+      },
+      {
+        label: 'Tajwan',
+        name: 'taiwan',
+      },
+      {
+        label: 'Turcja',
+        name: 'turkey',
+      },
+      {
+        label: 'Wielka Brytania',
+        name: 'uk',
+      },
+      {
+        label: 'Włochy',
+        name: 'italy',
+      },
+      {
+        label: 'Australia',
+        name: 'australia',
+      },
+      {
+        label: 'Szwajcaria',
+        name: 'switzerland',
+      },
+      {
+        label: 'Szwecja',
+        name: 'sweden',
+      },
+      {
+        label: 'Norwegia',
+        name: 'norway',
+      },
+      {
+        label: 'Portugalia',
+        name: 'portugal',
+      },
+      {
+        label: 'Finlandia',
+        name: 'finland',
+      },
+      {
+        label: 'Holandia',
+        name: 'netherlands',
+      },
+      {
+        label: 'Belgia',
+        name: 'belgium',
+      },
+      {
+        label: 'Austria',
+        name: 'austria',
+      },
+      {
+        label: 'Grecja',
+        name: 'greece',
+      },
+      {
+        label: 'Inny',
+        name: 'other',
+      },
+    ],
+    name: 'country',
+  },
+  {
+    label: 'Lata produkcji',
+    sortOrder: 5,
+    options: [
+      {
+        label: '1900 - 1910',
+        name: '1900-1910',
+      },
+      {
+        label: '1911 - 1920',
+        name: '1911-1920',
+      },
+      {
+        label: '1921 - 1930',
+        name: '1921-1930',
+      },
+      {
+        label: '1931 - 1940',
+        name: '1931-1940',
+      },
+      {
+        label: '1941 - 1950',
+        name: '1941-1950',
+      },
+      {
+        label: '1951 - 1960',
+        name: '1951-1960',
+      },
+      {
+        label: '1961 - 1970',
+        name: '1961-1970',
+      },
+      {
+        label: '1971 - 1980',
+        name: '1971-1980',
+      },
+      {
+        label: '1981 - 1990',
+        name: '1981-1990',
+      },
+      {
+        label: '1991 - 2000',
+        name: '1991-2000',
+      },
+      {
+        label: '2001 - 2010',
+        name: '2001-2010',
+      },
+      {
+        label: '2011 - 2020',
+        name: '2011-2020',
+      },
+      {
+        label: 'Po 2020',
+        name: 'after2020',
+      },
+      {
+        label: 'Inne',
+        name: 'other',
+      },
+    ],
+    name: 'productionDate',
+  },
+  {
     name: 'hand',
     label: 'Kierunek',
-    sortOrder: 4,
+    sortOrder: 6,
     options: [
       {
         label: 'Praworęczna',
@@ -589,7 +783,7 @@ export const filtersConstantData = [
   {
     label: 'Progi',
     name: 'frets',
-    sortOrder: 5,
+    sortOrder: 7,
     options: [
       {
         label: '10',
@@ -790,11 +984,11 @@ export const filtersConstantData = [
         name: 'other',
       },
     ],
-    sortOrder: 6,
+    sortOrder: 8,
   },
   {
     name: 'construction',
-    sortOrder: 7,
+    sortOrder: 9,
     options: [
       {
         name: 'soild',
@@ -996,18 +1190,18 @@ export const filtersConstantData = [
         name: 'other',
       },
     ],
-    sortOrder: 8,
+    sortOrder: 10,
   },
   {
     label: 'Materiał gryfu',
     name: 'neck',
-    sortOrder: 9,
+    sortOrder: 11,
     options: materialTypes,
   },
   {
     name: 'bridge',
     label: 'Mostek',
-    sortOrder: 10,
+    sortOrder: 12,
     options: [
       {
         name: 'fixedTom',
@@ -1044,7 +1238,7 @@ export const filtersConstantData = [
     ],
   },
   {
-    sortOrder: 11,
+    sortOrder: 13,
     options: [
       {
         name: 'red',
@@ -1150,7 +1344,7 @@ export const filtersConstantData = [
         label: 'Inny',
       },
     ],
-    sortOrder: 12,
+    sortOrder: 14,
     label: 'Rozmiar',
   },
   {
@@ -1170,7 +1364,7 @@ export const filtersConstantData = [
       },
     ],
     name: 'stockType',
-    sortOrder: 13,
+    sortOrder: 15,
   },
   {
     label: 'Styl',
@@ -1234,13 +1428,13 @@ export const filtersConstantData = [
   {
     label: 'Materiał korpusu',
     options: materialTypes,
-    sortOrder: 15,
+    sortOrder: 16,
     name: 'body',
   },
   {
     name: 'freatboard',
     options: materialTypes,
-    sortOrder: 16,
+    sortOrder: 17,
     label: 'Materiał podstrunicy',
   },
   {
@@ -1259,7 +1453,7 @@ export const filtersConstantData = [
         label: 'Inny',
       },
     ],
-    sortOrder: 17,
+    sortOrder: 18,
     label: 'Typ kluczy',
   },
   {
@@ -1294,7 +1488,7 @@ export const filtersConstantData = [
         label: 'Inny',
       },
     ],
-    sortOrder: 18,
+    sortOrder: 19,
     label: 'Typ przetworników',
   },
   {
@@ -1317,7 +1511,7 @@ export const filtersConstantData = [
         label: 'Inny',
       },
     ],
-    sortOrder: 19,
+    sortOrder: 20,
     label: 'Złącza',
   },
   {
@@ -1336,7 +1530,7 @@ export const filtersConstantData = [
         label: 'Inna',
       },
     ],
-    sortOrder: 20,
+    sortOrder: 21,
     label: 'Liczba gryfów',
   },
   {
@@ -1520,7 +1714,7 @@ export const filtersConstantData = [
         name: 'other',
       },
     ],
-    sortOrder: 21,
+    sortOrder: 22,
   },
   {
     name: 'openback',
@@ -1538,7 +1732,7 @@ export const filtersConstantData = [
         label: 'Inna',
       },
     ],
-    sortOrder: 22,
+    sortOrder: 23,
     label: 'Budowa tyłu',
   },
   {
@@ -1577,7 +1771,7 @@ export const filtersConstantData = [
         label: 'Inny',
       },
     ],
-    sortOrder: 23,
+    sortOrder: 24,
     label: 'Kształt gryfu',
   },
 ];

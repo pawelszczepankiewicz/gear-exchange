@@ -7,9 +7,9 @@
           product.name.slice(0, 150)
         }}</NuxtLink>
         <AddToFav :product="product" />
-        <div class="product-go-details">
+        <!-- <div class="product-go-details">
           <NuxtLink :to="`/details/${product.id}`">Otwórz</NuxtLink>
-        </div>
+        </div> -->
       </div>
       <div class="product-price">
         {{ product.price.amount + getCurrency(product.price.currency) }}
@@ -44,7 +44,11 @@
         v-if="user && user.uid != product.userId"
         class="contact-button-wrapper"
       >
-        <button @click="showNumber = true" class="contact-button">
+        <button
+          v-if="product.owner?.number"
+          @click="showNumber = true"
+          class="contact-button"
+        >
           <span v-if="!showNumber">Zadzwoń / SMS</span
           ><span v-else
             ><a
@@ -211,6 +215,7 @@ const initializeNewChat = (product) => {
     text-align: center;
     margin: auto 0 0 0;
     gap: 10px;
+    justify-content: center;
   }
 
   @include button-primary;
@@ -224,11 +229,11 @@ const initializeNewChat = (product) => {
 
 .chat-button {
   @include button-primary;
-  width: 100px;
+  width: 100%;
   height: 50px;
   padding: 15px;
   background-repeat: no-repeat;
-  background-size: 40%;
+  background-size: 40px;
   background-position: center;
   background-image: url('@/assets/icons/speech-bubble-icon.svg');
 }

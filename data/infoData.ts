@@ -113,4 +113,12 @@ export const guitarInfoData = [
     description:
       'Określa kształt profilu gryfu, głównie grubość gryfu i sposób jego zaokrąglenia. Kształt ten może wpływać na wygodę gry i preferencje muzyka.',
   },
+  {
+    name: 'productionDate',
+    description: 'Lata w których gitara została wyprodukowana.',
+  },
+  {
+    name: 'country',
+    description: 'Kraj, w którym została wyprodukowana gitara.',
+  },
 ];

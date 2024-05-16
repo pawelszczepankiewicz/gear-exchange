@@ -43,7 +43,7 @@ const addToFav = async () => {
 .favourite-icon {
   width: 20px;
   height: 20px;
-  margin: 0 10px 0 auto;
+  margin: 0 0 0 auto;
   background-repeat: no-repeat;
   background-position: center;
   background-image: url('@/assets/icons/heart-thin-icon.svg');
