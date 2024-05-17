@@ -16,7 +16,9 @@
     </div>
     <div class="mini-product-description">
       <div class="mini-product-title" :class="{ archived: product.archived }">
-        {{ truncatedProductName }}
+        <NuxtLink :to="`/details/${product.id}`" @click="closeSidebar">{{
+          truncatedProductName
+        }}</NuxtLink>
       </div>
       <div class="mini-product-price" :class="{ archived: product.archived }">
         {{ product.price.amount + getCurrency(product.price.currency) }}
@@ -148,6 +150,11 @@ const deleteProduct = async (product) => {
   font-weight: 600;
   word-wrap: break-word;
   margin: 0 0 5px 0;
+
+  a {
+    text-decoration: none;
+    color: var(--dark-color);
+  }
 }
 
 .mini-product-price {

@@ -26,7 +26,7 @@
         {{ product.price.amount + getCurrency(product.price.currency) }}
       </div>
     </div>
-    <AddToFav :product="product" />
+    <AddToFav class="add-to-fav" :product="product" />
   </div>
 </template>
 
@@ -96,5 +96,9 @@ const closeSidebar = () => {
   margin-bottom: 10px;
   font-weight: 600;
   font-size: 12px;
+}
+
+.add-to-fav {
+  margin-right: 5px;
 }
 </style>

@@ -28,13 +28,12 @@
         <input class="main-input" v-model="ownersName" type="text" required />
       </div>
       <div class="owners-phone">
-        <h5>Telefon *</h5>
+        <h5>Telefon</h5>
         <input
           class="main-input"
           v-model="ownersNumber"
           type="tel"
           pattern="[0-9]{3}[0-9]{3}[0-9]{3}"
-          required
         />
       </div>
     </div>
