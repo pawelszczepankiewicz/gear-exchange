@@ -1,6 +1,10 @@
 <template>
   <div class="product-details-page">
-    <ProductDetails v-if="product" :product="product.product" />
+    <ProductDetails
+      v-if="product"
+      :product="product.product"
+      :key="product.product.id"
+    />
   </div>
 </template>
 

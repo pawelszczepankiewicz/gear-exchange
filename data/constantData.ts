@@ -2436,35 +2436,35 @@ export const filtersConstantData = [
     options: [
       {
         name: 'cshape',
-        label: 'C',
+        label: { en: 'C', pl: 'C' },
       },
       {
         name: 'dshape',
-        label: 'D',
+        label: { en: 'D', pl: 'D' },
       },
       {
         name: 'ushape',
-        label: 'U',
+        label: { en: 'U', pl: 'U' },
       },
       {
         name: 'vshape',
-        label: 'V',
+        label: { en: 'V', pl: 'V' },
       },
       {
         name: 'flatoval',
-        label: 'Flat Oval',
+        label: { en: 'Flat Oval', pl: 'Płaski owalny' },
       },
       {
         name: 'slim',
-        label: 'Slim',
+        label: { en: 'Slim', pl: 'Wąski' },
       },
       {
         name: 'compund',
-        label: 'Compound',
+        label: { en: 'Compound', pl: 'Zmienny' },
       },
       {
         name: 'other',
-        label: 'Other',
+        label: { en: 'Other', pl: 'Inny' },
       },
     ],
     sortOrder: 24,

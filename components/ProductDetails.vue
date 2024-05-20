@@ -1,5 +1,5 @@
 <template>
-  <div class="product-details-card">
+  <div class="product-details-card" :id="$route.params.id">
     <Breadcrumbs />
     <h1 class="product-title">
       {{ product.name.slice(0, 150) }}
@@ -51,7 +51,10 @@
 const { user } = useUser();
 const route = useRoute();
 const filters = useState('filters');
+
 const currentProduct = await useSingleProduct(route.params.id);
+
+const { locale } = useI18n();
 
 const product = ref(currentProduct.product);
 const showNumber = ref(false);
@@ -66,7 +69,11 @@ const getFilterName = (selectedFilter: SelectedFilter) => {
     (option) => option.name == selectedFilter.selected
   );
 
-  return selectedFilterData?.label + ': ' + selectedFilterValue?.label;
+  return (
+    selectedFilterData?.label[locale.value] +
+    ': ' +
+    selectedFilterValue?.label[locale.value]
+  );
 };
 
 const nonOtherFilters = computed(() =>
