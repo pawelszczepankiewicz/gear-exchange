@@ -1,6 +1,6 @@
 <template>
   <div class="price-filter">
-    <label for="min-price">Od </label>
+    <label for="min-price">{{ $t('from') }} </label>
     <input
       type="number"
       class="price-input"
@@ -9,7 +9,7 @@
       @input="updateFilter"
     />
 
-    <label for="max-price"> do </label>
+    <label for="max-price"> {{ $t('to') }} </label>
     <input
       type="number"
       class="price-input"
@@ -23,6 +23,8 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n();
+
 const minPrice = ref(0);
 const maxPrice = ref(100000);
 const priceFilter = useState('priceFilter');
@@ -37,7 +39,7 @@ const updateFilter = debounceFunction(() => {
   }
 
   if (minPrice.value > maxPrice.value) {
-    error.value = 'Wprowadź poprawny przedział';
+    error.value = t('priceError');
     return;
   }
 

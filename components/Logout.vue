@@ -1,6 +1,8 @@
 <template>
   <div class="logout-button-wrapper">
-    <button class="logout-button" @click="signoutUser">Wyloguj</button>
+    <button class="logout-button" @click="signoutUser">
+      {{ $t('logout') }}
+    </button>
   </div>
 </template>
 

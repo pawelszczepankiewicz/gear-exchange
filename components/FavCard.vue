@@ -1,6 +1,6 @@
 <template>
   <div v-if="product && !product.archived" class="mini-product-card">
-    <NuxtLink :to="`/details/${product.id}`" @click="closeSidebar">
+    <NuxtLink :to="localePath(`/details/${product.id}`)" @click="closeSidebar">
       <div class="mini-image-wrapper">
         <img
           v-if="product.images?.[0]?.url"
@@ -18,9 +18,11 @@
     </NuxtLink>
     <div class="mini-product-description">
       <div class="mini-product-title">
-        <NuxtLink :to="`/details/${product.id}`" @click="closeSidebar">{{
-          product.name
-        }}</NuxtLink>
+        <NuxtLink
+          :to="localePath(`/details/${product.id}`)"
+          @click="closeSidebar"
+          >{{ product.name }}</NuxtLink
+        >
       </div>
       <div class="mini-product-price">
         {{ product.price.amount + getCurrency(product.price.currency) }}

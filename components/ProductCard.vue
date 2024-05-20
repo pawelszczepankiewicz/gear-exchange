@@ -3,12 +3,12 @@
     <ProductImages :product="product" />
     <div class="product-description">
       <div class="product-title">
-        <NuxtLink :to="`/details/${product.id}`">{{
+        <NuxtLink :to="localePath(`/details/${product.id}`)">{{
           product.name.slice(0, 150)
         }}</NuxtLink>
         <AddToFav :product="product" />
         <!-- <div class="product-go-details">
-          <NuxtLink :to="`/details/${product.id}`">Otwórz</NuxtLink>
+          <NuxtLink :to="localePath(`/details/${product.id}`)">Otwórz</NuxtLink>
         </div> -->
       </div>
       <div class="product-price">
@@ -21,7 +21,7 @@
             class="product-specs-more"
             @click="descriptionExpanded = true"
           >
-            więcej
+            {{ $t('more') }}
           </span>
         </p>
         <p class="product-specs-description" v-else="descriptionExpanded">
@@ -29,7 +29,7 @@
         </p>
         <Accordion
           class="product-filters-accordion"
-          label="Parametry"
+          :label="$t('filtersParams')"
           :isTextCenter="true"
         >
           <ul class="product-filters">
@@ -49,7 +49,7 @@
           @click="showNumber = true"
           class="contact-button"
         >
-          <span v-if="!showNumber">Zadzwoń / SMS</span
+          <span v-if="!showNumber">{{ $t('callOrSms') }}</span
           ><span v-else
             ><a
               v-if="product.owner?.number"
@@ -65,10 +65,10 @@
         ></button>
       </div>
       <div v-else-if="user && user.uid == product.userId" class="login-to-see">
-        Twoja oferta
+        {{ $t('yourOffer') }}
       </div>
       <div v-else-if="!user" class="login-to-see">
-        Zaloguj się by się skontaktować
+        {{ $t('logToSeeContactInfo') }}
       </div>
     </div>
   </div>

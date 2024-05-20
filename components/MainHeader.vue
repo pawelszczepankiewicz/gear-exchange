@@ -1,14 +1,14 @@
 <template>
   <header class="site-header">
     <button
-      v-if="$route.fullPath == '/'"
+      v-if="$route.fullPath == '/' || $route.fullPath == '/en'"
       class="header-filters-button"
       @click="toggleFiltersSidebar"
     ></button>
     <p class="go-back-button" @click="goHome" v-else></p>
     <div class="header-brand" @click="goHome">
       <img src="/assets/new-logo.png" alt="My Logo" class="logo" />
-      <p class="header-subtitle" @click="goHome">> Gitary używane</p>
+      <p class="header-subtitle" @click="goHome">{{ $t('headerSubttitle') }}</p>
     </div>
     <LoadSpinner v-if="loading" class="loader-spinner-head" />
     <button
@@ -26,10 +26,11 @@
 
 <script setup lang="ts">
 const { user, loading } = useUser();
+const localePath = useLocalePath();
 
 const goHome = () => {
   navigateTo({
-    path: '/',
+    path: localePath('/'),
   });
 };
 

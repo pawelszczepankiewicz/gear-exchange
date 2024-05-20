@@ -2,21 +2,22 @@
   <div class="additional-data">
     <div class="product-owner">
       <p class="icon icon-owner"></p>
-      Użytkownik:<span class="bold-text"
-        >{{ product.owner?.name ?? 'Anonim' }}
-      </span>
+      {{ $t('productName')
+      }}<span class="bold-text">{{ product.owner?.name ?? 'Anonim' }} </span>
     </div>
     <div class="product-city">
       <p class="icon icon-city"></p>
-      Lokalizacja:<span class="bold-text">{{ getCity(product) }}</span>
+      {{ $t('productLocation')
+      }}<span class="bold-text">{{ getCity(product) }}</span>
     </div>
     <div class="product-creation-date">
       <p class="icon icon-date"></p>
-      Data dodania:<span class="bold-text">{{ getCreatedDate(product) }}</span>
+      {{ $t('productDate') }}<span class="bold-text">{{ createdDate }}</span>
     </div>
     <div class="product-distance">
       <p class="icon icon-distance"></p>
-      Odległość:<span class="product-distance-text">{{ getLocation }}</span>
+      {{ $t('productDistance')
+      }}<span class="product-distance-text">{{ getLocation }}</span>
     </div>
   </div>
 </template>
@@ -29,6 +30,14 @@ const props = defineProps({
   },
 });
 
+const { t, locale } = useI18n();
+
+const localeCode = computed(() => {
+  return locale.value
+    ? locale.value + '-' + locale.value.toUpperCase()
+    : 'en-EN';
+});
+
 const getCity = (product) => {
   if (product.location) {
     return product.location.address.find((addresElement) =>
@@ -39,8 +48,8 @@ const getCity = (product) => {
   }
 };
 
-const getCreatedDate = (product) => {
-  if (product.createdAt) {
+const createdDate = computed(() => {
+  if (props.product.createdAt) {
     const options = {
       weekday: 'long',
       year: 'numeric',
@@ -48,11 +57,13 @@ const getCreatedDate = (product) => {
       day: 'numeric',
       timeZone: 'Europe/Warsaw',
     };
-    return new Intl.DateTimeFormat('pl-PL', options).format(product.createdAt);
+    return new Intl.DateTimeFormat(localeCode.value, options).format(
+      props.product.createdAt
+    );
   } else {
-    return 'Brak';
+    return '-';
   }
-};
+});
 
 const location = useState('location');
 
@@ -61,21 +72,19 @@ const getLocation = computed(() => {
     const distance = calculateDistance(
       location.value.lat,
       location.value.lng,
-
-      //TODO hardcoded
       props.product.location.lat,
       props.product.location.lng
     );
 
     if (distance < 2) {
-      return 'oferta w pobliżu!';
+      return t('offerNearby');
     } else {
       return distance + ' km';
     }
 
     return;
   } else {
-    return 'wybierz lokalizację...';
+    return t('chooseLocation');
   }
 });
 </script>

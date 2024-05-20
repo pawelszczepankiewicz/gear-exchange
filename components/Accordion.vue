@@ -9,7 +9,7 @@
       @click="toggleAccordion"
     >
       <h3 class="fil-label">
-        {{ label }}
+        {{ accordionLabel }}
       </h3>
       <p
         class="accordion-chevron"
@@ -28,7 +28,7 @@
       <slot></slot>
       <div v-if="showFold" class="close-filter-side">
         <p class="close-filter-side-text" @click="toggleAccordion">
-          Zwiń filtr
+          {{ $t('foldFilters') }}
         </p>
       </div>
     </div>
@@ -36,8 +36,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-
 const props = defineProps({
   label: {
     type: String,
@@ -64,6 +62,8 @@ const props = defineProps({
 });
 
 const accordionHidden = ref(true);
+
+const accordionLabel = computed(() => props.label);
 
 const toggleAccordion = () => {
   accordionHidden.value = !accordionHidden.value;

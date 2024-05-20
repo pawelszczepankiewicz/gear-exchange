@@ -2,7 +2,7 @@
   <div v-if="favList">
     <FavCard v-for="(item, key) in favList" :product-id="key" :key="key" />
   </div>
-  <div class="no-favs" v-else>Brak ulubionych</div>
+  <div class="no-favs" v-else>{{ $t('noFavs') }}</div>
 </template>
 
 <script setup lang="ts">

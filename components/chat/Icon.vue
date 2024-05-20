@@ -2,7 +2,7 @@
   <div class="chat-icon-wrapper">
     <!-- this iterates over current user products chats -->
     <p v-if="Object.keys(buyingMessages).length != 0" class="offer-type-label">
-      Kupuję
+      {{ $t('buying') }}
     </p>
     <div v-if="messages" v-for="(message, productId) in buyingMessages">
       <!-- this iterates over respients of those chats -->
@@ -23,7 +23,7 @@
       </div>
     </div>
     <p v-if="Object.keys(sellingMessages).length != 0" class="offer-type-label">
-      Sprzedaję
+      {{ $t('selling') }}
     </p>
     <div v-if="messages" v-for="(message, productId) in sellingMessages">
       <!-- this iterates over respients of those chats -->
@@ -43,7 +43,7 @@
         </div>
       </div>
     </div>
-    <div class="chat-no-message" v-else>Brak wiadomości</div>
+    <div class="chat-no-message" v-else>{{ $t('noMessages') }}</div>
   </div>
 </template>
 
@@ -53,6 +53,7 @@ const { user } = useUser();
 const currentProducts = ref([]);
 const currentUserChatProduct = useState('currentUserChatProduct');
 const whoWroteToMeId = useState('whoWroteToMeId');
+const { t } = useI18n();
 
 const buyingMessages = ref({});
 const sellingMessages = ref({});
@@ -115,7 +116,7 @@ const getNameById = (id) => {
 
   return (
     mes?.username.substring(0, mes?.username.indexOf(' ')) ||
-    'oczekiwanie na odpowiedź...'
+    t('waitingForResponse')
   );
 };
 

@@ -6,7 +6,7 @@
       <ClientOnly>
         <CookieBanner />
       </ClientOnly>
-      <FiltersSidebar v-show="!$route.params.id" />
+      <FiltersSidebar />
       <NuxtPage />
       <AccountSidebar />
       <MenuButtons />
@@ -26,9 +26,8 @@ const filtersCalculated = useState('filtersCalculated', () => false);
 const { user } = useUser();
 
 useChatListner();
-
 onBeforeMount(async () => {
-  const { documents } = await useFiltersCollection('filters');
+  const { documents } = await useFiltersCollection('filtersNew');
   const sortedDocs = documents.value.sort((a, b) => {
     return a.sortOrder - b.sortOrder;
   });

@@ -2,7 +2,7 @@
   <input
     type="text"
     id="autocomplete"
-    placeholder="Wprowadź miejscowość..."
+    :placeholder="$t('findCity')"
     ref="streeRef"
     required
     @blur="emit('placeChanged', null)"

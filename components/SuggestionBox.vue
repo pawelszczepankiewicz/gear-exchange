@@ -6,7 +6,9 @@
     cols="50"
     rows="10"
   ></textarea>
-  <button class="suggestion-button" @click="submitSuggestion">Wyślij</button>
+  <button class="suggestion-button" @click="submitSuggestion">
+    {{ $t('send') }}
+  </button>
 </template>
 
 <script setup lang="ts">

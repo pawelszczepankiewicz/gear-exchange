@@ -2,8 +2,10 @@
   <div>
     <p v-if="user" class="filter-missing">
       <slot></slot>
-      <span @click="isSuggestionModalOpened = true" class="filter-missing-link"
-        >Daj nam znać!</span
+      <span
+        @click="isSuggestionModalOpened = true"
+        class="filter-missing-link"
+        >{{ $t('letUsKnow') }}</span
       >
     </p>
     <BasicModal

@@ -21,8 +21,9 @@
         {{ currentUserChatProduct.name }}
       </p>
       <p v-if="currentUserChatProduct.archived" class="chat-product-archived">
-        Nieaktywne
+        {{ $t('offerArchived') }}
       </p>
+
       <p
         class="chat-product-price"
         :class="{ archived: currentUserChatProduct.archived }"
@@ -52,7 +53,7 @@
           <textarea
             class="message-input"
             v-model="message"
-            placeholder="Napisz..."
+            :placeholder="$t('startTyping')"
             required
             @keydown.enter.prevent="send"
           />

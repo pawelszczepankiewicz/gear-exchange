@@ -1,11 +1,13 @@
 <template>
   <div v-if="!accepted" class="cookie-banner">
     <p>
-      Używając seriwsu wyrażasz zgodę na
-      <NuxtLink to="cookies">pliki Cookie</NuxtLink> , które są potrzebne do
-      działania Serwisu Muzovo.
+      {{ $t('cookiePopupStart') }}
+      <NuxtLink :to="localePath(cookies)">{{ $t('cookieFiles') }}</NuxtLink
+      >{{ $t('cookiePopupEnd') }}
     </p>
-    <button class="cookie-button" @click="acceptCookies">Akceptuję</button>
+    <button class="cookie-button" @click="acceptCookies">
+      {{ $t('accept') }}
+    </button>
   </div>
 </template>
 

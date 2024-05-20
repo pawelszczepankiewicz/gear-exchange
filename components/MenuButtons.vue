@@ -6,7 +6,7 @@
       @click="toggleFilersSidebar"
     >
       <p class="menu-button-filters-icon"></p>
-      <p class="menu-button-text">Filtruj</p>
+      <p class="menu-button-text">{{ $t('filterOffers') }}</p>
     </button>
     <button
       v-if="user && user.emailVerified"
@@ -14,11 +14,11 @@
       @click="toggleAddItemModal"
     >
       <p class="menu-button-add-icon"></p>
-      <p class="menu-button-text">Dodaj</p>
+      <p class="menu-button-text">{{ $t('add') }}</p>
     </button>
     <button class="menu-button-account" @click="toggleAccountSidebar">
       <p class="menu-button-account-icon"></p>
-      <p class="menu-button-text">Konto</p>
+      <p class="menu-button-text">{{ $t('account') }}</p>
     </button>
   </div>
 </template>

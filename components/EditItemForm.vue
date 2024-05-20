@@ -2,7 +2,7 @@
   <form class="filters-form" @submit.prevent="submitForm">
     <div class="owners-details">
       <div class="product-name">
-        <h5>Tytuł *</h5>
+        <h5>{{ $t('offerTitle') }} *</h5>
         <input
           class="main-input"
           v-model="itemTitle"
@@ -12,7 +12,7 @@
         />
       </div>
       <div class="product-price-select">
-        <h5>Cena *</h5>
+        <h5>{{ $t('offerPrice') }} *</h5>
         <input
           class="main-input"
           v-model="price"
@@ -24,11 +24,11 @@
         />
       </div>
       <div class="owners-name">
-        <h5>Imię na ogłoszeniu *</h5>
+        <h5>{{ $t('offerName') }} *</h5>
         <input class="main-input" v-model="ownersName" type="text" required />
       </div>
       <div class="owners-phone">
-        <h5>Telefon</h5>
+        <h5>{{ $t('offerPhone') }}</h5>
         <input
           class="main-input"
           v-model="ownersNumber"
@@ -37,10 +37,10 @@
         />
       </div>
     </div>
-    <p class="required-text">* wymagane</p>
+    <p class="required-text">* {{ $t('required') }}</p>
     <div class="product-description-add">
       <label for="product-description">
-        <h5>Opis</h5>
+        <h5>{{ $t('offerDescription') }}</h5>
       </label>
       <textarea
         class="description-input"
@@ -57,20 +57,17 @@
       />
     </div> -->
     <div class="images-add-section">
-      <h5>Dodaj zdjęcia</h5>
+      <h5>{{ $t('offerAddImages') }}</h5>
       <AddImage
         class="add-image"
         @images-uploaded="setImages"
         :product="product"
       />
     </div>
-    <InfoText
-      >Uzupełnij tylko filtry, które dotyczą Twojej gitary. Im więcej informacji
-      dodasz tym łatwiej będzie ją znaleźć.</InfoText
-    >
+    <InfoText>{{ $t('offerFiltersInfo') }}</InfoText>
     <div class="filters-container" v-for="filter in filters" :key="filter.id">
       <label :for="filter.name">
-        <h5 class="filter-label">{{ filter.label }}</h5>
+        <h5 class="filter-label">{{ filter.label[locale] }}</h5>
       </label>
       <select
         class="option-select"
@@ -79,12 +76,11 @@
         :id="filter.name"
       >
         <option v-for="option in filter.options" :value="option.name">
-          {{ option.label }}
+          {{ option.label[locale] }}
         </option>
       </select>
     </div>
-
-    <button class="submit-button" type="submit">Edytuj</button>
+    <button class="submit-button" type="submit">{{ $t('edit') }}</button>
   </form>
 </template>
 
@@ -94,6 +90,8 @@ const props = defineProps({
     required: true,
   },
 });
+
+const { locale } = useI18n();
 
 const emit = defineEmits(['editComplete', 'cancel']);
 

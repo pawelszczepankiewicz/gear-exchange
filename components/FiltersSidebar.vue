@@ -1,21 +1,21 @@
 <template>
   <div :class="['sidebar', { 'filters-hidden': filtersSidebarHidden }]">
     <div class="filters-sidebar-title">
-      <h2>Filtry</h2>
+      <h2>{{ $t('filters') }}</h2>
       <p
         :class="['hide-icon', { 'icon-hidden': filtersSidebarHidden }]"
         @click="toggleFilersSidebar"
       ></p>
     </div>
-    <h3 class="filter-location-title">Moja lokalizacja 📌</h3>
+    <h3 class="filter-location-title">{{ $t('filtersLocation') }}</h3>
     <LocationInput class="filter-location" @place-changed="placeChanged" />
-    <h3 class="filter-location-title">Cena</h3>
+    <h3 class="filter-location-title">{{ $t('filtersPrice') }}</h3>
     <PriceFilter />
-    <h3 class="filter-param-title">Parametry</h3>
-    <p class="clear-filters" @click="clearFilters">wyczyść filtry</p>
+    <h3 class="filter-param-title">{{ $t('filtersParams') }}</h3>
+    <p class="clear-filters" @click="clearFilters">{{ $t('filtersClear') }}</p>
     <div class="sidebar-filters" v-for="filter in filters" :key="filter.name">
       <Accordion
-        :label="filter.label"
+        :label="filter.label[locale]"
         :counter="getSelectedFiltersCount(filter)"
         :is-active="filter.sortOrder == 1"
         :show-fold="true"
@@ -25,7 +25,7 @@
             class="filters-sidebar-option-search"
             type="text"
             v-model="searchInputs[filter.name]"
-            placeholder="Znajdź..."
+            :placeholder="$t('filtersFind')"
           />
         </div>
         <p
@@ -36,7 +36,9 @@
           <label
             v-if="
               !searchInputs[filter.name] ||
-              option.label.includes(searchInputs[filter.name])
+              option.label[locale]
+                .toLowerCase()
+                .includes(searchInputs[filter.name].toLowerCase())
             "
             class="filters-sidebar-checkbox-label"
           >
@@ -47,7 +49,9 @@
               :checked="isOptionSelected(filter.name, option.name)"
               @change="onSelectedFilters($event, filter.name, option.name)"
             />
-            <span class="filters-sidebar-checkbox-text">{{ option.label }}</span
+            <span class="filters-sidebar-checkbox-text">{{
+              option.label[locale]
+            }}</span
             ><span class="filters-counter"> ({{ option.count ?? 0 }})</span>
           </label>
         </p>
@@ -55,16 +59,18 @@
     </div>
     <div class="accept-filters-button-wrapper">
       <button @click="toggleFilersSidebar" class="accept-filters-button">
-        Zatwierdź
+        {{ $t('filtersConfirm') }}
       </button>
     </div>
-    <SuggestionCall modal-title="Jakiego filtra brakuje?"
-      >Brakuje filtra lub jest błąd?
+    <SuggestionCall :modal-title="$t('whatFiltersIsMissing')"
+      >{{ $t('filtersMissing') + ' ' }}
     </SuggestionCall>
   </div>
 </template>
 
 <script setup lang="ts">
+const { locale } = useI18n();
+
 const currentLocation = ref();
 const filtersSidebarHidden = useState('filtersSidebarHidden', () => true);
 const searchInputs = ref({});
@@ -236,7 +242,7 @@ const clearFilters = () => {
   &-wrap {
     width: 100%;
     display: flex;
-    justify-content: center;
+    margin-left: 15px;
     align-items: center;
   }
 

@@ -1,6 +1,6 @@
 <template>
   <div class="breadcrumbs">
-    <NuxtLink to="/">< Wróc do listy</NuxtLink>
+    <NuxtLink :to="localePath('/')">< {{ $t('goBackToList') }}</NuxtLink>
   </div>
 </template>
 

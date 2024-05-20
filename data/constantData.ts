@@ -1,235 +1,406 @@
 const materialTypes = [
   {
     name: 'akacja',
-    label: 'Akacja',
+    label: {
+      en: 'Acacia',
+      pl: 'Akacja',
+    },
   },
   {
     name: 'alder',
-    label: 'Olcha',
+    label: {
+      en: 'Alder',
+      pl: 'Olcha',
+    },
   },
   {
     name: 'basswood',
-    label: 'Lipa',
+    label: {
+      en: 'Basswood',
+      pl: 'Lipa',
+    },
   },
   {
     name: 'bubinga',
-    label: 'Bubinga',
+    label: {
+      en: 'Bubinga',
+      pl: 'Bubinga',
+    },
   },
   {
     name: 'cedar',
-    label: 'Cedr',
+    label: {
+      en: 'Cedar',
+      pl: 'Cedr',
+    },
   },
   {
     name: 'cherry',
-    label: 'Wiśnia',
+    label: {
+      en: 'Cherry',
+      pl: 'Wiśnia',
+    },
   },
   {
     name: 'cocobolo',
-    label: 'Cocobolo',
+    label: {
+      en: 'Cocobolo',
+      pl: 'Cocobolo',
+    },
   },
   {
     name: 'cypress',
-    label: 'Cypres',
+    label: {
+      en: 'Cypress',
+      pl: 'Cypres',
+    },
   },
   {
     name: 'ebony',
-    label: 'Heban',
+    label: {
+      en: 'Ebony',
+      pl: 'Heban',
+    },
   },
   {
     name: 'fir',
-    label: 'Jodła',
+    label: {
+      en: 'Fir',
+      pl: 'Jodła',
+    },
   },
   {
     name: 'jatoba',
-    label: 'Jatoba',
+    label: {
+      en: 'Jatoba',
+      pl: 'Jatoba',
+    },
   },
   {
     name: 'koa',
-    label: 'Koa',
+    label: {
+      en: 'Koa',
+      pl: 'Koa',
+    },
   },
   {
     name: 'laurel',
-    label: 'Laurowe',
+    label: {
+      en: 'Laurel',
+      pl: 'Laurowe',
+    },
   },
   {
     name: 'mahogany',
-    label: 'Mahoń',
+    label: {
+      en: 'Mahogany',
+      pl: 'Mahoń',
+    },
   },
   {
     name: 'maple',
-    label: 'Klon',
+    label: {
+      en: 'Maple',
+      pl: 'Klon',
+    },
   },
   {
     name: 'composite',
-    label: 'Kompozyt',
+    label: {
+      en: 'Composite',
+      pl: 'Kompozyt',
+    },
   },
   {
     name: 'meranti',
-    label: 'Meranti',
+    label: {
+      en: 'Meranti',
+      pl: 'Meranti',
+    },
   },
   {
     name: 'metal',
-    label: 'Metal',
+    label: {
+      en: 'Metal',
+      pl: 'Metal',
+    },
   },
   {
     name: 'nato',
-    label: 'Nato',
+    label: {
+      en: 'Nato',
+      pl: 'Nato',
+    },
   },
   {
     name: 'okoume',
-    label: 'Okoume',
+    label: {
+      en: 'Okoume',
+      pl: 'Okoume',
+    },
   },
   {
     name: 'ovangkol',
-    label: 'Ovangkol',
+    label: {
+      en: 'Ovangkol',
+      pl: 'Ovangkol',
+    },
   },
   {
     name: 'padouk',
-    label: 'Padouk',
+    label: {
+      en: 'Padouk',
+      pl: 'Padouk',
+    },
   },
   {
     name: 'palisander',
-    label: 'Palisander',
+    label: {
+      en: 'Rosewood',
+      pl: 'Palisander',
+    },
   },
   {
     name: 'pine',
-    label: 'Sosna',
+    label: {
+      en: 'Pine',
+      pl: 'Sosna',
+    },
   },
   {
     name: 'poplar',
-    label: 'Topola',
+    label: {
+      en: 'Poplar',
+      pl: 'Topola',
+    },
   },
   {
     name: 'pauFerro',
-    label: 'Pau Ferro',
+    label: {
+      en: 'Pau Ferro',
+      pl: 'Pau Ferro',
+    },
   },
   {
     name: 'plastic',
-    label: 'Tworzywo sztuczne',
+    label: {
+      en: 'Plastic',
+      pl: 'Tworzywo sztuczne',
+    },
   },
   {
     name: 'redwood',
-    label: 'Sekwoja',
+    label: {
+      en: 'Redwood',
+      pl: 'Sekwoja',
+    },
   },
   {
     name: 'plywood',
-    label: 'Sklejka',
+    label: {
+      en: 'Plywood',
+      pl: 'Sklejka',
+    },
   },
   {
     name: 'richlite',
-    label: 'Richlite',
+    label: {
+      en: 'Richlite',
+      pl: 'Richlite',
+    },
   },
   {
     name: 'rosewood',
-    label: 'Palisander',
+    label: {
+      en: 'Rosewood',
+      pl: 'Palisander',
+    },
   },
   {
     name: 'spruce',
-    label: 'Świerk',
+    label: {
+      en: 'Spruce',
+      pl: 'Świerk',
+    },
   },
   {
     name: 'sapele',
-    label: 'Sapele',
+    label: {
+      en: 'Sapele',
+      pl: 'Sapele',
+    },
   },
   {
     name: 'teak',
-    label: 'Tek',
+    label: {
+      en: 'Teak',
+      pl: 'Tek',
+    },
   },
   {
     name: 'walnut',
-    label: 'Orzech',
+    label: {
+      en: 'Walnut',
+      pl: 'Orzech',
+    },
   },
   {
     name: 'zebrawood',
-    label: 'Zebrawood',
+    label: {
+      en: 'Zebrawood',
+      pl: 'Zebrawood',
+    },
   },
   {
     name: 'carbon',
-    label: 'Włókno węglowe',
+    label: {
+      en: 'Carbon Fiber',
+      pl: 'Włókno węglowe',
+    },
   },
   {
     name: 'other',
-    label: 'Inny',
+    label: {
+      en: 'Other',
+      pl: 'Inny',
+    },
   },
 ];
 
 export const filtersConstantData = [
   {
-    label: 'Typ gitary',
+    label: {
+      en: 'Guitar type',
+      pl: 'Typ gitary',
+    },
     sortOrder: 1,
     name: 'guitarType',
     options: [
       {
         name: 'electric',
-        label: 'Elektryczna',
+        label: {
+          en: 'Electric',
+          pl: 'Elektryczna',
+        },
       },
       {
-        label: 'Akustyczna',
         name: 'acoustic',
+        label: {
+          en: 'Acoustic',
+          pl: 'Akustyczna',
+        },
       },
       {
         name: 'acusticElectric',
-        label: 'Elektro-akustyczna',
+        label: {
+          en: 'Acoustic-Electric',
+          pl: 'Elektro-akustyczna',
+        },
       },
       {
         name: 'classic',
-        label: 'Klasyczna',
+        label: {
+          en: 'Classical',
+          pl: 'Klasyczna',
+        },
       },
       {
         name: 'electricClassic',
-        label: 'Elektro-klasyczna',
+        label: {
+          en: 'Electric-Classical',
+          pl: 'Elektro-klasyczna',
+        },
       },
       {
         name: 'bass',
-        label: 'Basowa elektryczna',
+        label: {
+          en: 'Electric Bass',
+          pl: 'Basowa elektryczna',
+        },
       },
       {
         name: 'acusticBass',
-        label: 'Basowa akustyczna',
+        label: {
+          en: 'Acoustic Bass',
+          pl: 'Basowa akustyczna',
+        },
       },
       {
-        label: 'Basowa elektro-akustyczna',
         name: 'acusticElectricBass',
+        label: {
+          en: 'Acoustic-Electric Bass',
+          pl: 'Basowa elektro-akustyczna',
+        },
       },
       {
-        label: 'Barytonowa',
         name: 'baritoneElectric',
+        label: {
+          en: 'Baritone Electric',
+          pl: 'Barytonowa',
+        },
       },
       {
-        label: 'Barytonowa akustyczna',
         name: 'baritoneAcustic',
+        label: {
+          en: 'Baritone Acoustic',
+          pl: 'Barytonowa akustyczna',
+        },
       },
       {
         name: 'ukulele',
-        label: 'Ukulele',
+        label: {
+          en: 'Ukulele',
+          pl: 'Ukulele',
+        },
       },
       {
         name: 'banjo',
-        label: 'Bandżo',
+        label: {
+          en: 'Banjo',
+          pl: 'Bandżo',
+        },
       },
       {
         name: 'mandolin',
-        label: 'Mandolina',
+        label: {
+          en: 'Mandolin',
+          pl: 'Mandolina',
+        },
       },
       {
-        label: 'Hawasjka',
         name: 'hawaiian',
+        label: {
+          en: 'Hawaiian',
+          pl: 'Hawajska',
+        },
       },
       {
         name: 'resophonic',
-        label: 'Rezofoniczna',
+        label: {
+          en: 'Resophonic',
+          pl: 'Rezofoniczna',
+        },
       },
       {
         name: 'lapsteel',
-        label: 'Lapsteel',
+        label: {
+          en: 'Lapsteel',
+          pl: 'Lapsteel',
+        },
       },
       {
         name: 'digital',
-        label: 'MIDI / Digital',
+        label: {
+          en: 'MIDI / Digital',
+          pl: 'MIDI / Digital',
+        },
       },
       {
-        label: 'Inny typ',
         name: 'other',
+        label: {
+          en: 'Other type',
+          pl: 'Inny typ',
+        },
       },
     ],
   },
@@ -237,750 +408,1224 @@ export const filtersConstantData = [
     name: 'manufacturer',
     options: [
       {
-        label: 'Fender',
         name: 'fender',
+        label: {
+          en: 'Fender',
+          pl: 'Fender',
+        },
       },
       {
         name: 'chapman',
-        label: 'Chapman',
+        label: {
+          en: 'Chapman',
+          pl: 'Chapman',
+        },
       },
       {
-        label: 'Charvel',
         name: 'charvel',
+        label: {
+          en: 'Charvel',
+          pl: 'Charvel',
+        },
       },
       {
-        label: 'Cort',
         name: 'cort',
+        label: {
+          en: 'Cort',
+          pl: 'Cort',
+        },
       },
       {
-        label: 'Danelectro',
         name: 'danelectro',
+        label: {
+          en: 'Danelectro',
+          pl: 'Danelectro',
+        },
       },
       {
-        label: 'Dean',
         name: 'dean',
+        label: {
+          en: 'Dean',
+          pl: 'Dean',
+        },
       },
       {
-        label: 'DAngelico',
         name: 'dangelico',
+        label: {
+          en: "D'Angelico",
+          pl: "D'Angelico",
+        },
       },
       {
         name: 'epiphone',
-        label: 'Epiphone',
+        label: {
+          en: 'Epiphone',
+          pl: 'Epiphone',
+        },
       },
       {
         name: 'esp',
-        label: 'ESP',
+        label: {
+          en: 'ESP',
+          pl: 'ESP',
+        },
       },
       {
-        label: 'Gibson',
         name: 'gibson',
+        label: {
+          en: 'Gibson',
+          pl: 'Gibson',
+        },
       },
       {
-        label: 'Gretsch',
         name: 'gretsch',
+        label: {
+          en: 'Gretsch',
+          pl: 'Gretsch',
+        },
       },
       {
         name: 'harleybenton',
-        label: 'Harley Benton',
+        label: {
+          en: 'Harley Benton',
+          pl: 'Harley Benton',
+        },
       },
       {
-        label: 'Höfner',
         name: 'hofner',
+        label: {
+          en: 'Höfner',
+          pl: 'Höfner',
+        },
       },
       {
         name: 'ibanez',
-        label: 'Ibanez',
+        label: {
+          en: 'Ibanez',
+          pl: 'Ibanez',
+        },
       },
       {
         name: 'jackson',
-        label: 'Jackson',
+        label: {
+          en: 'Jackson',
+          pl: 'Jackson',
+        },
       },
       {
-        label: 'Music Man',
         name: 'musicman',
+        label: {
+          en: 'Music Man',
+          pl: 'Music Man',
+        },
       },
       {
-        label: 'PRS',
         name: 'prs',
+        label: {
+          en: 'PRS',
+          pl: 'PRS',
+        },
       },
       {
-        label: 'Schecter',
         name: 'schecter',
+        label: {
+          en: 'Schecter',
+          pl: 'Schecter',
+        },
       },
       {
-        label: 'Squier',
         name: 'squier',
+        label: {
+          en: 'Squier',
+          pl: 'Squier',
+        },
       },
       {
         name: 'yamaha',
-        label: 'Yamaha',
+        label: {
+          en: 'Yamaha',
+          pl: 'Yamaha',
+        },
       },
       {
         name: 'bg',
-        label: 'B&G',
+        label: {
+          en: 'B&G',
+          pl: 'B&G',
+        },
       },
       {
         name: 'brummer',
-        label: 'Brümmer',
+        label: {
+          en: 'Brümmer',
+          pl: 'Brümmer',
+        },
       },
       {
         name: 'coleclark',
-        label: 'Cole Clark',
+        label: {
+          en: 'Cole Clark',
+          pl: 'Cole Clark',
+        },
       },
       {
         name: 'duesenberg',
-        label: 'Duesenberg',
+        label: {
+          en: 'Duesenberg',
+          pl: 'Duesenberg',
+        },
       },
       {
         name: 'evh',
-        label: 'EVH',
+        label: {
+          en: 'EVH',
+          pl: 'EVH',
+        },
       },
       {
         name: 'fgn',
-        label: 'FGN',
+        label: {
+          en: 'FGN',
+          pl: 'FGN',
+        },
       },
       {
         name: 'flamma',
-        label: 'Flamma',
+        label: {
+          en: 'Flamma',
+          pl: 'Flamma',
+        },
       },
       {
         name: 'framus',
-        label: 'Framus',
+        label: {
+          en: 'Framus',
+          pl: 'Framus',
+        },
       },
       {
         name: 'friedman',
-        label: 'Friedman',
+        label: {
+          en: 'Friedman',
+          pl: 'Friedman',
+        },
       },
       {
         name: 'gl',
-        label: 'G&L',
+        label: {
+          en: 'G&L',
+          pl: 'G&L',
+        },
       },
       {
         name: 'godin',
-        label: 'Godin',
+        label: {
+          en: 'Godin',
+          pl: 'Godin',
+        },
       },
       {
         name: 'goldtone',
-        label: 'Godld Tone',
+        label: {
+          en: 'Gold Tone',
+          pl: 'Gold Tone',
+        },
       },
       {
         name: 'hangstrom',
-        label: 'Hangstrom',
+        label: {
+          en: 'Hangstrom',
+          pl: 'Hangstrom',
+        },
       },
       {
         name: 'hamaril',
-        label: 'Hamaril',
+        label: {
+          en: 'Hamaril',
+          pl: 'Hamaril',
+        },
       },
       {
         name: 'heritage',
-        label: 'Heritage',
+        label: {
+          en: 'Heritage',
+          pl: 'Heritage',
+        },
       },
       {
         name: 'journey',
-        label: 'Journey',
+        label: {
+          en: 'Journey',
+          pl: 'Journey',
+        },
       },
       {
         name: 'ltd',
-        label: 'LTD',
+        label: {
+          en: 'LTD',
+          pl: 'LTD',
+        },
       },
       {
         name: 'larycarlton',
-        label: 'Larry Carlton',
+        label: {
+          en: 'Larry Carlton',
+          pl: 'Larry Carlton',
+        },
       },
       {
         name: 'legator',
-        label: 'Legator',
+        label: {
+          en: 'Legator',
+          pl: 'Legator',
+        },
       },
       {
         name: 'lerxst',
-        label: 'Leexst',
+        label: {
+          en: 'Lerxst',
+          pl: 'Lerxst',
+        },
       },
       {
         name: 'lsl',
-        label: 'LSL',
+        label: {
+          en: 'LSL',
+          pl: 'LSL',
+        },
       },
       {
         name: 'behringer',
-        label: 'Behringer',
+        label: {
+          en: 'Behringer',
+          pl: 'Behringer',
+        },
       },
       {
         name: 'gewa',
-        label: 'Gewa',
+        label: {
+          en: 'Gewa',
+          pl: 'Gewa',
+        },
       },
       {
         name: 'milenium',
-        label: 'Milenium',
+        label: {
+          en: 'Milenium',
+          pl: 'Milenium',
+        },
       },
       {
         name: 'meinl',
-        label: 'Meinl',
+        label: {
+          en: 'Meinl',
+          pl: 'Meinl',
+        },
       },
       {
         name: 'maybach',
-        label: 'Maybach',
+        label: {
+          en: 'Maybach',
+          pl: 'Maybach',
+        },
       },
       {
         name: 'mooer',
-        label: 'Mooer',
+        label: {
+          en: 'Mooer',
+          pl: 'Mooer',
+        },
       },
       {
         name: 'ortega',
-        label: 'Ortega',
+        label: {
+          en: 'Ortega',
+          pl: 'Ortega',
+        },
       },
       {
         name: 'rickenbacker',
-        label: 'Rickenbancker',
+        label: {
+          en: 'Rickenbacker',
+          pl: 'Rickenbacker',
+        },
       },
       {
         name: 'sonor',
-        label: 'Sonor',
+        label: {
+          en: 'Sonor',
+          pl: 'Sonor',
+        },
       },
       {
         name: 'sennheiser',
-        label: 'Sennheiser',
+        label: {
+          en: 'Sennheiser',
+          pl: 'Sennheiser',
+        },
       },
       {
         name: 'sure',
-        label: 'Sure',
+        label: {
+          en: 'Sure',
+          pl: 'Sure',
+        },
       },
       {
         name: 'solar',
-        label: 'Solar',
+        label: {
+          en: 'Solar',
+          pl: 'Solar',
+        },
       },
       {
         name: 'stanford',
-        label: 'Stanford',
+        label: {
+          en: 'Stanford',
+          pl: 'Stanford',
+        },
       },
       {
         name: 'steinberg',
-        label: 'Steinberg',
+        label: {
+          en: 'Steinberg',
+          pl: 'Steinberg',
+        },
       },
       {
         name: 'sterling',
-        label: 'Sterling',
+        label: {
+          en: 'Sterling',
+          pl: 'Sterling',
+        },
       },
       {
         name: 'strandberg',
-        label: 'Strandberg',
+        label: {
+          en: 'Strandberg',
+          pl: 'Strandberg',
+        },
       },
       {
         name: 'defil',
-        label: 'Defil',
+        label: {
+          en: 'Defil',
+          pl: 'Defil',
+        },
       },
       {
         name: 'mayones',
-        label: 'Mayones',
+        label: {
+          en: 'Mayones',
+          pl: 'Mayones',
+        },
       },
       {
         name: 'taylor',
-        label: 'Taylor',
+        label: {
+          en: 'Taylor',
+          pl: 'Taylor',
+        },
       },
       {
         name: 'theloar',
-        label: 'The Loar',
+        label: {
+          en: 'The Loar',
+          pl: 'The Loar',
+        },
       },
       {
         name: 'traveler',
-        label: 'Traveler',
+        label: {
+          en: 'Traveler',
+          pl: 'Traveler',
+        },
       },
       {
         name: 'valiant',
-        label: 'Valiant',
+        label: {
+          en: 'Valiant',
+          pl: 'Valiant',
+        },
       },
       {
         name: 'vox',
-        label: 'Vox',
+        label: {
+          en: 'Vox',
+          pl: 'Vox',
+        },
       },
       {
         name: 'xotic',
-        label: 'Xotic',
+        label: {
+          en: 'Xotic',
+          pl: 'Xotic',
+        },
       },
       {
         name: 'zivix',
-        label: 'Zivix',
+        label: {
+          en: 'Zivix',
+          pl: 'Zivix',
+        },
       },
       {
         name: 'other',
-        label: 'Inna',
+        label: {
+          en: 'Other',
+          pl: 'Inna',
+        },
       },
     ],
     sortOrder: 2,
-    label: 'Marka',
+    label: {
+      en: 'Manufacturer',
+      pl: 'Marka',
+    },
   },
   {
-    label: 'Liczba strun',
+    label: {
+      en: 'Strings count',
+      pl: 'Liczba strun',
+    },
     sortOrder: 3,
     options: [
       {
-        label: '1',
         name: '1',
+        label: {
+          en: '1',
+          pl: '1',
+        },
       },
       {
         name: '2',
-        label: '2',
+        label: {
+          en: '2',
+          pl: '2',
+        },
       },
       {
         name: '3',
-        label: '3',
+        label: {
+          en: '3',
+          pl: '3',
+        },
       },
       {
         name: '4',
-        label: '4',
+        label: {
+          en: '4',
+          pl: '4',
+        },
       },
       {
-        label: '5',
         name: '5',
+        label: {
+          en: '5',
+          pl: '5',
+        },
       },
       {
         name: '6',
-        label: '6',
+        label: {
+          en: '6',
+          pl: '6',
+        },
       },
       {
-        label: '7',
         name: '7',
+        label: {
+          en: '7',
+          pl: '7',
+        },
       },
       {
-        label: '8',
         name: '8',
+        label: {
+          en: '8',
+          pl: '8',
+        },
       },
       {
         name: '9',
-        label: '9',
+        label: {
+          en: '9',
+          pl: '9',
+        },
       },
       {
-        label: '10',
         name: '10',
+        label: {
+          en: '10',
+          pl: '10',
+        },
       },
       {
         name: '11',
-        label: '11',
+        label: {
+          en: '11',
+          pl: '11',
+        },
       },
       {
         name: '12',
-        label: '12',
+        label: {
+          en: '12',
+          pl: '12',
+        },
       },
       {
-        label: 'Inna',
         name: 'other',
+        label: {
+          en: 'Other',
+          pl: 'Inna',
+        },
       },
     ],
     name: 'stringsCount',
   },
   {
-    label: 'Kraj pochodzenia',
+    label: {
+      en: 'Country',
+      pl: 'Kraj pochodzenia',
+    },
     sortOrder: 4,
     options: [
       {
-        label: 'Argentyna',
         name: 'argentina',
+        label: {
+          en: 'Argentina',
+          pl: 'Argentyna',
+        },
       },
       {
-        label: 'Brazylia',
         name: 'brazil',
+        label: {
+          en: 'Brazil',
+          pl: 'Brazylia',
+        },
       },
       {
-        label: 'Chiny',
         name: 'china',
+        label: {
+          en: 'China',
+          pl: 'Chiny',
+        },
       },
       {
-        label: 'Czechy',
         name: 'czechRepublic',
+        label: {
+          en: 'Czech Republic',
+          pl: 'Czechy',
+        },
       },
       {
-        label: 'Francja',
         name: 'france',
+        label: {
+          en: 'France',
+          pl: 'Francja',
+        },
       },
       {
-        label: 'Hiszpania',
         name: 'spain',
+        label: {
+          en: 'Spain',
+          pl: 'Hiszpania',
+        },
       },
       {
-        label: 'Indie',
         name: 'india',
+        label: {
+          en: 'India',
+          pl: 'Indie',
+        },
       },
       {
-        label: 'Indonezja',
         name: 'indonesia',
+        label: {
+          en: 'Indonesia',
+          pl: 'Indonezja',
+        },
       },
       {
-        label: 'Japonia',
         name: 'japan',
+        label: {
+          en: 'Japan',
+          pl: 'Japonia',
+        },
       },
       {
-        label: 'Kanada',
         name: 'canada',
+        label: {
+          en: 'Canada',
+          pl: 'Kanada',
+        },
       },
       {
-        label: 'Korea Południowa',
         name: 'southKorea',
+        label: {
+          en: 'South Korea',
+          pl: 'Korea Południowa',
+        },
       },
       {
-        label: 'Meksyk',
         name: 'mexico',
+        label: {
+          en: 'Mexico',
+          pl: 'Meksyk',
+        },
       },
       {
-        label: 'Niemcy',
         name: 'germany',
+        label: {
+          en: 'Germany',
+          pl: 'Niemcy',
+        },
       },
       {
-        label: 'Polska',
         name: 'poland',
+        label: {
+          en: 'Poland',
+          pl: 'Polska',
+        },
       },
       {
-        label: 'Rosja',
         name: 'russia',
+        label: {
+          en: 'Russia',
+          pl: 'Rosja',
+        },
       },
       {
-        label: 'Stany Zjednoczone',
         name: 'usa',
+        label: {
+          en: 'United States',
+          pl: 'Stany Zjednoczone',
+        },
       },
       {
-        label: 'Tajwan',
         name: 'taiwan',
+        label: {
+          en: 'Taiwan',
+          pl: 'Tajwan',
+        },
       },
       {
-        label: 'Turcja',
         name: 'turkey',
+        label: {
+          en: 'Turkey',
+          pl: 'Turcja',
+        },
       },
       {
-        label: 'Wielka Brytania',
         name: 'uk',
+        label: {
+          en: 'United Kingdom',
+          pl: 'Wielka Brytania',
+        },
       },
       {
-        label: 'Włochy',
         name: 'italy',
+        label: {
+          en: 'Italy',
+          pl: 'Włochy',
+        },
       },
       {
-        label: 'Australia',
         name: 'australia',
+        label: {
+          en: 'Australia',
+          pl: 'Australia',
+        },
       },
       {
-        label: 'Szwajcaria',
         name: 'switzerland',
+        label: {
+          en: 'Switzerland',
+          pl: 'Szwajcaria',
+        },
       },
       {
-        label: 'Szwecja',
         name: 'sweden',
+        label: {
+          en: 'Sweden',
+          pl: 'Szwecja',
+        },
       },
       {
-        label: 'Norwegia',
         name: 'norway',
+        label: {
+          en: 'Norway',
+          pl: 'Norwegia',
+        },
       },
       {
-        label: 'Portugalia',
         name: 'portugal',
+        label: {
+          en: 'Portugal',
+          pl: 'Portugalia',
+        },
       },
       {
-        label: 'Finlandia',
         name: 'finland',
+        label: {
+          en: 'Finland',
+          pl: 'Finlandia',
+        },
       },
       {
-        label: 'Holandia',
         name: 'netherlands',
+        label: {
+          en: 'Netherlands',
+          pl: 'Holandia',
+        },
       },
       {
-        label: 'Belgia',
         name: 'belgium',
+        label: {
+          en: 'Belgium',
+          pl: 'Belgia',
+        },
       },
       {
-        label: 'Austria',
         name: 'austria',
+        label: {
+          en: 'Austria',
+          pl: 'Austria',
+        },
       },
       {
-        label: 'Grecja',
         name: 'greece',
+        label: {
+          en: 'Greece',
+          pl: 'Grecja',
+        },
       },
       {
-        label: 'Inny',
         name: 'other',
+        label: {
+          en: 'Other',
+          pl: 'Inny',
+        },
       },
     ],
     name: 'country',
   },
   {
-    label: 'Lata produkcji',
+    label: {
+      en: 'Manufacture years',
+      pl: 'Lata produkcji',
+    },
     sortOrder: 5,
     options: [
       {
-        label: '1900 - 1910',
         name: '1900-1910',
+        label: {
+          en: '1900 - 1910',
+          pl: '1900 - 1910',
+        },
       },
       {
-        label: '1911 - 1920',
         name: '1911-1920',
+        label: {
+          en: '1911 - 1920',
+          pl: '1911 - 1920',
+        },
       },
       {
-        label: '1921 - 1930',
         name: '1921-1930',
+        label: {
+          en: '1921 - 1930',
+          pl: '1921 - 1930',
+        },
       },
       {
-        label: '1931 - 1940',
         name: '1931-1940',
+        label: {
+          en: '1931 - 1940',
+          pl: '1931 - 1940',
+        },
       },
       {
-        label: '1941 - 1950',
         name: '1941-1950',
+        label: {
+          en: '1941 - 1950',
+          pl: '1941 - 1950',
+        },
       },
       {
-        label: '1951 - 1960',
         name: '1951-1960',
+        label: {
+          en: '1951 - 1960',
+          pl: '1951 - 1960',
+        },
       },
       {
-        label: '1961 - 1970',
         name: '1961-1970',
+        label: {
+          en: '1961 - 1970',
+          pl: '1961 - 1970',
+        },
       },
       {
-        label: '1971 - 1980',
         name: '1971-1980',
+        label: {
+          en: '1971 - 1980',
+          pl: '1971 - 1980',
+        },
       },
       {
-        label: '1981 - 1990',
         name: '1981-1990',
+        label: {
+          en: '1981 - 1990',
+          pl: '1981 - 1990',
+        },
       },
       {
-        label: '1991 - 2000',
         name: '1991-2000',
+        label: {
+          en: '1991 - 2000',
+          pl: '1991 - 2000',
+        },
       },
       {
-        label: '2001 - 2010',
         name: '2001-2010',
+        label: {
+          en: '2001 - 2010',
+          pl: '2001 - 2010',
+        },
       },
       {
-        label: '2011 - 2020',
         name: '2011-2020',
+        label: {
+          en: '2011 - 2020',
+          pl: '2011 - 2020',
+        },
       },
       {
-        label: 'Po 2020',
         name: 'after2020',
+        label: {
+          en: 'After 2020',
+          pl: 'Po 2020',
+        },
       },
       {
-        label: 'Inne',
         name: 'other',
+        label: {
+          en: 'Other',
+          pl: 'Inne',
+        },
       },
     ],
     name: 'productionDate',
   },
   {
     name: 'hand',
-    label: 'Kierunek',
+    label: {
+      en: 'Hand',
+      pl: 'Kierunek',
+    },
     sortOrder: 6,
     options: [
       {
-        label: 'Praworęczna',
         name: 'right',
+        label: {
+          en: 'Right-handed',
+          pl: 'Praworęczna',
+        },
       },
       {
         name: 'left',
-        label: 'Leworęczna',
+        label: {
+          en: 'Left-handed',
+          pl: 'Leworęczna',
+        },
       },
       {
-        label: 'Inna',
         name: 'other',
+        label: {
+          en: 'Other',
+          pl: 'Inna',
+        },
       },
     ],
   },
   {
-    label: 'Progi',
+    label: {
+      en: 'Frets',
+      pl: 'Progi',
+    },
     name: 'frets',
     sortOrder: 7,
     options: [
       {
-        label: '10',
         name: '10',
+        label: {
+          en: '10',
+          pl: '10',
+        },
       },
       {
-        label: '11',
         name: '11',
+        label: {
+          en: '11',
+          pl: '11',
+        },
       },
       {
-        label: '12',
         name: '12',
+        label: {
+          en: '12',
+          pl: '12',
+        },
       },
       {
-        label: '13',
         name: '13',
+        label: {
+          en: '13',
+          pl: '13',
+        },
       },
       {
-        label: '14',
         name: '14',
+        label: {
+          en: '14',
+          pl: '14',
+        },
       },
       {
-        label: '15',
         name: '15',
+        label: {
+          en: '15',
+          pl: '15',
+        },
       },
       {
-        label: '16',
         name: '16',
+        label: {
+          en: '16',
+          pl: '16',
+        },
       },
       {
-        label: '17',
         name: '17',
+        label: {
+          en: '17',
+          pl: '17',
+        },
       },
       {
-        label: '18',
         name: '18',
+        label: {
+          en: '18',
+          pl: '18',
+        },
       },
       {
-        label: '19',
         name: '19',
+        label: {
+          en: '19',
+          pl: '19',
+        },
       },
       {
-        label: '20',
         name: '20',
+        label: {
+          en: '20',
+          pl: '20',
+        },
       },
       {
-        label: '21',
         name: '21',
+        label: {
+          en: '21',
+          pl: '21',
+        },
       },
       {
-        label: '22',
         name: '22',
+        label: {
+          en: '22',
+          pl: '22',
+        },
       },
       {
-        label: '23',
         name: '23',
+        label: {
+          en: '23',
+          pl: '23',
+        },
       },
       {
-        label: '24',
         name: '24',
+        label: {
+          en: '24',
+          pl: '24',
+        },
       },
       {
-        label: '25',
         name: '25',
+        label: {
+          en: '25',
+          pl: '25',
+        },
       },
       {
-        label: '26',
         name: '26',
+        label: {
+          en: '26',
+          pl: '26',
+        },
       },
       {
-        label: '27',
         name: '27',
+        label: {
+          en: '27',
+          pl: '27',
+        },
       },
       {
-        label: '28',
         name: '28',
+        label: {
+          en: '28',
+          pl: '28',
+        },
       },
       {
-        label: '29',
         name: '29',
+        label: {
+          en: '29',
+          pl: '29',
+        },
       },
       {
-        label: '30',
         name: '30',
+        label: {
+          en: '30',
+          pl: '30',
+        },
       },
       {
         name: 'fretless',
-        label: 'Bezprogowa',
+        label: {
+          en: 'Fretless',
+          pl: 'Bezprogowa',
+        },
       },
       {
         name: 'other',
-        label: 'Inne',
+        label: {
+          en: 'Other',
+          pl: 'Inne',
+        },
       },
     ],
   },
   {
     name: 'pickup',
-    label: 'Przetworniki',
+    label: {
+      en: 'Pickups',
+      pl: 'Przetworniki',
+    },
     options: [
       {
-        label: 'H',
+        label: { en: 'H', pl: 'H' },
         name: 'h',
       },
       {
-        label: 'H-H',
+        label: { en: 'H-H', pl: 'H-H' },
         name: 'hh',
       },
       {
         name: 'ss',
-        label: 'S-S',
+        label: { en: 'S-S', pl: 'S-S' },
       },
       {
-        label: 'S-S-S',
+        label: { en: 'S-S-S', pl: 'S-S-S' },
         name: 'sss',
       },
       {
-        label: 'H-S-S',
+        label: { en: 'H-S-S', pl: 'H-S-S' },
         name: 'hss',
       },
       {
-        label: 'S-S-H',
+        label: { en: 'S-S-H', pl: 'S-S-H' },
         name: 'ssh',
       },
       {
         name: 'hsh',
-        label: 'H-S-H',
+        label: { en: 'H-S-H', pl: 'H-S-H' },
       },
       {
-        label: 'H-H-H',
+        label: { en: 'H-H-H', pl: 'H-H-H' },
         name: 'hhh',
       },
       {
         name: 'H',
-        label: 'H',
+        label: { en: 'H', pl: 'H' },
       },
       {
         name: 'hp90',
-        label: 'H-P90',
+        label: { en: 'H-P90', pl: 'H-P90' },
       },
       {
         name: 'hhh',
-        label: 'H-H-H',
+        label: { en: 'H-H-H', pl: 'H-H-H' },
       },
       {
-        label: 'H-S',
+        label: { en: 'H-S', pl: 'H-S' },
         name: 'hs',
       },
       {
         name: 'sh',
-        label: 'S-H',
+        label: { en: 'S-H', pl: 'S-H' },
       },
       {
-        label: 'P90-P90',
+        label: { en: 'P90-P90', pl: 'P90-P90' },
         name: 'p90p90',
       },
       {
-        label: 'H-P',
+        label: { en: 'H-P', pl: 'H-P' },
         name: 'hp',
       },
       {
-        label: 'H-J',
+        label: { en: 'H-J', pl: 'H-J' },
         name: 'hj',
       },
       {
-        label: 'J-H',
+        label: { en: 'J-H', pl: 'J-H' },
         name: 'jh',
       },
       {
         name: 'j',
-        label: 'J-Style',
+        label: { en: 'J-Style', pl: 'J-Style' },
       },
       {
         name: 'jj',
-        label: 'J-J',
+        label: { en: 'J-J', pl: 'J-J' },
       },
       {
         name: 'jp',
-        label: 'J-P',
+        label: { en: 'J-P', pl: 'J-P' },
       },
       {
         name: 'p',
-        label: 'P-Style',
+        label: { en: 'P-Style', pl: 'P-Style' },
       },
       {
         name: 'ph',
-        label: 'P-H',
+        label: { en: 'P-H', pl: 'P-H' },
       },
       {
         name: 'pj',
-        label: 'P-J',
+        label: { en: 'P-J', pl: 'P-J' },
       },
       {
-        label: 'S',
+        label: { en: 'S', pl: 'S' },
         name: 's',
       },
       {
-        label: 'Inne',
+        label: { en: 'Other', pl: 'Inne' },
         name: 'other',
       },
     ],
@@ -991,248 +1636,263 @@ export const filtersConstantData = [
     sortOrder: 9,
     options: [
       {
-        name: 'soild',
-        label: 'Pełna',
+        name: 'solid',
+        label: { en: 'Solid', pl: 'Pełna' },
       },
       {
-        label: 'Hollowbody',
+        label: { en: 'Hollowbody', pl: 'Hollowbody' },
         name: 'hollowbody',
       },
       {
-        label: 'Semi-Hollowbody',
+        label: { en: 'Semi-Hollowbody', pl: 'Semi-Hollowbody' },
         name: 'semiHollow',
       },
       {
-        label: 'Pudło rezonansowe',
+        label: { en: 'Resonance Box', pl: 'Pudło rezonansowe' },
         name: 'resonanceBox',
       },
       {
-        label: 'Inna',
+        label: { en: 'Other', pl: 'Inna' },
         name: 'other',
       },
     ],
-    label: 'Konstruckja',
+    label: {
+      en: 'Construction',
+      pl: 'Konstrukcja',
+    },
   },
   {
-    label: 'Menzura',
+    label: {
+      en: 'Scale',
+      pl: 'Menzura',
+    },
     name: 'scale',
     options: [
       {
         name: 'short',
-        label: '<220 mm',
+        label: { en: '<220 mm', pl: '<220 mm' },
       },
       {
         name: '200',
-        label: '201-220 mm',
+        label: { en: '201-220 mm', pl: '201-220 mm' },
       },
       {
         name: '221',
-        label: '221-240 mm',
+        label: { en: '221-240 mm', pl: '221-240 mm' },
       },
       {
-        label: '241-260 mm',
+        label: { en: '241-260 mm', pl: '241-260 mm' },
         name: '241',
       },
       {
         name: '261',
-        label: '261-280 mm',
+        label: { en: '261-280 mm', pl: '261-280 mm' },
       },
       {
-        label: '281-300 mm',
+        label: { en: '281-300 mm', pl: '281-300 mm' },
         name: '281',
       },
       {
         name: '301',
-        label: '301-320 mm',
+        label: { en: '301-320 mm', pl: '301-320 mm' },
       },
       {
         name: '321',
-        label: '321-340 mm',
+        label: { en: '321-340 mm', pl: '321-340 mm' },
       },
       {
         name: '341',
-        label: '341-360 mm',
+        label: { en: '341-360 mm', pl: '341-360 mm' },
       },
       {
-        label: '261-380 mm',
+        label: { en: '261-380 mm', pl: '261-380 mm' },
         name: '361',
       },
       {
-        label: '381-400 mm',
+        label: { en: '381-400 mm', pl: '381-400 mm' },
         name: '381',
       },
       {
         name: '401',
-        label: '401-420 mm',
+        label: { en: '401-420 mm', pl: '401-420 mm' },
       },
       {
-        label: '421-440 mm',
+        label: { en: '421-440 mm', pl: '421-440 mm' },
         name: '421',
       },
       {
-        label: '440-460 mm',
+        label: { en: '440-460 mm', pl: '440-460 mm' },
         name: '441',
       },
       {
-        label: '461-480 mm',
+        label: { en: '461-480 mm', pl: '461-480 mm' },
         name: '461',
       },
       {
-        label: '481-500 mm',
+        label: { en: '481-500 mm', pl: '481-500 mm' },
         name: '481',
       },
       {
         name: '501',
-        label: '501-520 mm',
+        label: { en: '501-520 mm', pl: '501-520 mm' },
       },
       {
         name: '521',
-        label: '521-540 mm',
+        label: { en: '521-540 mm', pl: '521-540 mm' },
       },
       {
         name: '541',
-        label: '541-560 mm',
+        label: { en: '541-560 mm', pl: '541-560 mm' },
       },
       {
         name: '561',
-        label: '561-580 mm',
+        label: { en: '561-580 mm', pl: '561-580 mm' },
       },
       {
         name: '581',
-        label: '581-600 mm',
+        label: { en: '581-600 mm', pl: '581-600 mm' },
       },
       {
-        label: '601-620 mm',
+        label: { en: '601-620 mm', pl: '601-620 mm' },
         name: '601',
       },
       {
         name: '621',
-        label: '621-640 mm',
+        label: { en: '621-640 mm', pl: '621-640 mm' },
       },
       {
-        label: '641-660 mm',
+        label: { en: '641-660 mm', pl: '641-660 mm' },
         name: '641',
       },
       {
-        label: '661-680 mm',
+        label: { en: '661-680 mm', pl: '661-680 mm' },
         name: '661',
       },
       {
         name: '681',
-        label: '681-700 mm',
+        label: { en: '681-700 mm', pl: '681-700 mm' },
       },
       {
-        label: '701-720 mm',
+        label: { en: '701-720 mm', pl: '701-720 mm' },
         name: '701',
       },
       {
         name: '721',
-        label: '721-740 mm',
+        label: { en: '721-740 mm', pl: '721-740 mm' },
       },
       {
-        label: '741-760 mm',
+        label: { en: '741-760 mm', pl: '741-760 mm' },
         name: '741',
       },
       {
-        label: '761-780 mm',
+        label: { en: '761-780 mm', pl: '761-780 mm' },
         name: '761',
       },
       {
-        label: '781-800 mm',
+        label: { en: '781-800 mm', pl: '781-800 mm' },
         name: '781',
       },
       {
-        label: '801-820 mm',
+        label: { en: '801-820 mm', pl: '801-820 mm' },
         name: '801',
       },
       {
-        label: '821-840 mm',
+        label: { en: '821-840 mm', pl: '821-840 mm' },
         name: '821',
       },
       {
         name: '841',
-        label: '841-860 mm',
+        label: { en: '841-860 mm', pl: '841-860 mm' },
       },
       {
-        label: '861-880 mm',
+        label: { en: '861-880 mm', pl: '861-880 mm' },
         name: '861',
       },
       {
         name: '881',
-        label: '881-900 mm',
+        label: { en: '881-900 mm', pl: '881-900 mm' },
       },
       {
-        label: '901-920 mm',
+        label: { en: '901-920 mm', pl: '901-920 mm' },
         name: '901',
       },
       {
-        label: '921-940 mm',
+        label: { en: '921-940 mm', pl: '921-940 mm' },
         name: '921',
       },
       {
-        label: '941-960 mm',
+        label: { en: '941-960 mm', pl: '941-960 mm' },
         name: '941',
       },
       {
         name: '961',
-        label: '961-980 mm',
+        label: { en: '961-980 mm', pl: '961-980 mm' },
       },
       {
         name: 'long',
-        label: '>980 mm',
+        label: { en: '>980 mm', pl: '>980 mm' },
       },
       {
         name: 'fan',
-        label: 'Zmienna (wachlarzowe)',
+        label: { en: 'Variable (fan-fret)', pl: 'Zmienna (wachlarzowe)' },
       },
       {
-        label: 'Inna',
+        label: { en: 'Other', pl: 'Inna' },
         name: 'other',
       },
     ],
     sortOrder: 10,
   },
   {
-    label: 'Materiał gryfu',
+    label: {
+      en: 'Neck',
+      pl: 'Materiał gryfu',
+    },
     name: 'neck',
     sortOrder: 11,
     options: materialTypes,
   },
   {
     name: 'bridge',
-    label: 'Mostek',
+    label: {
+      en: 'Bridge',
+      pl: 'Mostek',
+    },
     sortOrder: 12,
     options: [
       {
         name: 'fixedTom',
-        label: 'Stały tune-o-matic',
+        label: { en: 'Fixed Tune-o-Matic', pl: 'Stały Tune-o-Matic' },
       },
       {
         name: 'fixedTomThru',
-        label: 'Stały t-o-m thorugh body',
+        label: {
+          en: 'Fixed T-O-M through body',
+          pl: 'Stały T-O-M przez korpus',
+        },
       },
       {
-        label: 'Stały wraparound',
+        label: { en: 'Fixed Wraparound', pl: 'Stały Wraparound' },
         name: 'fixedWraparound',
       },
       {
-        label: 'Stały tele-style',
+        label: { en: 'Fixed Tele-style', pl: 'Stały Tele-style' },
         name: 'fixedTele',
       },
       {
-        label: 'Ruchomy jednostronny',
+        label: { en: 'One-way Tremolo', pl: 'Ruchomy jednostronny' },
         name: 'onewayTrem',
       },
       {
         name: 'twowayTrem',
-        label: 'Ruchomy dwustronny',
+        label: { en: 'Two-way Tremolo', pl: 'Ruchomy dwustronny' },
       },
       {
         name: 'evertune',
-        label: 'Evertune',
+        label: { en: 'Evertune', pl: 'Evertune' },
       },
       {
-        label: 'Inny',
+        label: { en: 'Other', pl: 'Inny' },
         name: 'other',
       },
     ],
@@ -1242,74 +1902,77 @@ export const filtersConstantData = [
     options: [
       {
         name: 'red',
-        label: 'Odcienie czerwonego',
+        label: { en: 'Shades of red', pl: 'Odcienie czerwonego' },
       },
       {
         name: 'blue',
-        label: 'Odcienie niebieskiego',
+        label: { en: 'Shades of blue', pl: 'Odcienie niebieskiego' },
       },
       {
         name: 'yellow',
-        label: 'Odcienie żółtego',
+        label: { en: 'Shades of yellow', pl: 'Odcienie żółtego' },
       },
       {
-        label: 'Odcienie zielonego',
+        label: { en: 'Shades of green', pl: 'Odcienie zielonego' },
         name: 'green',
       },
       {
-        label: 'Odcienie brązowego',
+        label: { en: 'Shades of brown', pl: 'Odcienie brązowego' },
         name: 'brown',
       },
       {
-        label: 'Odcienie pomarańczonego',
+        label: { en: 'Shades of orange', pl: 'Odcienie pomarańczowego' },
         name: 'orange',
       },
       {
-        label: 'Odcienie fioletowego',
+        label: { en: 'Shades of purple', pl: 'Odcienie fioletowego' },
         name: 'violet',
       },
       {
-        label: 'Odcienie różowego',
+        label: { en: 'Shades of pink', pl: 'Odcienie różowego' },
         name: 'pink',
       },
       {
-        label: 'Odcienie szarego',
+        label: { en: 'Shades of gray', pl: 'Odcienie szarego' },
         name: 'grey',
       },
       {
-        label: 'Czarny',
+        label: { en: 'Black', pl: 'Czarny' },
         name: 'black',
       },
       {
         name: 'white',
-        label: 'Biały',
+        label: { en: 'White', pl: 'Biały' },
       },
       {
         name: 'gold',
-        label: 'Złoty',
+        label: { en: 'Gold', pl: 'Złoty' },
       },
       {
-        label: 'Sunburst',
+        label: { en: 'Sunburst', pl: 'Sunburst' },
         name: 'sunburst',
       },
       {
-        label: 'Redburst',
+        label: { en: 'Redburst', pl: 'Redburst' },
         name: 'redburst',
       },
       {
         name: 'art',
-        label: 'Wzór',
+        label: { en: 'Pattern', pl: 'Wzór' },
       },
       {
-        label: 'Naturalne drewno',
+        label: { en: 'Natural wood', pl: 'Naturalne drewno' },
         name: 'natural',
       },
       {
-        label: 'Inne',
+        label: { en: 'Other', pl: 'Inne' },
         name: 'other',
       },
     ],
-    label: 'Grupa kolorystyczna',
+    label: {
+      en: 'Colour',
+      pl: 'Grupa kolorystyczna',
+    },
     name: 'colour',
   },
   {
@@ -1317,116 +1980,128 @@ export const filtersConstantData = [
     options: [
       {
         name: '18',
-        label: '1/8',
+        label: { en: '1/8', pl: '1/8' },
       },
       {
-        label: '1/4',
+        label: { en: '1/4', pl: '1/4' },
         name: '14',
       },
       {
-        label: '1/2',
+        label: { en: '1/2', pl: '1/2' },
         name: '12',
       },
       {
         name: '34',
-        label: '3/4',
+        label: { en: '3/4', pl: '3/4' },
       },
       {
         name: '78',
-        label: '7/8',
+        label: { en: '7/8', pl: '7/8' },
       },
       {
-        label: '4/4',
+        label: { en: '4/4', pl: '4/4' },
         name: '44',
       },
       {
         name: 'other',
-        label: 'Inny',
+        label: { en: 'Other', pl: 'Inny' },
       },
     ],
     sortOrder: 14,
-    label: 'Rozmiar',
+    label: {
+      en: 'Size',
+      pl: 'Rozmiar',
+    },
   },
   {
-    label: 'Główka gryfu',
+    label: {
+      en: 'Headstock',
+      pl: 'Główka gryfu',
+    },
     options: [
       {
         name: 'normal',
-        label: 'Zwykła',
+        label: { en: 'Normal', pl: 'Zwykła' },
       },
       {
         name: 'headless',
-        label: 'Headless',
+        label: { en: 'Headless', pl: 'Headless' },
       },
       {
         name: 'other',
-        label: 'Inna',
+        label: { en: 'Other', pl: 'Inna' },
       },
     ],
     name: 'stockType',
     sortOrder: 15,
   },
   {
-    label: 'Styl',
+    label: {
+      en: 'Style',
+      pl: 'Styl',
+    },
     sortOrder: 14,
     name: 'style',
     options: [
       {
-        label: 'Strat',
         name: 'st',
+        label: { en: 'Strat', pl: 'Strat' },
       },
       {
-        label: 'Tele',
         name: 'tele',
+        label: { en: 'Tele', pl: 'Tele' },
       },
       {
-        label: 'Single Cut',
         name: 'singleCut',
+        label: { en: 'Single Cut', pl: 'Single Cut' },
       },
       {
-        label: 'Double Cut',
         name: 'doubleCut',
+        label: { en: 'Double Cut', pl: 'Double Cut' },
       },
       {
-        label: 'Explorer',
         name: 'explorer',
+        label: { en: 'Explorer', pl: 'Explorer' },
       },
       {
-        label: 'X-Style',
         name: 'xstyle',
+        label: { en: 'X-Style', pl: 'X-Style' },
       },
       {
-        label: 'V-Style',
         name: 'vstyle',
+        label: { en: 'V-Style', pl: 'V-Style' },
       },
       {
-        label: 'Jazz',
         name: 'jazz',
+        label: { en: 'Jazz', pl: 'Jazz' },
       },
       {
-        label: 'Precision',
         name: 'precision',
+        label: { en: 'Precision', pl: 'Precision' },
       },
       {
-        label: 'Jumbo',
         name: 'jumbo',
+        label: { en: 'Jumbo', pl: 'Jumbo' },
       },
       {
-        label: 'dreadnought',
         name: 'Dreadnought',
+        label: { en: 'Dreadnought', pl: 'Dreadnought' },
       },
       {
-        label: 'Heavy',
         name: 'heavy',
+        label: { en: 'Heavy', pl: 'Heavy' },
       },
       {
-        label: 'Inny',
         name: 'other',
+        label: { en: 'Other', pl: 'Inny' },
       },
     ],
   },
   {
-    label: 'Materiał korpusu',
+    label: {
+      en: 'Body material',
+      pl: 'Materiał korpusu',
+    },
     options: materialTypes,
     sortOrder: 16,
     name: 'body',
@@ -1435,283 +2110,301 @@ export const filtersConstantData = [
     name: 'freatboard',
     options: materialTypes,
     sortOrder: 17,
-    label: 'Materiał podstrunicy',
+    label: {
+      en: 'Freatboard',
+      pl: 'Materiał podstrunicy',
+    },
   },
   {
     name: 'tuners',
     options: [
       {
         name: 'normal',
-        label: 'Zwykłe',
+        label: { en: 'Normal', pl: 'Zwykłe' },
       },
       {
         name: 'locking',
-        label: 'Blokowane',
+        label: { en: 'Locking', pl: 'Blokowane' },
       },
       {
         name: 'other',
-        label: 'Inny',
+        label: { en: 'Other', pl: 'Inny' },
       },
     ],
     sortOrder: 18,
-    label: 'Typ kluczy',
+    label: {
+      en: 'Tuners',
+      pl: 'Typ kluczy',
+    },
   },
   {
     name: 'pickuptype',
     options: [
       {
         name: 'aktiv',
-        label: 'Aktywny',
+        label: { en: 'Active', pl: 'Aktywny' },
       },
       {
         name: 'passive',
-        label: 'Pasywny',
+        label: { en: 'Passive', pl: 'Pasywny' },
       },
       {
         name: 'pizeo',
-        label: 'Piezo',
+        label: { en: 'Piezo', pl: 'Piezo' },
       },
       {
         name: 'microphone',
-        label: 'Mikrofon',
+        label: { en: 'Microphone', pl: 'Mikrofon' },
       },
       {
         name: 'midi',
-        label: 'MIDI',
+        label: { en: 'MIDI', pl: 'MIDI' },
       },
       {
         name: 'mixed',
-        label: 'Mieszane',
+        label: { en: 'Mixed', pl: 'Mieszane' },
       },
       {
         name: 'other',
-        label: 'Inny',
+        label: { en: 'Other', pl: 'Inny' },
       },
     ],
     sortOrder: 19,
-    label: 'Typ przetworników',
+    label: {
+      en: 'Pickups types',
+      pl: 'Typ przetworników',
+    },
   },
   {
     name: 'input',
     options: [
       {
         name: 'jack',
-        label: 'Jack',
+        label: { en: 'Jack', pl: 'Jack' },
       },
       {
         name: 'usb',
-        label: 'USB',
+        label: { en: 'USB', pl: 'USB' },
       },
       {
         name: 'mixed',
-        label: 'Mieszane',
+        label: { en: 'Mixed', pl: 'Mieszane' },
       },
       {
         name: 'other',
-        label: 'Inny',
+        label: { en: 'Other', pl: 'Inny' },
       },
     ],
     sortOrder: 20,
-    label: 'Złącza',
+    label: {
+      en: 'Inputs',
+      pl: 'Złącza',
+    },
   },
   {
     name: 'neckcount',
     options: [
       {
         name: '1',
-        label: '1',
+        label: { en: '1', pl: '1' },
       },
       {
         name: '2',
-        label: '2',
+        label: { en: '2', pl: '2' },
       },
       {
         name: 'other',
-        label: 'Inna',
+        label: { en: 'Other', pl: 'Inna' },
       },
     ],
     sortOrder: 21,
-    label: 'Liczba gryfów',
+    label: {
+      en: 'Neck count',
+      pl: 'Liczba gryfów',
+    },
   },
   {
-    label: 'Szerokość siodełka',
+    label: {
+      en: 'Nut size',
+      pl: 'Szerokość siodełka',
+    },
     name: 'nutsize',
     options: [
       {
         name: 'short',
-        label: '<19 mm',
+        label: { en: '<19 mm', pl: '<19 mm' },
       },
       {
         name: '20',
-        label: '19-20 mm',
+        label: { en: '19-20 mm', pl: '19-20 mm' },
       },
       {
         name: '21',
-        label: '20-21 mm',
+        label: { en: '20-21 mm', pl: '20-21 mm' },
       },
       {
         name: '22',
-        label: '21-22 mm',
+        label: { en: '21-22 mm', pl: '21-22 mm' },
       },
       {
         name: '23',
-        label: '22-23 mm',
+        label: { en: '22-23 mm', pl: '22-23 mm' },
       },
       {
         name: '24',
-        label: '23-24 mm',
+        label: { en: '23-24 mm', pl: '23-24 mm' },
       },
       {
         name: '25',
-        label: '24-25 mm',
+        label: { en: '24-25 mm', pl: '24-25 mm' },
       },
       {
         name: '26',
-        label: '25-26 mm',
+        label: { en: '25-26 mm', pl: '25-26 mm' },
       },
       {
         name: '27',
-        label: '26-27 mm',
+        label: { en: '26-27 mm', pl: '26-27 mm' },
       },
       {
         name: '28',
-        label: '27-28 mm',
+        label: { en: '27-28 mm', pl: '27-28 mm' },
       },
       {
         name: '29',
-        label: '28-29 mm',
+        label: { en: '28-29 mm', pl: '28-29 mm' },
       },
       {
         name: '30',
-        label: '29-30 mm',
+        label: { en: '29-30 mm', pl: '29-30 mm' },
       },
       {
         name: '31',
-        label: '30-31 mm',
+        label: { en: '30-31 mm', pl: '30-31 mm' },
       },
       {
         name: '32',
-        label: '31-32 mm',
+        label: { en: '31-32 mm', pl: '31-32 mm' },
       },
       {
         name: '33',
-        label: '32-33 mm',
+        label: { en: '32-33 mm', pl: '32-33 mm' },
       },
       {
         name: '34',
-        label: '33-34 mm',
+        label: { en: '33-34 mm', pl: '33-34 mm' },
       },
       {
         name: '35',
-        label: '34-35 mm',
+        label: { en: '34-35 mm', pl: '34-35 mm' },
       },
       {
         name: '36',
-        label: '35-36 mm',
+        label: { en: '35-36 mm', pl: '35-36 mm' },
       },
       {
         name: '37',
-        label: '36-37 mm',
+        label: { en: '36-37 mm', pl: '36-37 mm' },
       },
       {
         name: '38',
-        label: '37-38 mm',
+        label: { en: '37-38 mm', pl: '37-38 mm' },
       },
       {
         name: '39',
-        label: '38-39 mm',
+        label: { en: '38-39 mm', pl: '38-39 mm' },
       },
       {
         name: '40',
-        label: '39-40 mm',
+        label: { en: '39-40 mm', pl: '39-40 mm' },
       },
       {
         name: '41',
-        label: '40-41 mm',
+        label: { en: '40-41 mm', pl: '40-41 mm' },
       },
       {
         name: '42',
-        label: '41-42 mm',
+        label: { en: '41-42 mm', pl: '41-42 mm' },
       },
       {
         name: '43',
-        label: '42-43 mm',
+        label: { en: '42-43 mm', pl: '42-43 mm' },
       },
       {
         name: '44',
-        label: '43-44 mm',
+        label: { en: '43-44 mm', pl: '43-44 mm' },
       },
       {
         name: '45',
-        label: '44-45 mm',
+        label: { en: '44-45 mm', pl: '44-45 mm' },
       },
       {
         name: '46',
-        label: '45-46 mm',
+        label: { en: '45-46 mm', pl: '45-46 mm' },
       },
       {
         name: '47',
-        label: '46-47 mm',
+        label: { en: '46-47 mm', pl: '46-47 mm' },
       },
       {
         name: '48',
-        label: '47-48 mm',
+        label: { en: '47-48 mm', pl: '47-48 mm' },
       },
       {
         name: '49',
-        label: '48-49 mm',
+        label: { en: '48-49 mm', pl: '48-49 mm' },
       },
       {
         name: '50',
-        label: '49-50 mm',
+        label: { en: '49-50 mm', pl: '49-50 mm' },
       },
       {
         name: '51',
-        label: '50-51 mm',
+        label: { en: '50-51 mm', pl: '50-51 mm' },
       },
       {
         name: '52',
-        label: '51-52 mm',
+        label: { en: '51-52 mm', pl: '51-52 mm' },
       },
       {
         name: '53',
-        label: '52-53 mm',
+        label: { en: '52-53 mm', pl: '52-53 mm' },
       },
       {
         name: '54',
-        label: '53-54 mm',
+        label: { en: '53-54 mm', pl: '53-54 mm' },
       },
       {
         name: '55',
-        label: '54-55 mm',
+        label: { en: '54-55 mm', pl: '54-55 mm' },
       },
       {
         name: '56',
-        label: '55-56 mm',
+        label: { en: '55-56 mm', pl: '55-56 mm' },
       },
       {
         name: '57',
-        label: '56-57 mm',
+        label: { en: '56-57 mm', pl: '56-57 mm' },
       },
       {
         name: '58',
-        label: '57-58 mm',
+        label: { en: '57-58 mm', pl: '57-58 mm' },
       },
       {
         name: '59',
-        label: '58-59 mm',
+        label: { en: '58-59 mm', pl: '58-59 mm' },
       },
       {
         name: '60',
-        label: '59-60 mm',
+        label: { en: '59-60 mm', pl: '59-60 mm' },
       },
       {
         name: 'long',
-        label: '>60 mm',
+        label: { en: '>60 mm', pl: '>60 mm' },
       },
       {
-        label: 'Inna',
         name: 'other',
+        label: { en: 'Other', pl: 'Inne' },
       },
     ],
     sortOrder: 22,
@@ -1721,19 +2414,22 @@ export const filtersConstantData = [
     options: [
       {
         name: 'openback',
-        label: 'Otwarty tył',
+        label: { en: 'Open back', pl: 'Otwarty tył' },
       },
       {
         name: 'closedback',
-        label: 'Zamknięty tył',
+        label: { en: 'Closed back', pl: 'Zamknięty tył' },
       },
       {
         name: 'other',
-        label: 'Inna',
+        label: { en: 'Other', pl: 'Inna' },
       },
     ],
     sortOrder: 23,
-    label: 'Budowa tyłu',
+    label: {
+      en: 'Openback',
+      pl: 'Budowa tyłu',
+    },
   },
   {
     name: 'nackshape',
@@ -1756,22 +2452,25 @@ export const filtersConstantData = [
       },
       {
         name: 'flatoval',
-        label: 'Płaski owalny',
+        label: 'Flat Oval',
       },
       {
         name: 'slim',
-        label: 'Wąski',
+        label: 'Slim',
       },
       {
         name: 'compund',
-        label: 'Zmienny',
+        label: 'Compound',
       },
       {
         name: 'other',
-        label: 'Inny',
+        label: 'Other',
       },
     ],
     sortOrder: 24,
-    label: 'Kształt gryfu',
+    label: {
+      en: 'Neck shape',
+      pl: 'Kształt gryfu',
+    },
   },
 ];

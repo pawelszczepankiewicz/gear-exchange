@@ -1,11 +1,15 @@
 <template>
   <p class="tooltip">
-    <span class="tooltiptext">{{ currentFilterDescription?.description }}</span>
+    <span class="tooltiptext">{{
+      currentFilterDescription?.description[locale]
+    }}</span>
   </p>
 </template>
 
 <script setup lang="ts">
 import { guitarInfoData } from '~/data/infoData';
+
+const { locale } = useI18n();
 
 const props = defineProps({
   filter: {

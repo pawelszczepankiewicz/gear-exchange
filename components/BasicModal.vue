@@ -6,8 +6,12 @@
         <h2 v-if="modalTitle" class="modal-title">{{ modalTitle }}</h2>
         <slot></slot>
         <div v-if="showButtons" class="modal-actions">
-          <button class="modal-button" @click="$emit('confirm')">Tak</button>
-          <button class="modal-button" @click="$emit('cancel')">Nie</button>
+          <button class="modal-button" @click="$emit('confirm')">
+            {{ $t('yes') }}
+          </button>
+          <button class="modal-button" @click="$emit('cancel')">
+            {{ $t('no') }}
+          </button>
         </div>
       </div>
     </div>

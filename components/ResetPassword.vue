@@ -8,8 +8,10 @@
       v-model="email"
       placeholder="Wpisz email..."
     />
-    <p v-else>Link do zresetowania hasła wysłany!</p>
-    <button class="reset-button" @click="passwordReset">Resetuj hasło</button>
+    <p v-else>{{ $t('resetPasswordLinkSent') }}</p>
+    <button class="reset-button" @click="passwordReset">
+      {{ $t('resetPassword') }}
+    </button>
   </form>
 </template>
 

@@ -1,65 +1,69 @@
 <template>
   <div :class="['account-sidebar', { 'account-hidden': accoutSidebarHidden }]">
     <div v-if="!loading" class="account-sidebar-items">
-      <h2 class="account-title">Moje konto</h2>
+      <h2 class="account-title">{{ $t('myAccount') }}</h2>
       <p class="hide-icon" @click="hideAccountSidebar"></p>
       <p class="user-email" v-if="user">{{ user.email }}</p>
+      <LocaleSelector class="sidebar-locale-selector" />
       <AddItemModal
         v-if="user && user.emailVerified"
-        button-text="Dodaj ofertę"
-        title="Dodaj ofertę"
+        :button-text="$t('addOffers')"
+        :title="$t('addOffers')"
       >
         <AddItemForm />
       </AddItemModal>
       <div class="verify-to-add" v-if="user && !user.emailVerified">
-        Zweryfikuj email by dodać ofertę
-        <p class="verify-to-add-sent">Email weryfikacyjny wysłany</p>
+        {{ $t('verifyEmailToAdd') }}
+        <p class="verify-to-add-sent">{{ $t('verificationEmailSent') }}</p>
       </div>
       <div v-if="user" class="account-my-itmes">
-        <Accordion label="Moje ogłoszenia">
+        <Accordion :label="$t('myOffers')">
           <AccountMyItems />
         </Accordion>
       </div>
       <div v-if="user" class="account-my-itmes">
-        <Accordion label="Polubione">
+        <Accordion :label="$t('myFavs')">
           <FavsList />
         </Accordion>
       </div>
       <div v-if="user" class="account-my-messages">
-        <Accordion label="Wiadomości" :is-active="true">
+        <Accordion :label="$t('myMessages')" :is-active="true">
           <ChatIcon v-if="user" />
         </Accordion>
       </div>
       <div v-if="user" class="account-more-actions">
-        <Accordion label="Zarządzaj">
+        <Accordion :label="$t('manageAccount')">
           <p class="delete-button" @click="showDeleteAccountModal = true">
-            Usuń konto
+            {{ $t('deleteAccount') }}
           </p>
           <BasicModal
             v-if="showDeleteAccountModal"
-            modal-title="Usuń konto"
+            :modal-title="$t('deleteAccount')"
             @confirm="deleteUser"
             @cancel="showDeleteAccountModal = false"
           >
-            Napewno chcesz usunąć konto?
+            {{ $t('sureToDeleteAccount') }}
           </BasicModal>
           <p
             v-if="!user.emailVerified && showVerifyEmailLink"
             class="verify-email-button"
             @click="sendVerifyEmailLink"
           >
-            Zweryfikuj email
+            {{ $t('verifyEmail') }}
           </p>
           <p
             class="verify-email-sent"
             v-else-if="!user.emailVerified && !showVerifyEmailLink"
           >
-            Link wysłany!
+            {{ $t('verifyLinkSent') }}
           </p>
         </Accordion>
       </div>
-      <SuggestionCall v-if="user" modal-title="Jakiej funkcjonalności brakuje?"
-        >Brakuje funkcjonalności?
+      <SuggestionCall
+        v-if="user"
+        :modal-title="$t('whatFunctionalityIsMissing')"
+      >
+        {{ $t('missingFunctionality') + ' ' }}
       </SuggestionCall>
       <div class="account-auth">
         <SigninLogin v-if="!user" />
@@ -186,6 +190,12 @@ onMounted(() => {
   width: 30px;
   height: 30px;
   cursor: pointer;
+}
+
+.sidebar-locale-selector {
+  position: absolute;
+  top: 20px;
+  right: 10px;
 }
 
 .user-email {

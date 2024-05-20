@@ -1,6 +1,9 @@
 <template>
   <div class="image-wrapper">
-    <NuxtLink v-if="!product.images?.[0]?.url" :to="`/details/${product.id}`">
+    <NuxtLink
+      v-if="!product.images?.[0]?.url"
+      :to="localePath(`/details/${product.id}`)"
+    >
       <img
         class="product-image"
         src="/assets//guitar-bg.jpg"
@@ -13,7 +16,7 @@
       :images-urls="product.images"
       :product="product"
     />
-    <NuxtLink v-else :to="`/details/${product.id}`">
+    <NuxtLink v-else :to="localePath(`/details/${product.id}`)">
       <img
         class="product-image"
         :src="product.images[0].url"

@@ -16,9 +16,11 @@
     </div>
     <div class="mini-product-description">
       <div class="mini-product-title" :class="{ archived: product.archived }">
-        <NuxtLink :to="`/details/${product.id}`" @click="closeSidebar">{{
-          truncatedProductName
-        }}</NuxtLink>
+        <NuxtLink
+          :to="localePath(`/details/${product.id}`)"
+          @click="closeSidebar"
+          >{{ truncatedProductName }}</NuxtLink
+        >
       </div>
       <div class="mini-product-price" :class="{ archived: product.archived }">
         {{ product.price.amount + getCurrency(product.price.currency) }}
@@ -38,7 +40,9 @@
           @cancel="closeEditModal"
         />
         <div class="cancel-button-wrapper">
-          <button class="cancel-button" @click="closeEditModal">Anuluj</button>
+          <button class="cancel-button" @click="closeEditModal">
+            {{ $t('cancel') }}
+          </button>
         </div>
       </BasicModal>
       <p class="delete-product" @click="confirmDelete"></p>
@@ -48,22 +52,15 @@
         @confirm="deleteProduct(product)"
         @cancel="closeDeleteModal"
       >
-        Napewno chcesz usunąć ogłoszenie?
+        {{ $t('sureToDeleteOffer') }}
       </BasicModal>
     </div>
-    <div class="archived-product" v-else>Nieaktywne</div>
+    <div class="archived-product" v-else>{{ $t('offerArchived') }}</div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { doc, updateDoc, deleteDoc } from 'firebase/firestore';
-import {
-  getStorage,
-  ref as fbRef,
-  deleteObject,
-  uploadString,
-  updateMetadata,
-} from 'firebase/storage';
 
 const props = defineProps({
   seed: {
@@ -78,6 +75,11 @@ const props = defineProps({
 
 const showDeleteModal = ref(false);
 const showEditModal = ref(false);
+
+const closeSidebar = () => {
+  const accoutSidebarHidden = useState('accoutSidebarHidden');
+  accoutSidebarHidden.value = true;
+};
 
 const confirmDelete = () => {
   showDeleteModal.value = true;

@@ -5,13 +5,13 @@
         :class="['auth-select-button', { active: loginSelection }]"
         @click="showLoginSection"
       >
-        Zaloguj
+        {{ $t('login') }}
       </button>
       <button
         :class="['auth-select-button', { active: newAccountSelection }]"
         @click="showNewAccountSection"
       >
-        Nowe konto
+        {{ $t('newAccount') }}
       </button>
     </div>
     <Signup v-if="!user && newAccountSelection" />
@@ -22,7 +22,7 @@
       class="forgott-password"
       @click="showResetSection"
     >
-      Nie pamiętasz hasła?
+      {{ $t('forggotPassword') }}
     </button>
   </div>
 </template>

@@ -8,7 +8,7 @@
       :seed="index"
     />
   </div>
-  <div class="no-my-items" v-else>Brak ogłoszeń</div>
+  <div class="no-my-items" v-else>{{ $t('noOffers') }}</div>
 </template>
 
 <script setup lang="ts">

@@ -1,6 +1,6 @@
 <template>
   <div class="carousel">
-    <NuxtLink :to="`/details/${product.id}`">
+    <NuxtLink :to="localePath(`/details/${product.id}`)">
       <div class="inner" ref="inner" :style="innerStyles">
         <div class="card" v-for="image in imagesUrls" :key="image.url">
           <img

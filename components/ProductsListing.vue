@@ -2,10 +2,10 @@
   <div>
     <div class="show-selected-filters">
       <p class="show-selected-filters-text">
-        WYBRANCYH FILTRÓW: <b>{{ selectedFilters.length }}</b>
+        {{ $t('plpChoosenFilters') + ' ' }}<b>{{ selectedFilters.length }}</b>
       </p>
       <p class="show-selected-filters-text">
-        DOSTĘPNYCH OFERT: <b>{{ filteredProducts.length }}</b>
+        {{ $t('plpFoundOffers') + ' ' }} <b>{{ filteredProducts.length }}</b>
       </p>
       <p class="show-selected-filters-text">
         <select
@@ -13,9 +13,9 @@
           v-model="selectedSorting"
           id="sortDropdown"
         >
-          <option value="createdAt">NAJNOWSZE</option>
-          <option value="priceAsc">NAJTAŃSZE</option>
-          <option value="priceDesc">NAJDROŻSZE</option>
+          <option value="createdAt">{{ $t('plpRecent') }}</option>
+          <option value="priceAsc">{{ $t('plpCheapest') }}</option>
+          <option value="priceDesc">{{ $t('plpHighestPrice') }}</option>
         </select>
       </p>
     </div>
@@ -26,7 +26,7 @@
         :key="product.id"
       />
       <div class="no-products" v-if="filteredProducts.length == 0">
-        Brak wyników!
+        {{ $t('plpNoOffers') }}
       </div>
     </div>
     <div class="loading-products" v-if="products.length == 0">
@@ -193,6 +193,7 @@ const filteredProducts = computed(() => {
   border-radius: 10px;
   font-style: italic;
   background-color: transparent;
+  text-align: center;
 
   &:focus {
     outline: none;

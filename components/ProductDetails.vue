@@ -28,7 +28,7 @@
         class="contact-button-wrapper"
       >
         <button @click="showNumber = true" class="contact-button">
-          <span v-if="!showNumber">Zadzwoń / SMS</span
+          <span v-if="!showNumber">{{ $t('callOrSms') }}</span
           ><span v-else
             ><a
               v-if="product.owner?.number"
