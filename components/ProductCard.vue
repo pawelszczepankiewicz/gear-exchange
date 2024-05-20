@@ -83,6 +83,7 @@ const props = defineProps({
 });
 
 const { user } = useUser();
+const { locale } = useI18n();
 
 const showNumber = ref(false);
 const shortDescription = ref(props.product.description.slice(0, 100) + '...');
@@ -108,7 +109,11 @@ const getFilterName = (selectedFilter: SelectedFilter) => {
     (option) => option.name == selectedFilter.selected
   );
 
-  return selectedFilterData?.label + ': ' + selectedFilterValue?.label;
+  return (
+    selectedFilterData?.label[locale.value] +
+    ': ' +
+    selectedFilterValue?.label[locale.value]
+  );
 };
 
 const initializeNewChat = (product) => {
