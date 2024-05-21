@@ -62,10 +62,22 @@
       <AddImage class="add-image" @images-uploaded="setImages" />
     </div>
     <InfoText>{{ $t('offerFiltersInfo') }}</InfoText>
+    <input
+      class="main-input ai-suggestion-input"
+      v-model="guitarModel"
+      type="text"
+      maxlength="100"
+      :placeholder="$t('inputModelToUseAi')"
+    />
     <div class="filters-container" v-for="filter in filters" :key="filter.id">
       <label class="filter-label-wrapper" :for="filter.name">
         <h5 class="filter-label">{{ filter.label[locale] }}</h5>
         <InfoHover :filter="filter" />
+        <FiltersHelper
+          :filter="filter"
+          :guitar-model="guitarModel"
+          @ai-filters="(data) => setAiFilter(data)"
+        />
       </label>
       <select
         class="option-select"
@@ -98,6 +110,7 @@ const ownersNumber = ref();
 const transFilter = ref([]);
 const isLocationCorrect = ref(true);
 const images = ref([]);
+const guitarModel = ref('');
 
 const placeChanged = (place) => {
   if (place?.address_components) {
@@ -128,6 +141,10 @@ watch(itemFiltersData.value, () => {
     selected: itemFiltersData.value[key],
   }));
 });
+
+const setAiFilter = (data) => {
+  itemFiltersData.value[data.name] = data.selected;
+};
 
 function setMissingFiltersToOther(possibleFilters, userSelectedFilters) {
   // Iterate over possible filters
@@ -252,6 +269,10 @@ h5 {
 .location-input {
   width: 100%;
   box-sizing: border-box;
+}
+
+.ai-suggestion-input {
+  font-size: 12px;
 }
 
 .description-input {

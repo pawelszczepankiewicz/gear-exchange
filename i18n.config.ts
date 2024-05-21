@@ -34,7 +34,7 @@ export default defineI18nConfig(() => ({
       required: 'Wymagane',
       offerAddImages: 'Dodaj zdjęcia (kliknij by ustawić jako główne)',
       offerFiltersInfo:
-        'Uzupełnij tylko filtry, które dotyczą Twojej gitary. Im więcej informacji dodasz tym łatwiej będzie ją znaleźć. Pozostałe filtry pozostaw puste.',
+        'Uzupełnij tylko filtry, które dotyczą Twojej gitary. Im więcej informacji dodasz tym łatwiej będzie ją znaleźć. Pozostałe filtry pozostaw puste. Możesz użyć podpowiedzi AI podając model gitary w polu poniżej, jednak miej na uwadze, że mogę one być błędne.',
       add: 'Dodaj',
       yes: 'Tak',
       no: 'Nie',
@@ -93,6 +93,7 @@ export default defineI18nConfig(() => ({
       chooseLocation: 'wybierz lokalizację...',
       whatFiltersIsMissing: 'Jakiego filtra brakuje?',
       whatFunctionalityIsMissing: 'Jakiej funkcjonalności brakuje?',
+      inputModelToUseAi: 'Model gitary dla podpowiedzi AI...',
     },
     en: {
       headerSubttitle: '> Used Guitars',
@@ -126,7 +127,7 @@ export default defineI18nConfig(() => ({
       required: 'Required',
       offerAddImages: 'Add images (click to set as main)',
       offerFiltersInfo:
-        'Only fill in the filters that apply to your guitar. The more information you add, the easier it will be to find. Leave the remaining filters empty.',
+        'Only fill in the filters that apply to your guitar. The more information you add, the easier it will be to find. Leave the remaining filters empty. You can use AI suggestions by entering your guitar model in the box below, but please note that they may be incorrect.',
       add: 'Add',
       yes: 'Yes',
       no: 'No',
@@ -186,6 +187,7 @@ export default defineI18nConfig(() => ({
       chooseLocation: 'choose location...',
       whatFiltersIsMissing: 'What filter is missing?',
       whatFunctionalityIsMissing: 'What functionaltiy is missing?',
+      inputModelToUseAi: 'Guitar model for AI suggestions...',
     },
   },
 }));

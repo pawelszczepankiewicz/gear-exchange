@@ -20,6 +20,7 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    openaAiKey: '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',
     public: {
       apiKey: 'AIzaSyAOomYI-ScgD-AXVjqo3feZZxF6JCDA9Tw',
       authDomain: 'gearexchange-66033.firebaseapp.com',
