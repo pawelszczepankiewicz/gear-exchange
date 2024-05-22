@@ -1,13 +1,16 @@
 import OpenAI from 'openai';
+import * as functions from 'firebase-functions';
 
 export default defineEventHandler(async (event) => {
+  const config = useRuntimeConfig(event);
+
   const body = await readBody(event);
 
   const guitarModel = body.guitarName;
   const filter = body.filter;
 
   const openai = new OpenAI({
-    apiKey: process.env.NUXT_OPEN_AI_KEY,
+    apiKey: config.openaAiKey || functions.config().openai.key,
   });
 
   try {

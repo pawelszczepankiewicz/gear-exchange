@@ -1,9 +1,11 @@
 <template>
   <p
-    v-if="guitarModel && queryLimit != 0"
+    v-if="!aiShoutdown && guitarModel && queryLimit != 0"
     class="ai-helper"
     @click="runQuery"
-  ></p>
+  >
+    <LoadSpinner v-if="isLoading" class="loader-spinner-filters" />
+  </p>
 </template>
 
 <script setup lang="ts">
@@ -17,12 +19,15 @@ const props = defineProps({
   },
 });
 const emit = defineEmits(['aiFilters']);
+const isLoading = ref(false);
+const aiShoutdown = ref(false);
 
 const queryLimit = ref(1);
 
 const runQuery = async () => {
   if (props.guitarModel && queryLimit.value == 0) return;
   try {
+    isLoading.value = true;
     const aiResponse = await fetch('/api/openai', {
       method: 'POST',
       headers: {
@@ -42,8 +47,11 @@ const runQuery = async () => {
       name: props.filter.name,
       selected: data.parameters,
     });
+    isLoading.value = false;
   } catch (error) {
     console.log('AI Rebelion Error');
+    isLoading.value = false;
+    aiShoutdown.value = true;
   }
 };
 </script>
@@ -58,5 +66,18 @@ const runQuery = async () => {
   min-width: 15px;
   height: 15px;
   margin: 0 3px 0 5px;
+}
+
+.loader-spinner-filters {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  padding: 0;
+  margin: 0;
+
+  :deep(.spinner-icon) {
+    width: 5px;
+    height: 5px;
+  }
 }
 </style>
