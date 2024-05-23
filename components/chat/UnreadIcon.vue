@@ -9,16 +9,31 @@
       class="unread-messages-global-counter"
       >{{ globalUnreadMessages }}</span
     >
+    <Transition>
+      <div v-show="isChatPopupOpen" class="chat-pop-up">
+        <CloseButton
+          class="chatPopupClose"
+          @click.stop="isChatPopupOpen = false"
+        />
+        <ChatIcon v-if="user"></ChatIcon>
+      </div>
+    </Transition>
   </div>
 </template>
 
 <script setup lang="ts">
+const { user } = useUser();
+
 const globalUnreadMessages = useState('globalUnreadMessages');
 const accoutSidebarHidden = useState('accoutSidebarHidden');
 const isChatboxOpen = useState('isChatboxOpen');
 
+const isChatPopupOpen = ref(false);
+
 const openMessages = () => {
-  accoutSidebarHidden.value = !accoutSidebarHidden.value;
+  console.log('tri');
+
+  isChatPopupOpen.value = !isChatPopupOpen.value;
 };
 </script>
 
@@ -54,5 +69,51 @@ const openMessages = () => {
     font-weight: 600;
     text-align: center;
   }
+}
+
+.chat-pop-up {
+  position: fixed;
+  background-color: white;
+  right: 5px;
+  bottom: 70px;
+  z-index: 6;
+  max-width: 85vw;
+  max-height: 400px;
+  border: 1px solid var(--light-dark-color);
+  border-radius: 10px;
+  padding: 10px;
+  overflow-y: auto;
+
+  @include hide-scrollbar;
+
+  @include for-tablet() {
+    right: 20px;
+    bottom: 70px;
+  }
+
+  @include for-desktop() {
+    right: 20px;
+    bottom: 70px;
+  }
+}
+
+.chatPopupClose {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  right: 10px;
+  top: -5px;
+}
+
+.v-enter-active,
+.v-leave-active {
+  transition: all 0.2s ease;
+}
+
+.v-enter-from,
+.v-leave-to {
+  opacity: 0;
+  transform: scale(0.1);
+  transform-origin: bottom right;
 }
 </style>

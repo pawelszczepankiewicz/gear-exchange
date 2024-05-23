@@ -27,7 +27,7 @@
         </Accordion>
       </div>
       <div v-if="user" class="account-my-messages">
-        <Accordion :label="$t('myMessages')" :is-active="true">
+        <Accordion :label="$t('myMessages')">
           <ChatIcon v-if="user" />
         </Accordion>
       </div>

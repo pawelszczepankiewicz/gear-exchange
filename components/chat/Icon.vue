@@ -181,6 +181,10 @@ const getUnreadMessagesCount = (chat) => {
 .chat {
   &-info {
     max-width: 250px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-right: 5px;
   }
 
   &-product {
