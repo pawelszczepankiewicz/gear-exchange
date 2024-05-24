@@ -9,6 +9,15 @@
 </template>
 
 <script setup lang="ts">
+useSeoMeta({
+  title: 'Muzovo | Szczegóły oferty',
+  ogTitle: 'Muzovo | Szczegóły oferty',
+  description: 'Platforma wymiany gitar używanych.',
+  ogDescription: 'Platforma wymiany gitar używanych.',
+  ogImage: '/assets/new-logo.png',
+  twitterCard: 'summary_large_image',
+});
+
 const route = useRoute();
 const router = useRouter();
 const product = ref();
