@@ -1,6 +1,6 @@
 <template>
   <div class="product-card">
-    <ProductImages :product="product" />
+    <ProductImages :product="product" :disable-click="true" />
     <div class="product-description">
       <div class="product-title">
         <NuxtLink :to="localePath(`/details/${product.id}`)">{{

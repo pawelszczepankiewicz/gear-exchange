@@ -5,7 +5,7 @@
       Ta notatka o prywatności dla Muzovo ("my", "nas" lub "nasza"), opisuje
       sposób i powód, dla którego możemy zbierać, przechowywać, wykorzystywać
       i/lub udostępniać ("przetwarzać") Twoje informacje, gdy korzystasz z
-      naszych serwisu ("Serwis"), takich jak:
+      naszego serwisu ("Serwis"), poprzez:
     </p>
     <ul>
       <li>Odwiedzenie naszej strony internetowej muzovo.pl</li>

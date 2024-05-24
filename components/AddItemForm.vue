@@ -34,6 +34,7 @@
           v-model="ownersNumber"
           type="tel"
           pattern="[0-9]{3}[0-9]{3}[0-9]{3}"
+          maxlength="9"
         />
       </div>
     </div>

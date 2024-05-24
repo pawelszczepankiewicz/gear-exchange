@@ -26,7 +26,7 @@
       />
     </NuxtLink>
     <BasicModal
-      v-if="showSingleImageModal"
+      v-if="!disableClick && showSingleImageModal"
       :show-buttons="false"
       @cancel="showSingleImageModal = false"
     >
@@ -45,6 +45,10 @@ const props = defineProps({
   product: {
     type: Object,
     required: true,
+  },
+  disableClick: {
+    type: Boolean,
+    default: false,
   },
 });
 

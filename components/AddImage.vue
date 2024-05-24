@@ -1,17 +1,15 @@
 <template>
   <div class="add-images-wrapper">
-    <div v-if="images.length">
-      <img
-        v-for="(image, index) in images"
-        class="added-image"
-        :key="index"
-        :src="image.url"
-        width="100"
-        height="100"
-        alt="Uploaded Image"
-        @click="setAsMainImage(index)"
-      />
-    </div>
+    <img
+      v-for="(image, index) in images"
+      class="added-image"
+      :key="index"
+      :src="image.url"
+      width="100"
+      height="100"
+      alt="Uploaded Image"
+      @click="setAsMainImage(index)"
+    />
     <label class="custom-label" for="file-upload"></label>
     <input
       id="file-upload"
@@ -147,12 +145,12 @@ const setAsMainImage = (index: number) => {
 <style lang="scss" scoped>
 .add-images-wrapper {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
 .added-image {
   border-radius: 10px;
-  margin-right: 10px;
   object-fit: cover;
   position: relative;
 
@@ -163,6 +161,7 @@ const setAsMainImage = (index: number) => {
 
 .custom-label {
   width: 100px;
+  min-width: 100px;
   height: 100px;
   border: 1px solid var(--medium-grey);
   border-radius: 10px;
