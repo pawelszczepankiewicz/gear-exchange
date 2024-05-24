@@ -8,11 +8,7 @@
       <p class="menu-button-filters-icon"></p>
       <p class="menu-button-text">{{ $t('filterOffers') }}</p>
     </button>
-    <button
-      v-if="user && user.emailVerified"
-      class="menu-button-add"
-      @click="toggleAddItemModal"
-    >
+    <button class="menu-button-add" @click="toggleAddItemModal">
       <p class="menu-button-add-icon"></p>
       <p class="menu-button-text">{{ $t('add') }}</p>
     </button>
@@ -36,14 +32,14 @@ const toggleFilersSidebar = () => {
 
 const addItemModalVisible = useState('addItemModalVisible');
 const toggleAddItemModal = () => {
-  if (!user.value) {
-    toggleAccountSidebar();
-  } else {
+  if (user.value && user.value.emailVerified) {
     addItemModalVisible.value = !addItemModalVisible.value;
     if (window.innerWidth < 700) {
       accoutSidebarHidden.value = true;
       filtersSidebarHidden.value = true;
     }
+  } else {
+    toggleAccountSidebar();
   }
 };
 

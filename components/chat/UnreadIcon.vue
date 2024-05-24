@@ -23,16 +23,12 @@
 
 <script setup lang="ts">
 const { user } = useUser();
-
 const globalUnreadMessages = useState('globalUnreadMessages');
-const accoutSidebarHidden = useState('accoutSidebarHidden');
 const isChatboxOpen = useState('isChatboxOpen');
 
 const isChatPopupOpen = ref(false);
 
 const openMessages = () => {
-  console.log('tri');
-
   isChatPopupOpen.value = !isChatPopupOpen.value;
 };
 </script>
@@ -75,7 +71,7 @@ const openMessages = () => {
   position: fixed;
   background-color: white;
   right: 5px;
-  bottom: 70px;
+  bottom: 55px;
   z-index: 6;
   max-width: 85vw;
   max-height: 400px;
