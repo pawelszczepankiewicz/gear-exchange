@@ -11,7 +11,12 @@
           :isTextCenter="true"
         >
           <ul class="product-filters">
-            <li class="product-filters-items" v-for="filter in nonOtherFilters">
+            <li
+              class="product-filters-items"
+              :class="[{ selected: isFilterSelected(filter) }]"
+              v-for="filter in nonOtherFilters"
+              @click="toggleFilter(filter)"
+            >
               {{ getFilterName(filter) }}
             </li>
           </ul>
@@ -63,12 +68,27 @@ const props = defineProps({
 const { user } = useUser();
 const { locale } = useI18n();
 const filters = useState('filters');
+const selectedFilters = useState('selectedFilters');
 
 const showNumber = ref(false);
 
 const nonOtherFilters = computed(() =>
   props.product.filters.filter((filter) => filter.selected !== 'other')
 );
+
+const isFilterSelected = (filter) => {
+  return !!selectedFilters.value.find((fil) => fil.name == filter.name);
+};
+
+const toggleFilter = (filter) => {
+  if (isFilterSelected(filter)) {
+    selectedFilters.value = selectedFilters.value.filter(
+      (item) => item.name !== filter.name
+    );
+  } else {
+    selectedFilters.value.push(filter);
+  }
+};
 
 const getFilterName = (selectedFilter: SelectedFilter) => {
   if (!filters.value) return;
@@ -140,11 +160,16 @@ const initializeNewChat = (product) => {
   gap: 5px;
 }
 
+.selected {
+  background-color: var(--light-color);
+}
+
 .product-filters-items {
   border: 1px solid var(--medium-grey);
   border-radius: 10px;
   padding: 5px;
   font-size: 12px;
+  cursor: pointer;
 }
 
 .contact-button {
