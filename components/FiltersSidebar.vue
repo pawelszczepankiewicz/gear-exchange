@@ -7,6 +7,7 @@
         @click="toggleFilersSidebar"
       ></p>
     </div>
+    <FiltersCategories class="filters-categories" />
     <h3 class="filter-location-title">{{ $t('filtersLocation') }}</h3>
     <LocationInput class="filter-location" @place-changed="placeChanged" />
     <h3 class="filter-location-title">{{ $t('filtersPrice') }}</h3>
@@ -198,6 +199,10 @@ const clearFilters = () => {
   width: 30px;
   height: 30px;
   cursor: pointer;
+}
+
+.filters-categories {
+  margin: 10px;
 }
 
 .filters-sidebar-title {
