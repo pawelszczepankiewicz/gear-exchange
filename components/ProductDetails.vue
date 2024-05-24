@@ -44,6 +44,7 @@
         ></button>
       </div>
     </div>
+    <OffersFromSeller :user-id="product.userId" />
   </div>
 </template>
 

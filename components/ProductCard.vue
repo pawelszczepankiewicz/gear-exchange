@@ -2,31 +2,9 @@
   <div class="product-card">
     <ProductImages :product="product" :disable-click="true" />
     <div class="product-description">
-      <div class="product-title">
-        <NuxtLink :to="localePath(`/details/${product.id}`)">{{
-          product.name.slice(0, 150)
-        }}</NuxtLink>
-        <AddToFav :product="product" />
-        <!-- <div class="product-go-details">
-          <NuxtLink :to="localePath(`/details/${product.id}`)">Otwórz</NuxtLink>
-        </div> -->
-      </div>
-      <div class="product-price">
-        {{ product.price.amount + getCurrency(product.price.currency) }}
-      </div>
+      <ProductTitlePrice :product="product" />
       <div class="product-specs">
-        <p class="product-specs-description" v-if="!descriptionExpanded">
-          {{ shortDescription
-          }}<span
-            class="product-specs-more"
-            @click="descriptionExpanded = true"
-          >
-            {{ $t('more') }}
-          </span>
-        </p>
-        <p class="product-specs-description" v-else="descriptionExpanded">
-          {{ product.description }}
-        </p>
+        <ProductDescription :product="product" />
         <Accordion
           class="product-filters-accordion"
           :label="$t('filtersParams')"
@@ -84,16 +62,9 @@ const props = defineProps({
 
 const { user } = useUser();
 const { locale } = useI18n();
+const filters = useState('filters');
 
 const showNumber = ref(false);
-const shortDescription = ref(props.product.description.slice(0, 100) + '...');
-const descriptionExpanded = ref(false);
-
-if (props.product.description.length < 100) {
-  descriptionExpanded.value = true;
-}
-
-const filters = useState('filters');
 
 const nonOtherFilters = computed(() =>
   props.product.filters.filter((filter) => filter.selected !== 'other')
@@ -141,32 +112,6 @@ const initializeNewChat = (product) => {
   box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
 }
 
-.product-price {
-  display: inline-block;
-  flex-shrink: 100%;
-  // border: 2px solid var(--dark-color);
-  border-radius: 10px;
-  // padding: 5px 10px;
-  font-weight: 800;
-  font-size: 20px;
-  color: var(--dark-blue);
-}
-
-.product-title {
-  margin: 0 0 5px 0;
-  font-size: 20px;
-  font-weight: 600;
-  word-wrap: break-word;
-  position: relative;
-  display: flex;
-  align-items: center;
-
-  a {
-    text-decoration: none;
-    color: var(--dark-blue);
-  }
-}
-
 .product-go-details {
   margin: 0 0 0 0;
 
@@ -176,18 +121,6 @@ const initializeNewChat = (product) => {
     border-radius: 10px;
     border: 1px solid var(--light-color);
     padding: 5px;
-  }
-}
-
-.product-specs {
-  &-description {
-    margin: 15px 0 20px 0;
-  }
-
-  &-more {
-    font-style: italic;
-    color: var(--medium-grey);
-    text-decoration: underline;
   }
 }
 

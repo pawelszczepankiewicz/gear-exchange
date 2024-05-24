@@ -101,6 +101,7 @@ export default defineI18nConfig(() => ({
       studio: 'Studio',
       accessories: 'Akcesoria',
       pageNotFound: 'Strony nie znaleziono, błędny URL?',
+      sellerOtherOffers: 'Oferty użytkownika',
     },
     en: {
       headerSubttitle: '> Used Guitars',
@@ -202,6 +203,7 @@ export default defineI18nConfig(() => ({
       studio: 'Studio',
       accessories: 'Accessories',
       pageNotFound: 'Page not found, wrong URL?',
+      sellerOtherOffers: 'User offers',
     },
   },
 }));
