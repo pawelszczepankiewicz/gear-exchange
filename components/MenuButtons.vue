@@ -16,11 +16,24 @@
       <p class="menu-button-account-icon"></p>
       <p class="menu-button-text">{{ $t('account') }}</p>
     </button>
+    <Transition name="popup">
+      <p class="login-message" v-if="isLoginMessageVisible">
+        {{ $t('loginToAdd') }}
+      </p>
+    </Transition>
   </div>
 </template>
 
 <script setup lang="ts">
 const { user } = useUser();
+
+const isLoginMessageVisible = ref(false);
+
+const showLoginMessage = () => {
+  isLoginMessageVisible.value = true;
+
+  setTimeout(() => (isLoginMessageVisible.value = false), 3000);
+};
 
 const filtersSidebarHidden = useState('filtersSidebarHidden');
 const toggleFilersSidebar = () => {
@@ -39,7 +52,8 @@ const toggleAddItemModal = () => {
       filtersSidebarHidden.value = true;
     }
   } else {
-    toggleAccountSidebar();
+    accoutSidebarHidden.value = false;
+    showLoginMessage();
   }
 };
 
@@ -139,5 +153,32 @@ const toggleAccountSidebar = () => {
   @include for-ultra-small() {
     margin: 0 auto;
   }
+}
+
+.login-message {
+  position: absolute;
+  text-align: center;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -70px;
+  background-color: white;
+  border: 1px solid var(--light-grey-color);
+  z-index: 8;
+  box-shadow: 0 1px 14px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.popup-enter-active,
+.popup-leave-active {
+  transition: all 0.2s ease;
+}
+
+.popup-enter-from,
+.popup-leave-to {
+  opacity: 0;
+  transform: scale(0.1);
+  transform-origin: center;
 }
 </style>

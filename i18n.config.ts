@@ -94,6 +94,7 @@ export default defineI18nConfig(() => ({
       whatFiltersIsMissing: 'Jakiego filtra brakuje?',
       whatFunctionalityIsMissing: 'Jakiej funkcjonalności brakuje?',
       inputModelToUseAi: 'Model gitary dla podpowiedzi AI...',
+      loginToAdd: 'Zaloguj się by dodać ogłoszenie',
     },
     en: {
       headerSubttitle: '> Used Guitars',
@@ -188,6 +189,7 @@ export default defineI18nConfig(() => ({
       whatFiltersIsMissing: 'What filter is missing?',
       whatFunctionalityIsMissing: 'What functionaltiy is missing?',
       inputModelToUseAi: 'Guitar model for AI suggestions...',
+      loginToAdd: 'Login to add your offer',
     },
   },
 }));
