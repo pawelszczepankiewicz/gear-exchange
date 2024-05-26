@@ -57,6 +57,20 @@
             required
             @keydown.enter.prevent="send"
           />
+
+          <Transition>
+            <EmojiPicker
+              v-if="showEmojiPicker"
+              ref="emojiRef"
+              class="emoji-picker"
+              @onSelectEmoji="(emoji) => onSelectEmoji(emoji)"
+            />
+          </Transition>
+          <button
+            type="button"
+            class="emoji-picker-button"
+            @click="showEmojiPicker = true"
+          ></button>
           <button class="message-send-button" type="submit"></button>
         </form>
       </div>
@@ -67,7 +81,6 @@
 <script setup lang="ts">
 const currentUserChatProduct = useState('currentUserChatProduct');
 const whoWroteToMeId = useState('whoWroteToMeId');
-
 const { user } = useUser();
 const clickedFromPlp = useState('clickedFromPlp');
 
@@ -82,6 +95,13 @@ const isChatboxOpen = useState('isChatboxOpen');
 const bottom = ref(null);
 const message = ref('');
 const chatboxRef = ref();
+const emojiRef = ref();
+const showEmojiPicker = ref(false);
+
+function onSelectEmoji(emoji) {
+  showEmojiPicker.value = false;
+  message.value += emoji;
+}
 
 onMounted(() => {
   nextTick(() => {
@@ -236,9 +256,28 @@ const send = () => {
   }
 }
 
+.emoji-picker {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 10;
+
+  &-button {
+    width: 40px;
+    height: 48px;
+    background-color: transparent;
+    border: none;
+    background-image: url('@/assets/icons/happy-icon.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50%;
+    filter: opacity(60%) invert(var(--invert-value));
+  }
+}
+
 .message-send-button {
   width: 40px;
-  height: 40px;
+  height: 48px;
   background-color: transparent;
   border: none;
   background-image: url('@/assets/icons/sent-icon.svg');
@@ -246,5 +285,17 @@ const send = () => {
   background-position: center;
   background-size: 50%;
   filter: opacity(60%) invert(var(--invert-value));
+}
+
+.v-enter-active,
+.v-leave-active {
+  transition: all 0.1s ease;
+}
+
+.v-enter-from,
+.v-leave-to {
+  opacity: 0;
+  transform: scale(0.1);
+  transform-origin: center;
 }
 </style>
