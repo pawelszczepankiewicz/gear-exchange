@@ -117,15 +117,19 @@ const getLocation = computed(() => {
 
   &-owner {
     background-image: url('@/assets/icons/id-card-line-icon.svg');
+    filter: invert(var(--invert-value));
   }
   &-city {
     background-image: url('@/assets/icons/maps-pin-line-icon.svg');
+    filter: invert(var(--invert-value));
   }
   &-date {
     background-image: url('@/assets/icons/calendar-plus-line-icon.svg');
+    filter: invert(var(--invert-value));
   }
   &-distance {
     background-image: url('@/assets/icons/road-route-map-icon.svg');
+    filter: invert(var(--invert-value));
   }
 }
 

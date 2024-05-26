@@ -74,8 +74,8 @@ const { label } = props;
 
 <style lang="scss">
 .accordion {
-  background-color: white;
-  color: var(--dark-color);
+  background-color: var(--background-color);
+  color: var(--text-color);
   border-radius: 10px;
   cursor: pointer;
   padding: 0 18px;
@@ -87,7 +87,7 @@ const { label } = props;
 
 .accordion-active,
 .accordion:hover {
-  background-color: var(--light-color);
+  background-color: var(--hover-color);
 }
 
 .text-center {
@@ -97,7 +97,7 @@ const { label } = props;
 .panel {
   margin: 0 10px 5px 10px;
   padding: 0;
-  background-color: white;
+  background-color: var(--background-color);
   border-radius: 10px;
   display: block;
   overflow: hidden;
@@ -136,7 +136,7 @@ const { label } = props;
     font-size: 14px;
     border: 1px solid var(--medium-grey);
     border-radius: 5px;
-    color: var(--dark-color);
+    color: var(--text-color);
     padding: 5px;
     margin: 0 0 10px 0;
     cursor: pointer;
@@ -150,6 +150,7 @@ const { label } = props;
   width: 15px;
   height: 15px;
   background-image: url('@/assets/icons/line-angle-down-icon.svg');
+  filter: invert(var(--invert-value));
   background-repeat: no-repeat;
   transition: all 0.2s;
 }

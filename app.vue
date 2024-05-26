@@ -24,8 +24,10 @@ const currentUserChatProduct = useState('currentUserChatProduct');
 const isChatboxOpen = useState('isChatboxOpen');
 const filtersCalculated = useState('filtersCalculated', () => false);
 const { user } = useUser();
+const { setTheme } = useTheme();
 
 useChatListner();
+
 onBeforeMount(async () => {
   const { documents } = await useFiltersCollection('filtersNew');
   const sortedDocs = documents.value.sort((a, b) => {
@@ -35,6 +37,11 @@ onBeforeMount(async () => {
 
   const { loadFavorites } = await useFavouritesCollection();
   loadFavorites();
+});
+
+onMounted(() => {
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  setTheme(savedTheme);
 });
 </script>
 

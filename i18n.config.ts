@@ -102,6 +102,7 @@ export default defineI18nConfig(() => ({
       accessories: 'Akcesoria',
       pageNotFound: 'Strony nie znaleziono, błędny URL?',
       sellerOtherOffers: 'Oferty użytkownika',
+      inputEmail: 'Wpisz email...',
     },
     en: {
       headerSubttitle: '> Used Guitars',
@@ -204,6 +205,7 @@ export default defineI18nConfig(() => ({
       accessories: 'Accessories',
       pageNotFound: 'Page not found, wrong URL?',
       sellerOtherOffers: 'User offers',
+      inputEmail: 'Input email...',
     },
   },
 }));

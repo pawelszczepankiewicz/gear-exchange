@@ -160,7 +160,7 @@ const clearFilters = () => {
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
-  background-color: white;
+  background-color: var(--background-color);
   width: 100%;
   padding-bottom: 60px;
   overflow-y: auto;
@@ -196,6 +196,7 @@ const clearFilters = () => {
   top: 3px;
   right: 10px;
   background-image: url('@/assets/icons/angle-circle-left-icon.svg');
+  filter: invert(var(--invert-value));
   width: 30px;
   height: 30px;
   cursor: pointer;
@@ -238,6 +239,8 @@ const clearFilters = () => {
   border: 1px solid var(--light-dark-color);
   border-radius: 10px;
   text-align: center;
+  color: var(--text-color);
+  background: var(--background-color);
 }
 
 .filters-sidebar-option {

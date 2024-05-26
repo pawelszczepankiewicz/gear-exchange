@@ -22,7 +22,7 @@ const { locale, setLocale } = useI18n();
 <style scoped lang="scss">
 .locale-button {
   border: none;
-  background-color: white;
+  background-color: var(--background-color);
   background-repeat: no-repeat;
   background-position: center;
 
@@ -32,10 +32,14 @@ const { locale, setLocale } = useI18n();
 
   &-pl {
     background-image: url('@/assets/icons/pl-language-icon.svg');
+    background-color: transparent;
+    filter: invert(var(--invert-value));
   }
 
   &-en {
     background-image: url('@/assets/icons/en-language-icon.svg');
+    background-color: transparent;
+    filter: invert(var(--invert-value));
   }
 }
 </style>

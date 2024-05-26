@@ -131,7 +131,7 @@ const send = () => {
   height: 400px;
   display: flex;
   flex-direction: column;
-  background-color: white;
+  background-color: var(--background-color);
   border: 1px solid var(--medium-grey);
   border-radius: 10px;
   -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
@@ -146,9 +146,10 @@ const send = () => {
   top: 10px;
   width: 15px;
   height: 15px;
-  background-color: white;
+  background-color: transparent;
   border-radius: 50%;
   background-image: url('@/assets/icons/close-line-icon.svg');
+  filter: invert(var(--invert-value));
   background-repeat: no-repeat;
   background-position: center;
 }
@@ -197,7 +198,7 @@ const send = () => {
     text-align: center;
     border: 1px solid var(--dark-color);
     border-radius: 5px;
-    color: var(--dark-color);
+    color: var(--text-color);
   }
 }
 
@@ -225,6 +226,8 @@ const send = () => {
   flex-grow: 1;
   resize: none;
   font-size: 16px;
+  background-color: var(--input-background);
+  color: var(--text-color);
 
   @include hide-scrollbar;
 
@@ -242,6 +245,6 @@ const send = () => {
   background-repeat: no-repeat;
   background-position: center;
   background-size: 50%;
-  filter: opacity(60%);
+  filter: opacity(60%) invert(var(--invert-value));
 }
 </style>

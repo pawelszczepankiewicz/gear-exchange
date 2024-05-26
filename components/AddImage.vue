@@ -167,6 +167,7 @@ const setAsMainImage = (index: number) => {
   border-radius: 10px;
   cursor: pointer;
   background-image: url('@/assets/icons/plus-round-line-icon.svg');
+  filter: invert(var(--invert-value));
   background-size: 30%;
   background-repeat: no-repeat;
   background-position: center;

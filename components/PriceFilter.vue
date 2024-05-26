@@ -82,6 +82,8 @@ input[type='number'] {
   border: 1px solid var(--light-color);
   border-radius: 10px;
   text-align: center;
+  color: var(--text-color);
+  background: var(--background-color);
 }
 
 .price-error {
@@ -90,6 +92,6 @@ input[type='number'] {
   margin: 0;
   font-size: 12px;
   font-style: italic;
-  color: red;
+  color: var(--warning-color);
 }
 </style>

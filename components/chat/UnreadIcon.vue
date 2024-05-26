@@ -41,10 +41,11 @@ const openMessages = () => {
   z-index: 6;
   width: 50px;
   height: 50px;
-  background-color: white;
+  background-color: var(--button-background);
   border-radius: 50%;
-  border: 1px solid var(--light-dark-color);
+  border: 1px solid var(--button-border);
   background-image: url('@/assets/icons/speech-bubble-icon.svg');
+  filter: invert(var(--invert-value));
   background-size: 70%;
   background-repeat: no-repeat;
   background-position: center;
@@ -57,9 +58,9 @@ const openMessages = () => {
     top: 5px;
     width: 17px;
     height: 17px;
-    background-color: red;
-    outline: 2px solid white;
-    color: white;
+    background-color: var(--warning-color);
+    outline: 2px solid var(--background-color);
+    color: var(--background-color);
     font-size: 14px;
     border-radius: 50%;
     font-weight: 600;
@@ -69,7 +70,8 @@ const openMessages = () => {
 
 .chat-pop-up {
   position: fixed;
-  background-color: white;
+  background-color: var(--background-color);
+  filter: invert(var(--invert-value));
   right: 5px;
   bottom: 60px;
   z-index: 6;

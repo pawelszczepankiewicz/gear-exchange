@@ -46,11 +46,13 @@
   color: var(--light-dark-color);
   font-weight: 400;
   cursor: auto;
-  background-color: var(--light-color);
+  background-color: var(--button-background);
+  filter: invert(var(--invert-value));
 
   &::after {
     content: attr(data-content);
-    color: var(--dark-color);
+    color: var(--text-color);
+    filter: invert(var(--invert-value));
     background-color: rgb(0, 0, 0, 0.1);
     padding: 3px;
     border-radius: 5px;

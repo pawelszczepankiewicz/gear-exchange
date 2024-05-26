@@ -50,7 +50,7 @@ const emit = defineEmits(['confirm', 'cancel']);
 
 .modal-content {
   position: relative;
-  background-color: white;
+  background-color: var(--background-color);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -85,8 +85,6 @@ const emit = defineEmits(['confirm', 'cancel']);
   position: absolute;
   right: 10px;
   top: 0;
-  background-color: white;
   border-radius: 50%;
-  outline: 3px solid white;
 }
 </style>

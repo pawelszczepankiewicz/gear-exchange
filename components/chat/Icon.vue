@@ -148,7 +148,7 @@ const getUnreadMessagesCount = (chat) => {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background-color: white;
+  background-color: var(--background-color);
   z-index: 8;
   margin-top: 5px;
 }
@@ -167,6 +167,7 @@ const getUnreadMessagesCount = (chat) => {
   height: 30px;
   margin: 0 10px;
   background-image: url('@/assets/icons/speech-bubble-icon.svg');
+  filter: invert(var(--invert-value));
   background-repeat: no-repeat;
   background-position: center;
 }
@@ -214,12 +215,12 @@ const getUnreadMessagesCount = (chat) => {
     text-align: center;
     left: 30px;
     top: 7px;
-    background-color: red;
+    background-color: var(--warning-color);
     border-radius: 50%;
     width: 17px;
     height: 17px;
-    color: white;
-    outline: 2px solid white;
+    color: var(--background-color);
+    outline: 2px solid var(--background-color);
     font-size: 14px;
     font-weight: 600;
   }

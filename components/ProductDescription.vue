@@ -1,6 +1,6 @@
 <template>
   <p class="product-specs-description" v-if="!descriptionExpanded">
-    {{ shortDescription
+    {{ shortDescription + ' '
     }}<span class="product-specs-more" @click="descriptionExpanded = true">
       {{ $t('more') }}
     </span>

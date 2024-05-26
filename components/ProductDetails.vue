@@ -94,7 +94,7 @@ const initializeNewChat = (product) => {
 
 <style lang="scss" scoped>
 .product-details-card {
-  color: var(--dark-color);
+  color: var(--text-color);
   padding: 10px;
   margin: 10px;
   margin-bottom: 20px;

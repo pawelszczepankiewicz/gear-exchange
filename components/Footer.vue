@@ -26,7 +26,7 @@
 <style scoped lang="scss">
 .footer-wrapper {
   padding: 10px 10px 60px 10px;
-  background-color: var(--light-color);
+  background-color: var(--footer-background);
 }
 
 .footer-list {
@@ -43,6 +43,6 @@
   margin: 5px 0;
   text-decoration: underline;
   cursor: pointer;
-  color: var(--dark-color);
+  color: var(--text-color);
 }
 </style>

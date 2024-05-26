@@ -53,7 +53,7 @@ const showResetSection = () => {
 
 <style lang="scss" scoped>
 .signin-login-wrapper {
-  background-color: white;
+  background-color: var(--background-color);
   border-radius: 10px;
   margin: 10px;
   padding: 30px 0;
@@ -77,7 +77,7 @@ const showResetSection = () => {
   font-weight: 600;
   background-color: var(--light-color);
   border-radius: 10px;
-  color: var(--dark-color);
+  color: var(--text-color);
 }
 
 .forgott-password {

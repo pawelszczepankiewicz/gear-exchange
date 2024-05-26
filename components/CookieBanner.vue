@@ -35,7 +35,7 @@ const acceptCookies = () => {
   transform: translateX(-50%);
   width: 80%;
   max-width: 250px;
-  background-color: white;
+  background-color: var(--background-color);
   padding: 10px;
   text-align: center;
   border-radius: 10px;

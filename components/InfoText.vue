@@ -15,6 +15,7 @@
 
   &-icon {
     background-image: url('@/assets/icons/info-circle-line-icon.svg');
+    filter: invert(var(--invert-value));
     background-repeat: no-repeat;
     width: 20px;
     min-width: 20px;

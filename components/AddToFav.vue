@@ -47,10 +47,12 @@ const addToFav = async () => {
   background-repeat: no-repeat;
   background-position: center;
   background-image: url('@/assets/icons/heart-thin-icon.svg');
+  filter: invert(var(--invert-value));
   cursor: pointer;
 
   &-active {
     background-image: url('@/assets/icons/heart-icon.svg');
+    filter: invert(var(--invert-value));
   }
 }
 </style>

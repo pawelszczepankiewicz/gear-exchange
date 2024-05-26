@@ -30,12 +30,11 @@ const props = defineProps({
 .product-price {
   display: inline-block;
   flex-shrink: 100%;
-  // border: 2px solid var(--dark-color);
   border-radius: 10px;
-  // padding: 5px 10px;
   font-weight: 800;
   font-size: 20px;
   color: var(--dark-blue);
+  filter: invert(var(--invert-value));
 }
 
 .product-title {
@@ -50,6 +49,7 @@ const props = defineProps({
   a {
     text-decoration: none;
     color: var(--dark-blue);
+    filter: invert(var(--invert-value));
   }
 }
 </style>

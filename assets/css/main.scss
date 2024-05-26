@@ -1,4 +1,6 @@
 :root {
+  --background-color: #ffffff;
+  --text-color: #141301;
   --secondary-color: #00b4d8;
   --dark-color: #141301;
   --light-color: #f3f3f3;
@@ -7,12 +9,41 @@
   --light-grey-color: #e2dadb;
   --accent-color: #d19c1d;
   --dark-blue: #1f2041;
+  --invert-value: 0%;
+  --hover-color: #f3f3f3;
+  --warning-color: red;
+  --button-background: #ffffff;
+  --button-border: #c5c5c5;
+  --footer-background: #f3f3f3;
+  --link-color: #6f8300;
+  --my-chat-message-color: #e9f2fd;
+  --other-chat-message-color: #f3f3f3;
+  --input-background: #ffffff;
+}
+
+[data-theme='dark'] {
+  --background-color: #333;
+  --text-color: #ffffff;
+  --hover-color: #4b4b4b;
+  --warning-color: rgb(255, 128, 128);
+  --button-background: #cccccc;
+  --button-border: #141301;
+  --footer-background: #2c2c2c;
+  --invert-value: 100%;
+  --link-color: #859400;
+  --my-chat-message-color: #5a5a5a;
+  --other-chat-message-color: #3b3b3b;
+  --input-background: #333;
 }
 
 body {
-  background-color: white;
-  color: var(--dark-color);
+  background-color: var(--background-color);
+  color: var(--text-color);
   font-family: 'Lato', sans-serif;
+
+  a {
+    color: var(--link-color);
+  }
 }
 
 .hidden {

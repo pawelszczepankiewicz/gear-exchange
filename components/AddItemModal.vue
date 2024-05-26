@@ -30,8 +30,8 @@ const addItemModalVisible = useState('addItemModalVisible', () => false);
 
 <style lang="scss" scoped>
 .modal-button {
-  background-color: white;
-  color: var(--dark-color);
+  background-color: var(--background-color);
+  color: var(--text-color);
   border: 1px solid var(--light-dark-color);
   border-radius: 10px;
   cursor: pointer;
@@ -43,7 +43,7 @@ const addItemModalVisible = useState('addItemModalVisible', () => false);
 }
 
 .modal-button:hover {
-  background-color: var(--light-color);
+  background-color: var(--hover-color);
 }
 
 .backdrop {
@@ -62,7 +62,7 @@ const addItemModalVisible = useState('addItemModalVisible', () => false);
   right: 10px;
   bottom: 10px;
   max-width: 1300px;
-  background-color: white;
+  background-color: var(--background-color);
   padding: 10px;
   border-radius: 10px;
   overflow-y: auto;
@@ -100,6 +100,7 @@ const addItemModalVisible = useState('addItemModalVisible', () => false);
   width: 15px;
   height: 15px;
   background-image: url('@/assets/icons/plus-line-icon.svg');
+  filter: invert(var(--invert-value));
   background-repeat: no-repeat;
 }
 </style>

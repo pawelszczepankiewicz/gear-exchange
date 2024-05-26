@@ -28,6 +28,7 @@ const currentFilterDescription = guitarInfoData.find(
   position: relative;
   display: inline-block;
   background-image: url('@/assets/icons/info-circle-line-icon.svg');
+  filter: invert(var(--invert-value));
   background-repeat: no-repeat;
   width: 15px;
   min-width: 15px;

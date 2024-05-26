@@ -127,7 +127,7 @@ const deleteProduct = async (product) => {
 .mini-product-card {
   position: relative;
   display: flex;
-  color: var(--dark-color);
+  color: var(--text-color);
   padding: 10px;
   margin: 10px 0 0 0;
   border-radius: 10px;
@@ -143,7 +143,7 @@ const deleteProduct = async (product) => {
   max-width: 100%;
   width: 100px;
   height: 100px;
-  border-radius: 25%;
+  border-radius: 10px;
   object-fit: cover;
 }
 
@@ -155,13 +155,13 @@ const deleteProduct = async (product) => {
 
   a {
     text-decoration: none;
-    color: var(--dark-color);
+    color: var(--text-color);
   }
 }
 
 .mini-product-price {
   display: inline-block;
-  border: 1px solid var(--dark-color);
+  border: 1px solid var(--text-color);
   border-radius: 5px;
   padding: 2px 5px;
   margin-bottom: 10px;
@@ -196,6 +196,7 @@ const deleteProduct = async (product) => {
 
 .edit-product {
   background-image: url('@/assets/icons/edit-box-icon.svg');
+  filter: invert(var(--invert-value));
   width: 20px;
   height: 20px;
 }
@@ -204,15 +205,19 @@ const deleteProduct = async (product) => {
   &-wrapper {
     width: 100%;
     text-align: center;
+    padding: 0 10px;
+    box-sizing: border-box;
   }
 
   @include button-primary;
   padding: 10px 15px;
-  width: 96%;
+  width: 100%;
+  margin: 0;
 }
 
 .delete-product {
   background-image: url('@/assets/icons/close-square-line-icon.svg');
+  filter: invert(var(--invert-value));
   width: 20px;
   height: 20px;
 }

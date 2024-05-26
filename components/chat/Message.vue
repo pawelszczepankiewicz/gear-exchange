@@ -38,7 +38,7 @@ const props = defineProps({
   border-radius: 10px;
   max-width: 300px;
   display: inline-block;
-  background-color: #e9f2fd;
+  background-color: var(--my-chat-message-color);
   border: 1px solid var(--medium-grey);
   margin: 5px;
   padding: 5px;
@@ -54,7 +54,7 @@ const props = defineProps({
   border-radius: 10px;
   display: inline-block;
   max-width: 300px;
-  background-color: var(--light-color);
+  background-color: var(--other-chat-message-color);
   border: 1px solid var(--medium-grey);
   margin: 5px;
   padding: 5px;

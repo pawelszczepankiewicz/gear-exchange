@@ -71,7 +71,7 @@ const toggleAccountSidebar = () => {
   display: flex;
   gap: 5px;
   justify-content: space-around;
-  background-color: white;
+  background-color: var(--background-color);
   padding: 5px;
   -webkit-box-shadow: 3px 6px 19px -5px rgba(66, 68, 90, 1);
   -moz-box-shadow: 3px 6px 19px -5px rgba(66, 68, 90, 1);
@@ -161,7 +161,7 @@ const toggleAccountSidebar = () => {
   left: 50%;
   transform: translateX(-50%);
   top: -70px;
-  background-color: white;
+  background-color: var(--background-color);
   border: 1px solid var(--light-grey-color);
   z-index: 8;
   box-shadow: 0 1px 14px rgba(0, 0, 0, 0.2);

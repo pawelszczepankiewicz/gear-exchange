@@ -121,7 +121,7 @@ const initializeNewChat = (product) => {
 
 <style lang="scss" scoped>
 .product-card {
-  color: var(--dark-color);
+  color: var(--text-color);
   flex-grow: 1;
   padding: 10px;
   margin: 10px;
@@ -137,7 +137,7 @@ const initializeNewChat = (product) => {
 
   a {
     font-size: 16px;
-    color: var(--dark-color);
+    color: var(--text-color);
     border-radius: 10px;
     border: 1px solid var(--light-color);
     padding: 5px;
@@ -195,6 +195,8 @@ const initializeNewChat = (product) => {
   width: 100%;
   height: 50px;
   padding: 15px;
+  background-color: var(--button-background);
+  filter: invert(var(--invert-value));
   background-repeat: no-repeat;
   background-size: 40px;
   background-position: center;

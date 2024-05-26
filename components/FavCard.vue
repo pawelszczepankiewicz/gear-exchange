@@ -57,7 +57,7 @@ const closeSidebar = () => {
 .mini-product-card {
   position: relative;
   display: flex;
-  color: var(--dark-color);
+  color: var(--text-color);
   padding: 5px;
   margin: 10px 0 0 0;
   border-radius: 10px;
@@ -86,13 +86,13 @@ const closeSidebar = () => {
 
   a {
     text-decoration: none;
-    color: var(--dark-color);
+    color: var(--text-color);
   }
 }
 
 .mini-product-price {
   display: inline-block;
-  border: 1px solid var(--dark-color);
+  border: 1px solid var(--text-color);
   border-radius: 5px;
   padding: 2px 5px;
   margin-bottom: 10px;

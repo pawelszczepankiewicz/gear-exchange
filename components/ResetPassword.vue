@@ -6,7 +6,7 @@
       name="email-reset"
       id="email-reset"
       v-model="email"
-      placeholder="Wpisz email..."
+      :placeholder="$t('inputEmail')"
     />
     <p v-else>{{ $t('resetPasswordLinkSent') }}</p>
     <button class="reset-button" @click="passwordReset">
@@ -47,7 +47,7 @@ input {
   font-family: Roboto, Helvetica, Arial, sans-serif;
   font-size: 14px;
   font-weight: 500;
-  background: white;
+  background: var(--background-color);
   border: none;
   margin: 0 auto;
   height: 25px;
@@ -74,7 +74,7 @@ input {
 }
 
 .reset-error-meassage {
-  color: red;
+  color: var(--warning-color);
   font-style: italic;
   margin: 0;
 }

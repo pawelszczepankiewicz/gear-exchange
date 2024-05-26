@@ -60,6 +60,7 @@ const toggleAccountSidebar = () => {
   justify-content: center;
   cursor: pointer;
   flex-basis: 100%;
+  filter: invert(var(--invert-value));
 }
 
 .header-subtitle {
@@ -74,10 +75,11 @@ const toggleAccountSidebar = () => {
 
 .go-back-button {
   border: none;
-  background-color: white;
+  background-color: transparent;
   background-repeat: no-repeat;
   background-position: center;
   background-image: url('@/assets/icons/angle-circle-left-icon.svg');
+  filter: invert(var(--invert-value));
   width: 25px;
   height: 25px;
   cursor: pointer;
@@ -86,10 +88,11 @@ const toggleAccountSidebar = () => {
 
 .header-filters-button {
   border: none;
-  background-color: white;
+  background-color: transparent;
   background-repeat: no-repeat;
   background-position: center;
   background-image: url('@/assets/icons/control-panel-icon.svg');
+  filter: invert(var(--invert-value));
   width: 25px;
   height: 25px;
   cursor: pointer;
@@ -97,10 +100,11 @@ const toggleAccountSidebar = () => {
 }
 .header-account-button-log {
   border: none;
-  background-color: white;
+  background-color: transparent;
   background-repeat: no-repeat;
   background-position: center;
   background-image: url('@/assets/icons/approved-profile-icon.svg');
+  filter: invert(var(--invert-value));
   width: 25px;
   height: 25px;
   cursor: pointer;
@@ -109,10 +113,11 @@ const toggleAccountSidebar = () => {
 }
 .header-account-button-not {
   border: none;
-  background-color: white;
+  background-color: var(--background-color);
   background-repeat: no-repeat;
   background-position: center;
   background-image: url('@/assets/icons/login-icon.svg');
+  filter: invert(var(--invert-value));
   width: 25px;
   height: 25px;
   cursor: pointer;

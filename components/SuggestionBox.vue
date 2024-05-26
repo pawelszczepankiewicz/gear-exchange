@@ -43,6 +43,8 @@ const submitSuggestion = async () => {
   -moz-box-sizing: border-box;
   box-sizing: border-box;
   width: 100%;
+  color: var(--text-color);
+  background: var(--background-color);
 }
 
 .suggestion-button {

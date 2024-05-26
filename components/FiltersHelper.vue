@@ -61,6 +61,7 @@ const runQuery = async () => {
   position: relative;
   display: inline-block;
   background-image: url('@/assets/icons/artificial-intelligence-ai-chip-icon.svg');
+  filter: invert(var(--invert-value));
   background-repeat: no-repeat;
   width: 15px;
   min-width: 15px;

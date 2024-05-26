@@ -36,7 +36,7 @@ input {
   font-family: Roboto, Helvetica, Arial, sans-serif;
   font-size: 14px;
   font-weight: 500;
-  background: white;
+  background: var(--background-color);
   border: none;
   margin: 0 auto;
   height: 25px;
@@ -63,7 +63,7 @@ input {
 }
 
 .login-error-meassage {
-  color: red;
+  color: var(--warning-color);
   font-style: italic;
   margin: 0;
 }
