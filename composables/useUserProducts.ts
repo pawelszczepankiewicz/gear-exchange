@@ -3,7 +3,7 @@ import { collection, query, where, orderBy, getDocs } from 'firebase/firestore';
 const documents = ref([]);
 const lastFetched = ref(null);
 
-export default async function useProductsCollection(
+export default async function useUserProducts(
   collectionName: string,
   userId: string,
   sorting = 'createdAt',

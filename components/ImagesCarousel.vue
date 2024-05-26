@@ -24,98 +24,101 @@
   </div>
 </template>
 
-<script>
-export default {
-  props: {
-    imagesUrls: {
-      type: Array,
-    },
-    product: {
-      type: Object,
-      required: true,
-    },
+<script setup lang="ts">
+const props = defineProps({
+  imagesUrls: {
+    type: Array,
   },
-  data() {
-    return {
-      innerStyles: {},
-      step: '',
-      transitioning: false,
-      showImageModal: false,
-      modalImageUrl: '',
-    };
+  product: {
+    type: Object,
+    required: true,
   },
-  mounted() {
-    this.setStep();
-    this.resetTranslate();
-  },
-  methods: {
-    openImageModal(url) {
-      this.modalImageUrl = url;
-      this.showImageModal = true;
-    },
-    setStep() {
-      //workaround
-      setTimeout(() => {
-        const innerWidth = this.$refs.inner.scrollWidth;
-        const totalCards = this.imagesUrls.length;
-        this.step = `${innerWidth / totalCards}px`;
-      }, 1000);
-    },
-    next() {
-      if (this.transitioning) return;
+});
 
-      this.transitioning = true;
+let innerStyles = ref({});
+let step = ref('');
+let transitioning = ref(false);
+let showImageModal = ref(false);
+let modalImageUrl = ref('');
+let inner = ref();
 
-      this.moveLeft();
-
-      this.afterTransition(() => {
-        const card = this.imagesUrls.shift();
-        this.imagesUrls.push(card);
-        this.resetTranslate();
-        this.transitioning = false;
-      });
-    },
-    prev() {
-      if (this.transitioning) return;
-
-      this.transitioning = true;
-
-      this.moveRight();
-
-      this.afterTransition(() => {
-        const card = this.imagesUrls.pop();
-        this.imagesUrls.unshift(card);
-        this.resetTranslate();
-        this.transitioning = false;
-      });
-    },
-    moveLeft() {
-      this.innerStyles = {
-        transform: `translateX(-${this.step})
-                    translateX(-${this.step})`,
-      };
-    },
-    moveRight() {
-      this.innerStyles = {
-        transform: `translateX(${this.step})
-                    translateX(-${this.step})`,
-      };
-    },
-    afterTransition(callback) {
-      const listener = () => {
-        callback();
-        this.$refs.inner.removeEventListener('transitionend', listener);
-      };
-      this.$refs.inner.addEventListener('transitionend', listener);
-    },
-    resetTranslate() {
-      this.innerStyles = {
-        transition: 'none',
-        transform: `translateX(-${this.step})`,
-      };
-    },
-  },
+const openImageModal = (url) => {
+  modalImageUrl.value = url;
+  showImageModal.value = true;
 };
+
+const setStep = async () => {
+  const innerWidth = inner.value.scrollWidth;
+  const totalCards = props.imagesUrls.length;
+  step.value = `${innerWidth / totalCards}px`;
+};
+
+const next = () => {
+  if (transitioning.value) return;
+
+  transitioning.value = true;
+
+  moveLeft();
+
+  afterTransition(() => {
+    const card = props.imagesUrls.shift();
+    props.imagesUrls.push(card);
+    resetTranslate();
+    transitioning.value = false;
+  });
+};
+
+const prev = () => {
+  if (transitioning.value) return;
+
+  transitioning.value = true;
+
+  moveRight();
+
+  afterTransition(() => {
+    const card = props.imagesUrls.pop();
+    props.imagesUrls.unshift(card);
+    resetTranslate();
+    transitioning.value = false;
+  });
+};
+
+const moveLeft = () => {
+  innerStyles.value = {
+    transform: `translateX(-${step.value})
+                    translateX(-${step.value})`,
+  };
+};
+
+const moveRight = () => {
+  innerStyles.value = {
+    transform: `translateX(${step.value})
+                    translateX(-${step.value})`,
+  };
+};
+
+const afterTransition = (callback) => {
+  const listener = () => {
+    callback();
+    inner.value.removeEventListener('transitionend', listener);
+  };
+  inner.value.addEventListener('transitionend', listener);
+};
+
+const resetTranslate = () => {
+  innerStyles.value = {
+    transition: 'none',
+    transform: `translateX(-${step.value})`,
+  };
+};
+
+onMounted(() => {
+  setStep();
+  innerStyles.value = {
+    transition: 'none',
+    transform: `translateX(0)`,
+  };
+});
 </script>
 
 <style lang="scss" scoped>
@@ -183,5 +186,6 @@ export default {
 
 .image-in-modal {
   width: 100%;
+  border-radius: 50px;
 }
 </style>

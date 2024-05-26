@@ -15,6 +15,7 @@
       v-else-if="product.images.length > 1"
       :images-urls="product.images"
       :product="product"
+      :key="product.id"
     />
     <NuxtLink v-else :to="localePath(`/details/${product.id}`)">
       <img
@@ -70,5 +71,6 @@ const showSingleImageModal = ref(false);
 
 .product-image-modal {
   width: 100%;
+  border-radius: 50px;
 }
 </style>
