@@ -105,6 +105,13 @@ export default defineI18nConfig(() => ({
       inputEmail: 'Wpisz email...',
       darkMode: 'Tryb ciemny',
       delete: 'Usuń',
+      findLuthier: 'Znajdź lutnika',
+      luthiersCta:
+        'Jesteś lutnikiem? Napisz do nas jeśli chcesz mieć tutaj swoje ogłoszenie!',
+      paymentMethods: 'Metody płatności: ',
+      handoverMethod: 'Sposób przekazania instrumentu: ',
+      selfMadeInstruments: 'Sprzedaż instrumentów własnych:',
+      openHours: 'Godziny otwarcia: ',
     },
     en: {
       headerSubttitle: '> Used Guitars',
@@ -210,6 +217,13 @@ export default defineI18nConfig(() => ({
       inputEmail: 'Input email...',
       darkMode: 'Dark mode',
       delete: 'Delete',
+      findLuthier: 'Find luthier',
+      luthiersCta:
+        'Are you a luthier? Contact us if you want to have your offer here!',
+      paymentMethods: 'Payment methods: ',
+      handoverMethod: 'Instrument handover method: ',
+      selfMadeInstruments: 'Sale of self-made instruments:',
+      openHours: 'Opening hours: ',
     },
   },
 }));

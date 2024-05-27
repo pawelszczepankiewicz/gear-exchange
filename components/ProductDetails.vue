@@ -123,6 +123,7 @@ const initializeNewChat = (product) => {
   font-size: 20px;
   color: var(--dark-blue);
   margin-top: 5px;
+  filter: invert(var(--invert-value));
 }
 
 .product-title {
