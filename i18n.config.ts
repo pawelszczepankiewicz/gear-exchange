@@ -104,6 +104,7 @@ export default defineI18nConfig(() => ({
       sellerOtherOffers: 'Oferty użytkownika',
       inputEmail: 'Wpisz email...',
       darkMode: 'Tryb ciemny',
+      delete: 'Usuń',
     },
     en: {
       headerSubttitle: '> Used Guitars',
@@ -208,6 +209,7 @@ export default defineI18nConfig(() => ({
       sellerOtherOffers: 'User offers',
       inputEmail: 'Input email...',
       darkMode: 'Dark mode',
+      delete: 'Delete',
     },
   },
 }));

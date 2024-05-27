@@ -30,7 +30,7 @@
       <p class="edit-product" @click="showEditModal = true"></p>
       <BasicModal
         v-if="showEditModal"
-        modal-title="Edytuj"
+        :modal-title="$t('edit')"
         :show-buttons="false"
         @cancel="closeEditModal"
       >
@@ -48,7 +48,7 @@
       <p class="delete-product" @click="confirmDelete"></p>
       <BasicModal
         v-if="showDeleteModal"
-        modal-title="Usuń"
+        :modal-title="$t('delete')"
         @confirm="deleteProduct(product)"
         @cancel="closeDeleteModal"
       >

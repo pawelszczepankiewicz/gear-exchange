@@ -20,3 +20,27 @@ interface User {
   uid: string;
   email: string;
 }
+
+interface GuitarOffer {
+  archived: boolean;
+  archivedDate: number;
+  createdAt: number;
+  description: string;
+  filters: Object[];
+  images: Object[];
+  location: {
+    address: Object[];
+    lat: number;
+    lng: number;
+  };
+  name: string;
+  owner: {
+    name: string;
+    number: number;
+  };
+  price: {
+    amount: number;
+    currency: string;
+  };
+  userId: string;
+}

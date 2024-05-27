@@ -17,6 +17,12 @@ const { user } = useUser();
 const documents = ref(null);
 const { $firestore } = useNuxtApp();
 
+const getThreeMonthsAgo = () => {
+  const now = new Date();
+  now.setMonth(now.getMonth() - 3);
+  return now.getTime();
+};
+
 try {
   const q = query(
     collection($firestore, 'guitars'),
@@ -26,7 +32,7 @@ try {
   const unsub = onSnapshot(
     q,
     (querySnapshot) => {
-      let docs = [];
+      let docs: GuitarOffer[] = [];
       querySnapshot.docs.forEach((doc) => {
         docs.push({ ...doc.data(), id: doc.id });
       });
@@ -37,7 +43,11 @@ try {
         return 0;
       });
 
-      documents.value = docs;
+      const filteredDocs = docs.filter((doc) => {
+        return !doc.archivedDate || doc.archivedDate > getThreeMonthsAgo();
+      });
+
+      documents.value = filteredDocs;
     },
     (error) => {
       console.error('Error fetching documents: ', error);

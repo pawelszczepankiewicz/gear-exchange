@@ -87,9 +87,9 @@ const toggleAccountSidebar = () => {
   &-filters {
     @include button-primary;
     display: flex;
-    flex-grow: 1;
+    flex: 1 1 0px;
     align-items: center;
-    padding: 10px 15px;
+    padding: 10px 5px;
 
     &-icon {
       background-image: url('@/assets/icons/control-panel-icon.svg');
@@ -107,10 +107,9 @@ const toggleAccountSidebar = () => {
   &-add {
     @include button-primary;
     display: flex;
-
-    flex-grow: 1;
+    flex: 1 1 0px;
     align-items: center;
-    padding: 10px 15px;
+    padding: 10px 5px;
 
     &-icon {
       background-image: url('@/assets/icons/plus-round-line-icon.svg');
@@ -128,9 +127,9 @@ const toggleAccountSidebar = () => {
   &-account {
     @include button-primary;
     display: flex;
-    flex-grow: 1;
+    flex: 1 1 0px;
     align-items: center;
-    padding: 10px 15px;
+    padding: 10px 5px;
 
     &-icon {
       background-image: url('@/assets/icons/enrollment-icon.svg');
