@@ -3,7 +3,10 @@
     <NuxtLink :to="localePath(`/details/${product.id}`)">{{
       product.name.slice(0, 150)
     }}</NuxtLink>
-    <AddToFav v-if="showFav" :product="product" />
+    <AddToFav
+      v-if="showFav && user && user.uid != product.userId"
+      :product="product"
+    />
     <!-- <div class="product-go-details">
           <NuxtLink :to="localePath(`/details/${product.id}`)">Otwórz</NuxtLink>
         </div> -->
@@ -24,6 +27,8 @@ const props = defineProps({
     default: true,
   },
 });
+
+const { user } = useUser();
 </script>
 
 <style lang="scss" scoped>
