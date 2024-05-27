@@ -1,7 +1,7 @@
 <template>
   <div class="account-more-actions-wrapper">
     <p class="theme-text">
-      Zmień motyw
+      {{ $t('darkMode') }}
       <ThemeToggle class="theme-text-toggle" />
     </p>
     <p class="delete-button" @click="showDeleteAccountModal = true">

@@ -103,6 +103,7 @@ export default defineI18nConfig(() => ({
       pageNotFound: 'Strony nie znaleziono, błędny URL?',
       sellerOtherOffers: 'Oferty użytkownika',
       inputEmail: 'Wpisz email...',
+      darkMode: 'Tryb ciemny',
     },
     en: {
       headerSubttitle: '> Used Guitars',
@@ -206,6 +207,7 @@ export default defineI18nConfig(() => ({
       pageNotFound: 'Page not found, wrong URL?',
       sellerOtherOffers: 'User offers',
       inputEmail: 'Input email...',
+      darkMode: 'Dark mode',
     },
   },
 }));

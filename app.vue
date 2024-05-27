@@ -12,6 +12,7 @@
       <MenuButtons />
       <ChatBox v-if="user && currentUserChatProduct?.userId && isChatboxOpen" />
       <ChatUnreadIcon v-if="user" />
+      <ToastMessage />
     </main>
     <footer class="footer-main-wrapper">
       <Footer />
