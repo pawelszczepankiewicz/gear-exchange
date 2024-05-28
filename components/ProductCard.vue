@@ -161,7 +161,7 @@ const initializeNewChat = (product) => {
 }
 
 .selected {
-  background-color: var(--light-color);
+  background-color: var(--filter-background);
 }
 
 .product-filters-items {

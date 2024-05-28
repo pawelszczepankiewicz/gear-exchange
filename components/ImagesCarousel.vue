@@ -2,11 +2,11 @@
   <div class="carousel">
     <NuxtLink :to="localePath(`/details/${product.id}`)">
       <div class="inner" ref="inner" :style="innerStyles">
-        <div class="card" v-for="image in imagesUrls" :key="image.url">
+        <div class="card" v-for="(image, index) in imagesUrls" :key="image.url">
           <img
             class="product-image-carousel"
             :src="image.url"
-            @click="openImageModal(image.url)"
+            @click="openImageModal(index)"
             loading="lazy"
           />
         </div>
@@ -19,7 +19,14 @@
       :show-buttons="false"
       @cancel="showImageModal = false"
     >
-      <img class="image-in-modal" :src="modalImageUrl" loading="lazy" />
+      <img
+        ref="modalImageRef"
+        class="image-in-modal"
+        :src="modalImage.url"
+        loading="lazy"
+        @click="nextImage"
+      />
+      <p class="click-next-text">{{ $t('clickForNext') }}</p>
     </BasicModal>
   </div>
 </template>
@@ -39,12 +46,26 @@ let innerStyles = ref({});
 let step = ref('');
 let transitioning = ref(false);
 let showImageModal = ref(false);
-let modalImageUrl = ref('');
+let modalImage = ref();
 let inner = ref();
+const modalImageRef = ref();
 
-const openImageModal = (url) => {
-  modalImageUrl.value = url;
+const currentIndex = ref(0);
+
+const openImageModal = (index) => {
+  currentIndex.value = index;
+  modalImage.value = props.imagesUrls[currentIndex.value];
   showImageModal.value = true;
+};
+
+const nextImage = () => {
+  if (currentIndex.value < props.imagesUrls?.length - 1) {
+    currentIndex.value++;
+  } else {
+    currentIndex.value = 0;
+  }
+
+  modalImage.value = props.imagesUrls[currentIndex.value];
 };
 
 const setStep = async () => {
@@ -187,5 +208,11 @@ onMounted(() => {
 .image-in-modal {
   width: 100%;
   border-radius: 50px;
+}
+
+.click-next-text {
+  position: absolute;
+  bottom: 20px;
+  text-shadow: 1px 1px 4px #000000;
 }
 </style>

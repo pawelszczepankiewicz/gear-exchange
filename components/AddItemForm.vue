@@ -202,7 +202,7 @@ const submitForm = async () => {
       images: imageUrls,
       owner: {
         name: ownersName.value,
-        number: ownersNumber.value,
+        number: ownersNumber?.value || null,
       },
       archived: false,
     });
@@ -211,7 +211,7 @@ const submitForm = async () => {
     addItemModalVisible.value = false;
     window.location.reload();
   } catch (error) {
-    console.error('Error adding document to Firestore');
+    console.error('Error adding document to Firestore', error);
   }
 };
 </script>

@@ -164,6 +164,29 @@ const emojis = [
   '🙅',
   '🙆',
   '💁',
+  '🎵',
+  '🎶',
+  '🎼',
+  '🎤',
+  '🎧',
+  '🎷',
+  '🎸',
+  '🎹',
+  '🎺',
+  '🎻',
+  '🥁',
+  '🎙️',
+  '📻',
+  '📯',
+  '🔔',
+  '🔕',
+  '🎚️',
+  '🎛️',
+  '🔈',
+  '🔉',
+  '🔊',
+  '📢',
+  '📣',
 ];
 </script>
 
@@ -173,8 +196,11 @@ const emojis = [
   padding: 5px;
   border-radius: 10px;
   text-align: center;
+  max-height: 310px;
+  overflow: auto;
 }
 .emoji {
   padding: 5px;
+  font-size: 20px;
 }
 </style>

@@ -14,6 +14,7 @@
 <script setup lang="ts">
 import { collection, addDoc } from 'firebase/firestore';
 const { user } = useUser();
+const { t } = useI18n();
 
 const suggestionText = ref('');
 const emit = defineEmits(['close']);
@@ -28,6 +29,8 @@ const submitSuggestion = async () => {
       user: user.value.uid,
     });
     emit('close');
+    const toastMessages = useState('toastMessages');
+    toastMessages.value.push(`${t('sent')}`);
   } catch (error) {
     console.error('Error sending suggestion');
   }

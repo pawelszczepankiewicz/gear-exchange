@@ -10,7 +10,10 @@
         <div class="product-price">
           {{ product.price.amount + getCurrency(product.price.currency) }}
         </div>
-        <AddToFav :product="product" />
+        <AddToFav
+          v-if="user && user.uid != product.userId"
+          :product="product"
+        />
       </div>
       <div class="product-specs">
         <p class="product-specs-description">

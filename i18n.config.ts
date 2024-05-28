@@ -112,6 +112,8 @@ export default defineI18nConfig(() => ({
       handoverMethod: 'Sposób przekazania instrumentu: ',
       selfMadeInstruments: 'Sprzedaż instrumentów własnych:',
       openHours: 'Godziny otwarcia: ',
+      sent: 'Wysłano!',
+      clickForNext: 'Kliknij aby zobaczyć następne',
     },
     en: {
       headerSubttitle: '> Used Guitars',
@@ -224,6 +226,8 @@ export default defineI18nConfig(() => ({
       handoverMethod: 'Instrument handover method: ',
       selfMadeInstruments: 'Sale of self-made instruments:',
       openHours: 'Opening hours: ',
+      sent: 'Wysłano!',
+      clickForNext: 'Click to show next',
     },
   },
 }));

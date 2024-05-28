@@ -1,15 +1,30 @@
 <template>
   <div class="add-images-wrapper">
-    <img
+    <div
+      class="added-images-wrapper"
       v-for="(image, index) in images"
-      class="added-image"
       :key="index"
-      :src="image.url"
-      width="100"
-      height="100"
-      alt="Uploaded Image"
-      @click="setAsMainImage(index)"
-    />
+    >
+      <img
+        class="added-image"
+        :key="index"
+        :src="image.url"
+        width="100"
+        height="100"
+        alt="Uploaded Image"
+        @click="setAsMainImage(index)"
+      />
+      <button
+        class="remove-button"
+        type="button"
+        @click="removeImage(index)"
+      ></button>
+      <!-- <button
+        class="rotation-button"
+        type="button"
+        @click="rotateImage(image, index)"
+      ></button> -->
+    </div>
     <label class="custom-label" for="file-upload"></label>
     <input
       id="file-upload"
@@ -36,11 +51,9 @@ const props = defineProps({
   },
 });
 
-// Get a reference to the storage service
 const storage = getStorage();
 const { user } = useUser();
 
-// Reactive variable to store uploaded images
 const images = ref([]);
 
 const emits = defineEmits(['images-uploaded']);
@@ -56,7 +69,15 @@ onMounted(() => {
   }
 });
 
-// Function to handle file upload
+const rotateImage = async (image, index) => {
+  emits('images-uploaded', images.value);
+};
+
+const removeImage = (index) => {
+  images.value.splice(index, 1);
+  emits('images-uploaded', images.value);
+};
+
 const handleFileUpload = async (event: Event) => {
   if (!user.value) return;
 
@@ -75,6 +96,10 @@ const handleFileUpload = async (event: Event) => {
   const fileList = updatedFiles;
   if (!fileList || fileList.length === 0) return;
 
+  uploadFilesToDatabase(fileList);
+};
+
+const uploadFilesToDatabase = async (fileList) => {
   let completedUploads = 0;
 
   for (let i = 0; i < fileList.length; i++) {
@@ -149,10 +174,15 @@ const setAsMainImage = (index: number) => {
   gap: 10px;
 }
 
+.added-images-wrapper {
+  position: relative;
+}
+
 .added-image {
   border-radius: 10px;
   object-fit: cover;
   position: relative;
+  transition: transform 0.2s;
 
   &:hover {
     transform: scale(105%);
@@ -179,5 +209,35 @@ const setAsMainImage = (index: number) => {
 
 .add-image-button {
   display: none;
+}
+
+.remove-button {
+  background-image: url('@/assets/icons/close-line-icon.svg');
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  bottom: 5px;
+  left: 3px;
+  background-color: transparent;
+  border: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 90%;
+  cursor: pointer;
+}
+
+.rotation-button {
+  background-image: url('@/assets/icons/reload-icon.svg');
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  bottom: 5px;
+  right: 3px;
+  background-color: transparent;
+  border: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 90%;
+  cursor: pointer;
 }
 </style>
