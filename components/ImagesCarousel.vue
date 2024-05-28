@@ -26,7 +26,7 @@
         loading="lazy"
         @click="nextImage"
       />
-      <p class="click-next-text">{{ $t('clickForNext') }}</p>
+      <p @click="nextImage" class="click-next-text">{{ $t('clickForNext') }}</p>
     </BasicModal>
   </div>
 </template>

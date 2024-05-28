@@ -2,6 +2,38 @@
   <div class="add-images-wrapper">
     <div
       class="added-images-wrapper"
+      v-for="(image, index) in tempImages"
+      :key="index"
+    >
+      <img
+        class="added-image"
+        :key="index"
+        :src="image.url"
+        width="100"
+        height="100"
+        alt="Uploaded Image"
+      />
+      <button
+        class="remove-button"
+        type="button"
+        @click="removeTempImage(image)"
+      ></button>
+      <button
+        class="rotation-button"
+        type="button"
+        @click="rotateImage(image)"
+      ></button>
+    </div>
+    <label class="custom-label" for="file-upload"></label>
+    <input
+      id="file-upload"
+      class="add-image-button"
+      type="file"
+      @change="handleFileUpload"
+      multiple
+    />
+    <div
+      class="added-images-wrapper"
       v-for="(image, index) in images"
       :key="index"
     >
@@ -19,20 +51,12 @@
         type="button"
         @click="removeImage(index)"
       ></button>
-      <!-- <button
-        class="rotation-button"
-        type="button"
-        @click="(event) => rotateImage(image, index, event)"
-      ></button> -->
     </div>
-    <label class="custom-label" for="file-upload"></label>
-    <input
-      id="file-upload"
-      class="add-image-button"
-      type="file"
-      @change="handleFileUpload"
-      multiple
-    />
+    <button
+      class="upload-button"
+      type="button"
+      @click="uploadImagesToDb"
+    ></button>
   </div>
 </template>
 
@@ -55,7 +79,9 @@ const storage = getStorage();
 const { user } = useUser();
 
 const images = ref([]);
-const mainFailsList = ref();
+const tempImages = ref([]);
+const mainFailsList = ref([]);
+const tempFailsList = ref([]);
 
 const emits = defineEmits(['images-uploaded']);
 
@@ -70,13 +96,69 @@ onMounted(() => {
   }
 });
 
-const rotateImage = async (image, index, event) => {
-  // console.log(mainFailsList.value);
+const rotateImage = async (image) => {
+  const refrenceFile = tempFailsList.value.find(
+    (file) => file.name == image.newName
+  );
+
+  const blob = await rotateImageFile(refrenceFile);
+
+  const temImgIndex = tempImages.value
+    .map((img) => img.name)
+    .indexOf(image.name);
+
+  tempImages.value[temImgIndex] = {
+    url: URL.createObjectURL(blob),
+    name: image.name,
+    newName: image.newName,
+  };
+
+  const temFileIndex = tempFailsList.value
+    .map((file) => file.name)
+    .indexOf(image.newName);
+
+  tempFailsList.value[temFileIndex] = new File([blob], image.newName, {
+    type: refrenceFile.type,
+  });
 };
 
-const removeImage = (index) => {
-  images.value.splice(index, 1);
-  emits('images-uploaded', images.value);
+const removeTempImage = (image) => {
+  tempImages.value = tempImages.value.filter(
+    (img) => img.newName != image.newName
+  );
+
+  tempFailsList.value = tempFailsList.value.filter(
+    (img) => img.name != image.newName
+  );
+};
+
+const rotateImageFile = async (file: File) => {
+  const img = document.createElement('img');
+  img.src = URL.createObjectURL(file);
+
+  await new Promise((resolve) => {
+    img.onload = resolve;
+  });
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = img.height; // Swap width and height to rotate 90 degrees
+  canvas.height = img.width;
+
+  // Rotate the image 90 degrees
+  ctx?.rotate(Math.PI / 2);
+  ctx?.translate(0, -canvas.width); // Adjusting position to avoid cropping
+  ctx?.drawImage(img, 0, 0);
+
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, file.type)
+  );
+
+  if (!blob) {
+    throw new Error('Blob conversion failed');
+  }
+
+  return blob;
 };
 
 const handleFileUpload = async (event: Event) => {
@@ -85,18 +167,46 @@ const handleFileUpload = async (event: Event) => {
   const files = (event.target as HTMLInputElement).files;
   if (!files) return;
 
-  const updatedFiles: File[] = [];
+  const updatedFiles: File[] = await Promise.all(
+    Array.from(files).map(async (file) => {
+      const newName = `${Date.now()}_${file.name}`;
 
-  for (let i = 0; i < files.length; i++) {
-    const file = files[i];
-    const newName = `${Date.now()}_${file.name}`;
-    const updatedFile = new File([file], newName, { type: file.type });
-    updatedFiles.push(updatedFile);
+      tempImages.value.push({
+        name: file.name,
+        newName: newName,
+        url: URL.createObjectURL(file),
+      });
+
+      return new File([file], newName, { type: file.type });
+    })
+  );
+
+  tempFailsList.value = updatedFiles;
+};
+
+const removeImage = (index) => {
+  images.value.splice(index, 1);
+  emits('images-uploaded', images.value);
+};
+
+const setAsMainImage = (index: number) => {
+  if (index !== 0) {
+    // Swap the clicked image with the first image
+    const clickedImage = images.value[index];
+    images.value.splice(index, 1);
+    images.value.unshift(clickedImage);
+
+    // Emit the 'images-uploaded' event with the updated images array
+    emits('images-uploaded', images.value);
   }
+};
 
-  mainFailsList.value = updatedFiles;
+const uploadImagesToDb = () => {
+  mainFailsList.value.push(...tempFailsList.value);
+  tempFailsList.value = [];
+  tempImages.value = [];
+
   if (!mainFailsList.value || mainFailsList.value.length === 0) return;
-
   uploadFilesToDatabase(mainFailsList.value);
 };
 
@@ -154,18 +264,6 @@ const uploadFilesToDatabase = async (fileList) => {
     );
   }
 };
-
-const setAsMainImage = (index: number) => {
-  if (index !== 0) {
-    // Swap the clicked image with the first image
-    const clickedImage = images.value[index];
-    images.value.splice(index, 1);
-    images.value.unshift(clickedImage);
-
-    // Emit the 'images-uploaded' event with the updated images array
-    emits('images-uploaded', images.value);
-  }
-};
 </script>
 
 <style lang="scss" scoped>
@@ -187,6 +285,25 @@ const setAsMainImage = (index: number) => {
 
   &:hover {
     transform: scale(105%);
+  }
+}
+
+.upload-button {
+  width: 100px;
+  min-width: 100px;
+  height: 100px;
+  border: 1px solid var(--medium-grey);
+  border-radius: 10px;
+  cursor: pointer;
+  background-image: url('@/assets/icons/cloud-data-upload-icon.svg');
+  filter: invert(var(--invert-value));
+  background-size: 30%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: transparent;
+
+  &:hover {
+    background-color: var(--light-grey-color);
   }
 }
 

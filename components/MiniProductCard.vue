@@ -106,6 +106,7 @@ const editProduct = async (newProductData) => {
   try {
     await updateDoc(colRef, newProductData);
     closeEditModal();
+    window.location.reload();
   } catch (error) {
     console.error('Cannot delete.');
   }

@@ -78,7 +78,7 @@
         <FiltersHelper
           :filter="filter"
           :guitar-model="guitarModel"
-          @ai-filters="(data) => setAiFilter(data)"
+          @ai-filters="(data) => setAiFilter(data, filter)"
         />
       </label>
       <select
@@ -144,8 +144,12 @@ watch(itemFiltersData.value, () => {
   }));
 });
 
-const setAiFilter = (data) => {
-  itemFiltersData.value[data.name] = data.selected;
+const setAiFilter = (data, filter) => {
+  if (!!filter.options.find((option) => option.name == data.selected)) {
+    itemFiltersData.value[data.name] = data.selected;
+  } else {
+    itemFiltersData.value[data.name] = filter.options[0].name;
+  }
 };
 
 function setMissingFiltersToOther(possibleFilters, userSelectedFilters) {
