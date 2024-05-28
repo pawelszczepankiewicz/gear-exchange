@@ -16,6 +16,11 @@
           ><span class="footer-link">{{ $t('cookiesPolicy') }}</span></NuxtLink
         >
       </li>
+      <li class="footer-link">
+        <NuxtLink :to="localePath('/luthiers')"
+          ><span class="footer-link">{{ $t('findLuthier') }}</span></NuxtLink
+        >
+      </li>
       <!-- <li class="footer-link">
         <NuxtLink :to="localePath('/help')"><span class="footer-link">{{ $t('help') }}</span></NuxtLink>
       </li> -->

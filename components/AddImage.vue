@@ -22,7 +22,7 @@
       <!-- <button
         class="rotation-button"
         type="button"
-        @click="rotateImage(image, index)"
+        @click="(event) => rotateImage(image, index, event)"
       ></button> -->
     </div>
     <label class="custom-label" for="file-upload"></label>
@@ -55,6 +55,7 @@ const storage = getStorage();
 const { user } = useUser();
 
 const images = ref([]);
+const mainFailsList = ref();
 
 const emits = defineEmits(['images-uploaded']);
 
@@ -69,8 +70,8 @@ onMounted(() => {
   }
 });
 
-const rotateImage = async (image, index) => {
-  emits('images-uploaded', images.value);
+const rotateImage = async (image, index, event) => {
+  // console.log(mainFailsList.value);
 };
 
 const removeImage = (index) => {
@@ -93,10 +94,10 @@ const handleFileUpload = async (event: Event) => {
     updatedFiles.push(updatedFile);
   }
 
-  const fileList = updatedFiles;
-  if (!fileList || fileList.length === 0) return;
+  mainFailsList.value = updatedFiles;
+  if (!mainFailsList.value || mainFailsList.value.length === 0) return;
 
-  uploadFilesToDatabase(fileList);
+  uploadFilesToDatabase(mainFailsList.value);
 };
 
 const uploadFilesToDatabase = async (fileList) => {

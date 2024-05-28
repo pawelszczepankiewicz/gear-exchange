@@ -47,6 +47,7 @@
         v-model="itemDescription"
         name="product-description"
         maxlength="1000"
+        rows="5"
       ></textarea>
     </div>
     <!-- <div class="location-input">
