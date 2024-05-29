@@ -114,6 +114,7 @@ export default defineI18nConfig(() => ({
       openHours: 'Godziny otwarcia: ',
       sent: 'Wysłano!',
       clickForNext: 'Kliknij aby zobaczyć następne',
+      existingImages: 'Dodane zdjęcia',
     },
     en: {
       headerSubttitle: '> Used Guitars',
@@ -228,6 +229,7 @@ export default defineI18nConfig(() => ({
       openHours: 'Opening hours: ',
       sent: 'Wysłano!',
       clickForNext: 'Click to show next',
+      existingImages: 'Added images',
     },
   },
 }));

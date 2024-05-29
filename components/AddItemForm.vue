@@ -61,7 +61,7 @@
     <p class="required-text">* {{ $t('required') }}</p>
     <div class="images-add-section">
       <h5>{{ $t('offerAddImages') }}</h5>
-      <AddImage class="add-image" @images-uploaded="setImages" />
+      <AddImage class="add-image" @images-uploaded="setImagesFiles" />
     </div>
     <InfoText>{{ $t('offerFiltersInfo') }}</InfoText>
     <input
@@ -111,8 +111,8 @@ const ownersName = ref();
 const ownersNumber = ref();
 const transFilter = ref([]);
 const isLocationCorrect = ref(true);
-const images = ref([]);
 const guitarModel = ref('');
+const tempFailsList = ref('');
 
 const placeChanged = (place) => {
   if (place?.address_components) {
@@ -129,12 +129,8 @@ const placeChanged = (place) => {
   };
 };
 
-const setImages = (uploadedImages) => {
-  const mappedImages = uploadedImages.map((image, index) => {
-    return { ...image, order: index };
-  });
-
-  images.value = mappedImages;
+const setImagesFiles = (files) => {
+  tempFailsList.value = files;
 };
 
 watch(itemFiltersData.value, () => {
@@ -170,6 +166,11 @@ function setMissingFiltersToOther(possibleFilters, userSelectedFilters) {
   });
 }
 
+const uploadImagesToFb = async () => {
+  if (!tempFailsList.value || tempFailsList.value.length === 0) return;
+  return await uploadFilesToDatabase(tempFailsList.value);
+};
+
 const submitForm = async () => {
   if (!user) return;
 
@@ -183,11 +184,12 @@ const submitForm = async () => {
   const { $firestore } = useNuxtApp();
   const colRef = collection($firestore, 'guitars');
 
-  const imageUrls = images.value.map((image) => {
+  const newImages = await uploadImagesToFb();
+
+  const imageUrls = newImages.map((image, index) => {
     return {
       url: image.url,
       path: `images/${user.value.uid}/${image.name}`,
-      order: image.order,
     };
   });
 

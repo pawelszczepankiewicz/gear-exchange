@@ -1,4 +1,4 @@
-export default function optimizeImageSize(file, maxWidth, maxHeight) {
+export default function optimizeImageSize(file, maxWidth, maxHeight): Blob {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {

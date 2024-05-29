@@ -59,10 +59,11 @@
     </div> -->
     <div class="images-add-section">
       <h5>{{ $t('offerAddImages') }}</h5>
-      <AddImage
+      <AddImage class="add-image" @images-uploaded="setImagesFiles" />
+      <ExistingImage
         class="add-image"
-        @images-uploaded="setImages"
-        :product="product"
+        :existing-images="existingImages"
+        @imagesChanged="existingImagesChanged"
       />
     </div>
     <InfoText>{{ $t('offerFiltersInfo') }}</InfoText>
@@ -130,17 +131,23 @@ const itemDescription = ref(props.product.description);
 const price = ref(props.product.price.amount);
 const ownersName = ref(props.product.owner.name);
 const ownersNumber = ref(props.product.owner.number);
-const images = ref(props.product.images);
+const existingImages = ref(props.product.images);
+const tempFailsList = ref('');
 
-const setImages = (uploadedImages) => {
-  const mappedImages = uploadedImages.map((image, index) => {
-    return { ...image, order: index };
-  });
-
-  images.value = mappedImages;
+const setImagesFiles = (files) => {
+  tempFailsList.value = files;
 };
 
-const submitForm = () => {
+const existingImagesChanged = (images) => {
+  existingImages.value = images;
+};
+
+const uploadImagesToFb = async () => {
+  if (!tempFailsList.value || tempFailsList.value.length === 0) return;
+  return await uploadFilesToDatabase(tempFailsList.value);
+};
+
+const submitForm = async () => {
   if (!user) return;
 
   // if (!address.value?.address) {
@@ -150,13 +157,19 @@ const submitForm = () => {
   //   isLocationCorrect.value = true;
   // }
 
-  const imageUrls = images.value.map((image) => {
-    return {
-      url: image.url,
-      path: `images/${user.value.uid}/${image.name}`,
-      order: image.order,
-    };
-  });
+  const newImages = await uploadImagesToFb();
+
+  // Now it will raplece existing images
+  const imageUrls = newImages
+    ? newImages.map((image, index) => {
+        return {
+          url: image.url,
+          path: `images/${user.value.uid}/${image.name}`,
+        };
+      })
+    : [];
+
+  const combinedImages = [...existingImages.value, ...imageUrls];
 
   emit('editComplete', {
     filters: Object.keys(itemFiltersData.value).map((key) => ({
@@ -172,7 +185,7 @@ const submitForm = () => {
     userId: user.value.uid,
     // location: address.value,
     // createdAt: Date.now(),
-    images: imageUrls,
+    images: combinedImages,
     owner: {
       name: ownersName.value,
       number: ownersNumber.value,

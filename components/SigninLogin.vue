@@ -75,7 +75,7 @@ const showResetSection = () => {
 
 .active {
   font-weight: 600;
-  background-color: var(--light-color);
+  background-color: var(--filter-background);
   border-radius: 10px;
   color: var(--text-color);
 }

@@ -149,6 +149,10 @@ onMounted(() => {
   padding: 10px;
 }
 
+.account-more-actions {
+  margin-top: 5px;
+}
+
 .account-auth {
   margin: auto 0;
 }
