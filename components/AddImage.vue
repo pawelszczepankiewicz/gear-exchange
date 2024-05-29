@@ -121,9 +121,6 @@ const setAsMainImageTemp = (index: number) => {
 
 const emitImages = () => {
   emits('images-uploaded', tempFailsList.value);
-
-  console.log(tempImages.value);
-  console.log(tempFailsList.value);
 };
 </script>
 
