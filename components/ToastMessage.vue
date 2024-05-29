@@ -30,6 +30,7 @@ watch(toastMessages.value, (newValue) => {
   border: 1px solid var(--button-border);
   padding: 10px;
   border-radius: 10px;
+  z-index: 999;
 }
 
 .toast-message-enter-active,
