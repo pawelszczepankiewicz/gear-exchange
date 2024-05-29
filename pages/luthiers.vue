@@ -245,11 +245,20 @@ const filteredLuthiers = computed(() => {
     }
 
     display: flex;
+    flex-direction: column;
     border: 1px solid var(--button-border);
     border-radius: 10px;
     padding: 10px;
-    width: 100%;
+    width: 95%;
     max-width: 800px;
+
+    @include for-tablet() {
+      flex-direction: row;
+    }
+
+    @include for-desktop() {
+      flex-direction: row;
+    }
 
     &-img-contact {
       &-item {
@@ -258,7 +267,15 @@ const filteredLuthiers = computed(() => {
     }
 
     &-main-info {
-      padding: 0 10px;
+      padding: 20px 0 10px 0;
+
+      @include for-tablet() {
+        padding: 0 10px;
+      }
+
+      @include for-desktop() {
+        padding: 0 10px;
+      }
 
       &-name {
         margin: 0;
@@ -271,10 +288,20 @@ const filteredLuthiers = computed(() => {
     }
 
     &-image {
-      width: 200px;
-      height: 200px;
+      width: 100%;
+      height: 250px;
       object-fit: cover;
       border-radius: 10px;
+
+      @include for-tablet() {
+        width: 200px;
+        height: 200px;
+      }
+
+      @include for-desktop() {
+        width: 200px;
+        height: 200px;
+      }
     }
   }
 }

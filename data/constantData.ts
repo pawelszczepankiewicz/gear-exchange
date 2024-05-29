@@ -269,6 +269,7 @@ const materialTypes = [
 
 export const filtersConstantData = [
   {
+    parentCategory: 'root',
     label: {
       en: 'Guitar type',
       pl: 'Typ gitary',
