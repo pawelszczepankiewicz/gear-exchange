@@ -214,5 +214,6 @@ onMounted(() => {
   position: absolute;
   bottom: 20px;
   text-shadow: 1px 1px 4px #000000;
+  color: var(--light-color);
 }
 </style>

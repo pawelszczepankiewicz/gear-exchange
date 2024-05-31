@@ -15,22 +15,43 @@ let autocomplete;
 
 const emit = defineEmits(['placeChanged']);
 
-onMounted(() => {
-  setTimeout(() => {
-    if (!google) return;
-    autocomplete =
-      google &&
-      new google.maps.places.Autocomplete(streeRef.value, {
-        types: ['(cities)'],
-        componentRestrictions: { country: 'pl' },
-        fields: ['address_components', 'geometry'],
-      });
+const loadGoogleMapsApi = () => {
+  return new Promise((resolve, reject) => {
+    if (typeof google !== 'undefined') {
+      resolve(google);
+      return;
+    }
 
-    google &&
-      google.maps.event.addListener(autocomplete, 'place_changed', () => {
-        emit('placeChanged', autocomplete.getPlace());
-      });
-  }, 1000);
+    const checkGoogleMapsApi = () => {
+      if (typeof google !== 'undefined') {
+        resolve(google);
+      } else {
+        setTimeout(checkGoogleMapsApi, 100);
+      }
+    };
+    checkGoogleMapsApi();
+  });
+};
+
+const emitPlaceChanged = (place) => {
+  emit('placeChanged', place);
+};
+
+onMounted(async () => {
+  try {
+    await loadGoogleMapsApi();
+    autocomplete = new google.maps.places.Autocomplete(streeRef.value, {
+      types: ['(cities)'],
+      componentRestrictions: { country: 'pl' },
+      fields: ['address_components', 'geometry'],
+    });
+
+    google.maps.event.addListener(autocomplete, 'place_changed', () => {
+      emitPlaceChanged(autocomplete.getPlace());
+    });
+  } catch (error) {
+    console.error(error);
+  }
 });
 
 onUnmounted(() => {

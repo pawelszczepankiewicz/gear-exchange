@@ -7,7 +7,7 @@
 </template>
 
 <script setup lang="ts">
-import { guitarInfoData } from '~/data/infoData';
+import { filtersConstantData } from '~/data/constantData';
 
 const { locale } = useI18n();
 
@@ -18,7 +18,7 @@ const props = defineProps({
   },
 });
 
-const currentFilterDescription = guitarInfoData.find(
+const currentFilterDescription = filtersConstantData.find(
   (infoObject) => infoObject.name == props.filter.name
 );
 </script>

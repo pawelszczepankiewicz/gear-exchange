@@ -108,7 +108,7 @@ const { label } = props;
 }
 
 .panel-open {
-  max-height: 2000px;
+  max-height: 3000px;
   transition: max-height 0.3s ease-in-out;
 }
 
