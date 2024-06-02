@@ -4,10 +4,12 @@
 
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Muzovo | Gitary Używane',
-  ogTitle: 'Muzovo | Gitary Używane',
-  description: 'Platforma wymiany gitar używanych.',
-  ogDescription: 'Platforma wymiany gitar używanych.',
+  title: 'Muzovo | Kup, sprzedaj gitarę',
+  ogTitle: 'Muzovo | Kup, sprzedaj gitarę',
+  description:
+    'Najlepsze miejsce aby kupić lub sprzedać gitarę. Zaawansowane filtrowanie i wyszukiwanie pozwala znaleźć gitarę, która Cię interesuje.',
+  ogDescription:
+    'Najlepsze miejsce aby kupić lub sprzedać gitarę. Zaawansowane filtrowanie i wyszukiwanie pozwala znaleźć gitarę, która Cię interesuje.',
   ogImage: '/assets/new-logo.png',
   twitterCard: 'summary_large_image',
 });

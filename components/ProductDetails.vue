@@ -186,6 +186,7 @@ const initializeNewChat = (product) => {
   @include button-primary;
   padding: 15px;
   width: 100%;
+  flex: 1 1 0px;
 
   a {
     text-decoration: none;
@@ -195,11 +196,11 @@ const initializeNewChat = (product) => {
 
 .chat-button {
   @include button-primary;
-  width: 100px;
+  flex: 1 1 0px;
   height: 50px;
   padding: 15px;
   background-repeat: no-repeat;
-  background-size: 40%;
+  background-size: 40px;
   background-position: center;
   background-image: url('@/assets/icons/speech-bubble-icon.svg');
 }

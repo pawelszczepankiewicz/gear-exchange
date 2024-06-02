@@ -4,6 +4,22 @@
       {{ $t('darkMode') }}
       <ThemeToggle class="theme-text-toggle" />
     </p>
+    <p @click="showChangeNameModal = true" class="change-name-text">
+      {{ $t('chnageDisplayName') }}
+    </p>
+    <BasicModal
+      v-if="showChangeNameModal"
+      :modal-title="$t('chnageDisplayName')"
+      @confirm="submitUpdateName"
+      @cancel="showChangeNameModal = false"
+    >
+      <input
+        class="username-input"
+        type="text"
+        maxlength="100"
+        v-model="newUserName"
+      />
+    </BasicModal>
     <p class="delete-button" @click="showDeleteAccountModal = true">
       {{ $t('deleteAccount') }}
     </p>
@@ -39,12 +55,15 @@ import {
   getDocs,
   where,
 } from 'firebase/firestore';
-import { sendEmailVerification } from 'firebase/auth';
-
+import { sendEmailVerification, updateProfile } from 'firebase/auth';
+const { $auth } = useNuxtApp();
+const { t } = useI18n();
 const { user } = useUser();
 
 const showDeleteAccountModal = ref(false);
+const showChangeNameModal = ref(false);
 const showVerifyEmailLink = ref(true);
+const newUserName = ref('');
 
 const sendVerifyEmailLink = async () => {
   try {
@@ -53,6 +72,22 @@ const sendVerifyEmailLink = async () => {
   } catch (error) {
     console.error('Błąd weryfikacji');
   }
+};
+
+const submitUpdateName = () => {
+  updateProfile($auth.currentUser, {
+    displayName: 'Paweł Szczepankiewicz',
+  })
+    .then(() => {
+      const toastMessages = useState('toastMessages');
+      newUserName.value = '';
+      showChangeNameModal.value = false;
+      toastMessages.value.push(t('usernameChanged'));
+      window.location.reload();
+    })
+    .catch((error) => {
+      console.log('Error updating profile');
+    });
 };
 
 const deleteUser = async () => {
@@ -98,6 +133,18 @@ const deleteUser = async () => {
   &-toggle {
     margin-left: 5px;
   }
+}
+
+.change-name-text {
+  cursor: pointer;
+  margin: 0 0 0 10px;
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.username-input {
+  @include input-primary;
+  width: 80%;
 }
 
 .delete-button {

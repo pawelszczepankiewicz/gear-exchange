@@ -110,8 +110,10 @@
 useSeoMeta({
   title: 'Muzovo | Lutnicy',
   ogTitle: 'Muzovo | Lutnicy',
-  description: 'Platforma wymiany gitar używanych.',
-  ogDescription: 'Platforma wymiany gitar używanych.',
+  description:
+    'Znajdź lutnika w Twojej okolicy, który spełni Twoje oczekiwania.',
+  ogDescription:
+    'Znajdź lutnika w Twojej okolicy, który spełni Twoje oczekiwania.',
   ogImage: '/assets/new-logo.png',
   twitterCard: 'summary_large_image',
 });

@@ -3,6 +3,7 @@
     <div v-if="!loading" class="account-sidebar-items">
       <h2 class="account-title">{{ $t('myAccount') }}</h2>
       <p class="hide-icon" @click="hideAccountSidebar"></p>
+      <p class="user-name" v-if="user">{{ user.displayName }}</p>
       <p class="user-email" v-if="user">{{ user.email }}</p>
       <LocaleSelector class="sidebar-locale-selector" />
       <AddItemModal
@@ -53,7 +54,6 @@
 
 <script setup lang="ts" scoped>
 const { user, loading } = useUser();
-const { $firestore } = useNuxtApp();
 
 const accoutSidebarHidden = useState('accoutSidebarHidden', () => true);
 
@@ -135,6 +135,13 @@ onMounted(() => {
 
 .user-email {
   margin: 0 0 20px 0;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.user-name {
+  margin: 10px 0 0 0;
 }
 
 .account-hidden {

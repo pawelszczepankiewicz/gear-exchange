@@ -7,10 +7,12 @@
 
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Muzovo | Cookies',
-  ogTitle: 'Muzovo | Cookies',
-  description: 'Platforma wymiany gitar używanych.',
-  ogDescription: 'Platforma wymiany gitar używanych.',
+  title: 'Muzovo | Not Found',
+  ogTitle: 'Muzovo | Not Found',
+  description:
+    'Wygląda na to, że nie odnaleziono strony, której szukasz. Wróć na stronę główną.',
+  ogDescription:
+    'Wygląda na to, że nie odnaleziono strony, której szukasz. Wróć na stronę główną.',
   ogImage: '/assets/new-logo.png',
   twitterCard: 'summary_large_image',
 });

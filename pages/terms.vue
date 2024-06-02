@@ -596,8 +596,10 @@
 useSeoMeta({
   title: 'Muzovo | Terms',
   ogTitle: 'Muzovo | Terms',
-  description: 'Platforma wymiany gitar używanych.',
-  ogDescription: 'Platforma wymiany gitar używanych.',
+  description:
+    'Zapoznaj się z naszym regulaminem korzystania z serwisu, znanim zaczniesz z niego korzystać.',
+  ogDescription:
+    'Zapoznaj się z naszym regulaminem korzystania z serwisu, znanim zaczniesz z niego korzystać.',
   ogImage: '/assets/new-logo.png',
   twitterCard: 'summary_large_image',
 });

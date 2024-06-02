@@ -290,8 +290,10 @@
 useSeoMeta({
   title: 'Muzovo | Cookies',
   ogTitle: 'Muzovo | Cookies',
-  description: 'Platforma wymiany gitar używanych.',
-  ogDescription: 'Platforma wymiany gitar używanych.',
+  description:
+    'Zapoznaj się z naszą polityką Cookies, niezbędnych do poprawnego funkcjonowania strony.',
+  ogDescription:
+    'Zapoznaj się z naszą polityką Cookies, niezbędnych do poprawnego funkcjonowania strony.',
   ogImage: '/assets/new-logo.png',
   twitterCard: 'summary_large_image',
 });

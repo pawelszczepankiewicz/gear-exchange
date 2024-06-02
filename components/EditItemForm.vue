@@ -2,7 +2,7 @@
   <form class="filters-form" @submit.prevent="submitForm">
     <div class="owners-details">
       <div class="product-name">
-        <h5>{{ $t('offerTitle') }} *</h5>
+        <h4>{{ $t('offerTitle') }} *</h4>
         <input
           class="main-input"
           v-model="itemTitle"
@@ -12,7 +12,7 @@
         />
       </div>
       <div class="product-price-select">
-        <h5>{{ $t('offerPrice') }} *</h5>
+        <h4>{{ $t('offerPrice') }} *</h4>
         <input
           class="main-input"
           v-model="price"
@@ -24,11 +24,11 @@
         />
       </div>
       <div class="owners-name">
-        <h5>{{ $t('offerName') }} *</h5>
+        <h4>{{ $t('offerName') }} *</h4>
         <input class="main-input" v-model="ownersName" type="text" required />
       </div>
       <div class="owners-phone">
-        <h5>{{ $t('offerPhone') }}</h5>
+        <h4>{{ $t('offerPhone') }}</h4>
         <input
           class="main-input"
           v-model="ownersNumber"
@@ -40,7 +40,7 @@
     <p class="required-text">* {{ $t('required') }}</p>
     <div class="product-description-add">
       <label for="product-description">
-        <h5>{{ $t('offerDescription') }}</h5>
+        <h4>{{ $t('offerDescription') }}</h4>
       </label>
       <textarea
         class="description-input"
@@ -51,14 +51,14 @@
       ></textarea>
     </div>
     <!-- <div class="location-input">
-      <h5>Lokalizacja</h5>
+      <h4>Lokalizacja</h4>
       <LocationInput
         class="main-input location-input"
         @place-changed="placeChanged"
       />
     </div> -->
     <div class="images-add-section">
-      <h5>{{ $t('offerAddImages') }}</h5>
+      <h4>{{ $t('offerAddImages') }}</h4>
       <AddImage class="add-image" @images-uploaded="setImagesFiles" />
       <ExistingImage
         class="add-image"
@@ -66,6 +66,7 @@
         @imagesChanged="existingImagesChanged"
       />
     </div>
+    <h4>{{ $t('guitarParameters') }}</h4>
     <InfoText>{{ $t('offerFiltersInfo') }}</InfoText>
     <div class="filters-container" v-for="filter in filters" :key="filter.id">
       <label :for="filter.name">
@@ -82,7 +83,10 @@
         </option>
       </select>
     </div>
-    <button class="submit-button" type="submit">{{ $t('edit') }}</button>
+    <button v-if="!isFormSubmitting" class="submit-button" type="submit">
+      {{ $t('ready') }}
+    </button>
+    <LoadSpinner class="add-from-load-spinner" v-else />
   </form>
 </template>
 
@@ -94,10 +98,12 @@ const props = defineProps({
 });
 
 const { locale } = useI18n();
+const { user } = useUser();
 
 const emit = defineEmits(['editComplete', 'cancel']);
 
-const { user } = useUser();
+const isFormSubmitting = ref(false);
+
 const filters = useState<Filter[]>('filters');
 // const address = ref();
 // const isLocationCorrect = ref(true);
@@ -150,6 +156,8 @@ const uploadImagesToFb = async () => {
 const submitForm = async () => {
   if (!user) return;
 
+  isFormSubmitting.value = true;
+
   // if (!address.value?.address) {
   //   isLocationCorrect.value = false;
   //   return;
@@ -157,45 +165,51 @@ const submitForm = async () => {
   //   isLocationCorrect.value = true;
   // }
 
-  const newImages = await uploadImagesToFb();
+  try {
+    const newImages = await uploadImagesToFb();
 
-  // Now it will raplece existing images
-  const imageUrls = newImages
-    ? newImages.map((image, index) => {
-        return {
-          url: image.url,
-          path: `images/${user.value.uid}/${image.name}`,
-        };
-      })
-    : [];
+    // Now it will raplece existing images
+    const imageUrls = newImages
+      ? newImages.map((image, index) => {
+          return {
+            url: image.url,
+            path: `images/${user.value.uid}/${image.name}`,
+          };
+        })
+      : [];
 
-  const combinedImages = [...existingImages.value, ...imageUrls];
+    const combinedImages = [...existingImages.value, ...imageUrls];
 
-  emit('editComplete', {
-    filters: Object.keys(itemFiltersData.value).map((key) => ({
-      name: key,
-      selected: itemFiltersData.value[key],
-    })),
-    name: itemTitle.value.slice(0, 150),
-    description: itemDescription.value.slice(0, 1500) || '',
-    price: {
-      amount: price.value,
-      currency: 'PLN',
-    },
-    userId: user.value.uid,
-    // location: address.value,
-    // createdAt: Date.now(),
-    images: combinedImages,
-    owner: {
-      name: ownersName.value,
-      number: ownersNumber.value,
-    },
-  });
+    emit('editComplete', {
+      filters: Object.keys(itemFiltersData.value).map((key) => ({
+        name: key,
+        selected: itemFiltersData.value[key],
+      })),
+      name: itemTitle.value.slice(0, 150),
+      description: itemDescription.value.slice(0, 1500) || '',
+      price: {
+        amount: price.value,
+        currency: 'PLN',
+      },
+      userId: user.value.uid,
+      // location: address.value,
+      images: combinedImages,
+      owner: {
+        name: ownersName.value,
+        number: ownersNumber.value,
+      },
+    });
+
+    isFormSubmitting.value = false;
+  } catch (error) {
+    console.log('Error submiting form');
+    isFormSubmitting.value = false;
+  }
 };
 </script>
 
 <style lang="scss" scoped>
-h5 {
+h4 {
   margin: 10px 0 10px 0;
 }
 
@@ -281,5 +295,10 @@ h5 {
   width: 100%;
   height: 40px;
   margin: 25px 0 0 0;
+}
+
+.add-from-load-spinner {
+  flex: 0 0 100%;
+  margin: 10px 0 5px 0;
 }
 </style>

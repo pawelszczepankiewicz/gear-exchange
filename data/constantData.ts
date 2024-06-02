@@ -14,6 +14,13 @@ const materialTypes = [
     },
   },
   {
+    name: 'ash',
+    label: {
+      en: 'Ash',
+      pl: 'Jesion',
+    },
+  },
+  {
     name: 'basswood',
     label: {
       en: 'Basswood',
@@ -417,10 +424,45 @@ export const filtersConstantData = [
     },
     options: [
       {
-        name: 'fender',
+        name: 'bcrich',
         label: {
-          en: 'Fender',
-          pl: 'Fender',
+          en: 'B.C. Rich',
+          pl: 'B.C. Rich',
+        },
+      },
+      {
+        name: 'bg',
+        label: {
+          en: 'B&G',
+          pl: 'B&G',
+        },
+      },
+      {
+        name: 'behringer',
+        label: {
+          en: 'Behringer',
+          pl: 'Behringer',
+        },
+      },
+      {
+        name: 'boss',
+        label: {
+          en: 'Boss',
+          pl: 'Boss',
+        },
+      },
+      {
+        name: 'brummer',
+        label: {
+          en: 'Brümmer',
+          pl: 'Brümmer',
+        },
+      },
+      {
+        name: 'caparisonguitars',
+        label: {
+          en: 'Caparison Guitars',
+          pl: 'Caparison Guitars',
         },
       },
       {
@@ -438,10 +480,24 @@ export const filtersConstantData = [
         },
       },
       {
+        name: 'coleclark',
+        label: {
+          en: 'Cole Clark',
+          pl: 'Cole Clark',
+        },
+      },
+      {
         name: 'cort',
         label: {
           en: 'Cort',
           pl: 'Cort',
+        },
+      },
+      {
+        name: 'dangelico',
+        label: {
+          en: "D'Angelico",
+          pl: "D'Angelico",
         },
       },
       {
@@ -459,122 +515,10 @@ export const filtersConstantData = [
         },
       },
       {
-        name: 'dangelico',
+        name: 'defil',
         label: {
-          en: "D'Angelico",
-          pl: "D'Angelico",
-        },
-      },
-      {
-        name: 'epiphone',
-        label: {
-          en: 'Epiphone',
-          pl: 'Epiphone',
-        },
-      },
-      {
-        name: 'esp',
-        label: {
-          en: 'ESP',
-          pl: 'ESP',
-        },
-      },
-      {
-        name: 'gibson',
-        label: {
-          en: 'Gibson',
-          pl: 'Gibson',
-        },
-      },
-      {
-        name: 'gretsch',
-        label: {
-          en: 'Gretsch',
-          pl: 'Gretsch',
-        },
-      },
-      {
-        name: 'harleybenton',
-        label: {
-          en: 'Harley Benton',
-          pl: 'Harley Benton',
-        },
-      },
-      {
-        name: 'hofner',
-        label: {
-          en: 'Höfner',
-          pl: 'Höfner',
-        },
-      },
-      {
-        name: 'ibanez',
-        label: {
-          en: 'Ibanez',
-          pl: 'Ibanez',
-        },
-      },
-      {
-        name: 'jackson',
-        label: {
-          en: 'Jackson',
-          pl: 'Jackson',
-        },
-      },
-      {
-        name: 'musicman',
-        label: {
-          en: 'Music Man',
-          pl: 'Music Man',
-        },
-      },
-      {
-        name: 'prs',
-        label: {
-          en: 'PRS',
-          pl: 'PRS',
-        },
-      },
-      {
-        name: 'schecter',
-        label: {
-          en: 'Schecter',
-          pl: 'Schecter',
-        },
-      },
-      {
-        name: 'squier',
-        label: {
-          en: 'Squier',
-          pl: 'Squier',
-        },
-      },
-      {
-        name: 'yamaha',
-        label: {
-          en: 'Yamaha',
-          pl: 'Yamaha',
-        },
-      },
-      {
-        name: 'bg',
-        label: {
-          en: 'B&G',
-          pl: 'B&G',
-        },
-      },
-      {
-        name: 'brummer',
-        label: {
-          en: 'Brümmer',
-          pl: 'Brümmer',
-        },
-      },
-      {
-        name: 'coleclark',
-        label: {
-          en: 'Cole Clark',
-          pl: 'Cole Clark',
+          en: 'Defil',
+          pl: 'Defil',
         },
       },
       {
@@ -585,10 +529,38 @@ export const filtersConstantData = [
         },
       },
       {
+        name: 'eastman',
+        label: {
+          en: 'Eastman',
+          pl: 'Eastman',
+        },
+      },
+      {
+        name: 'epiphone',
+        label: {
+          en: 'Epiphone',
+          pl: 'Epiphone',
+        },
+      },
+      {
         name: 'evh',
         label: {
           en: 'EVH',
           pl: 'EVH',
+        },
+      },
+      {
+        name: 'esp',
+        label: {
+          en: 'ESP',
+          pl: 'ESP',
+        },
+      },
+      {
+        name: 'fender',
+        label: {
+          en: 'Fender',
+          pl: 'Fender',
         },
       },
       {
@@ -620,6 +592,13 @@ export const filtersConstantData = [
         },
       },
       {
+        name: 'gibson',
+        label: {
+          en: 'Gibson',
+          pl: 'Gibson',
+        },
+      },
+      {
         name: 'gl',
         label: {
           en: 'G&L',
@@ -641,6 +620,20 @@ export const filtersConstantData = [
         },
       },
       {
+        name: 'gretsch',
+        label: {
+          en: 'Gretsch',
+          pl: 'Gretsch',
+        },
+      },
+      {
+        name: 'gewa',
+        label: {
+          en: 'Gewa',
+          pl: 'Gewa',
+        },
+      },
+      {
         name: 'hangstrom',
         label: {
           en: 'Hangstrom',
@@ -655,6 +648,20 @@ export const filtersConstantData = [
         },
       },
       {
+        name: 'harmony',
+        label: {
+          en: 'Harmony',
+          pl: 'Harmony',
+        },
+      },
+      {
+        name: 'harleybenton',
+        label: {
+          en: 'Harley Benton',
+          pl: 'Harley Benton',
+        },
+      },
+      {
         name: 'heritage',
         label: {
           en: 'Heritage',
@@ -662,10 +669,38 @@ export const filtersConstantData = [
         },
       },
       {
+        name: 'hofner',
+        label: {
+          en: 'Höfner',
+          pl: 'Höfner',
+        },
+      },
+      {
+        name: 'ibanez',
+        label: {
+          en: 'Ibanez',
+          pl: 'Ibanez',
+        },
+      },
+      {
+        name: 'jackson',
+        label: {
+          en: 'Jackson',
+          pl: 'Jackson',
+        },
+      },
+      {
         name: 'journey',
         label: {
           en: 'Journey',
           pl: 'Journey',
+        },
+      },
+      {
+        name: 'kramer',
+        label: {
+          en: 'Kramer',
+          pl: 'Kramer',
         },
       },
       {
@@ -683,10 +718,31 @@ export const filtersConstantData = [
         },
       },
       {
+        name: 'lakland',
+        label: {
+          en: 'Lakland',
+          pl: 'Lakland',
+        },
+      },
+      {
         name: 'legator',
         label: {
           en: 'Legator',
           pl: 'Legator',
+        },
+      },
+      {
+        name: 'larrivee',
+        label: {
+          en: 'Larrivee',
+          pl: 'Larrivee',
+        },
+      },
+      {
+        name: 'loogguitars',
+        label: {
+          en: 'Loog Guitars',
+          pl: 'Loog Guitars',
         },
       },
       {
@@ -704,24 +760,17 @@ export const filtersConstantData = [
         },
       },
       {
-        name: 'behringer',
+        name: 'maybach',
         label: {
-          en: 'Behringer',
-          pl: 'Behringer',
+          en: 'Maybach',
+          pl: 'Maybach',
         },
       },
       {
-        name: 'gewa',
+        name: 'mayones',
         label: {
-          en: 'Gewa',
-          pl: 'Gewa',
-        },
-      },
-      {
-        name: 'milenium',
-        label: {
-          en: 'Milenium',
-          pl: 'Milenium',
+          en: 'Mayones',
+          pl: 'Mayones',
         },
       },
       {
@@ -732,10 +781,17 @@ export const filtersConstantData = [
         },
       },
       {
-        name: 'maybach',
+        name: 'milenium',
         label: {
-          en: 'Maybach',
-          pl: 'Maybach',
+          en: 'Milenium',
+          pl: 'Milenium',
+        },
+      },
+      {
+        name: 'musicman',
+        label: {
+          en: 'Music Man',
+          pl: 'Music Man',
         },
       },
       {
@@ -753,6 +809,20 @@ export const filtersConstantData = [
         },
       },
       {
+        name: 'peavey',
+        label: {
+          en: 'Peavey',
+          pl: 'Peavey',
+        },
+      },
+      {
+        name: 'prs',
+        label: {
+          en: 'PRS',
+          pl: 'PRS',
+        },
+      },
+      {
         name: 'rickenbacker',
         label: {
           en: 'Rickenbacker',
@@ -760,10 +830,24 @@ export const filtersConstantData = [
         },
       },
       {
-        name: 'sonor',
+        name: 'reverend',
         label: {
-          en: 'Sonor',
-          pl: 'Sonor',
+          en: 'Reverend',
+          pl: 'Reverend',
+        },
+      },
+      {
+        name: 'samick',
+        label: {
+          en: 'Samick',
+          pl: 'Samick',
+        },
+      },
+      {
+        name: 'schecter',
+        label: {
+          en: 'Schecter',
+          pl: 'Schecter',
         },
       },
       {
@@ -774,10 +858,10 @@ export const filtersConstantData = [
         },
       },
       {
-        name: 'sure',
+        name: 'sire',
         label: {
-          en: 'Sure',
-          pl: 'Sure',
+          en: 'Sire',
+          pl: 'Sire',
         },
       },
       {
@@ -785,6 +869,13 @@ export const filtersConstantData = [
         label: {
           en: 'Solar',
           pl: 'Solar',
+        },
+      },
+      {
+        name: 'sonor',
+        label: {
+          en: 'Sonor',
+          pl: 'Sonor',
         },
       },
       {
@@ -816,17 +907,17 @@ export const filtersConstantData = [
         },
       },
       {
-        name: 'defil',
+        name: 'squier',
         label: {
-          en: 'Defil',
-          pl: 'Defil',
+          en: 'Squier',
+          pl: 'Squier',
         },
       },
       {
-        name: 'mayones',
+        name: 'sure',
         label: {
-          en: 'Mayones',
-          pl: 'Mayones',
+          en: 'Sure',
+          pl: 'Sure',
         },
       },
       {
@@ -862,6 +953,20 @@ export const filtersConstantData = [
         label: {
           en: 'Vox',
           pl: 'Vox',
+        },
+      },
+      {
+        name: 'washburn',
+        label: {
+          en: 'Washburn',
+          pl: 'Washburn',
+        },
+      },
+      {
+        name: 'yamaha',
+        label: {
+          en: 'Yamaha',
+          pl: 'Yamaha',
         },
       },
       {
@@ -1570,6 +1675,14 @@ export const filtersConstantData = [
         name: 'hh',
       },
       {
+        label: { en: 'H-H-H', pl: 'H-H-H' },
+        name: 'hhh',
+      },
+      {
+        label: { en: 'S', pl: 'S' },
+        name: 's',
+      },
+      {
         name: 'ss',
         label: { en: 'S-S', pl: 'S-S' },
       },
@@ -1590,20 +1703,8 @@ export const filtersConstantData = [
         label: { en: 'H-S-H', pl: 'H-S-H' },
       },
       {
-        label: { en: 'H-H-H', pl: 'H-H-H' },
-        name: 'hhh',
-      },
-      {
-        name: 'H',
-        label: { en: 'H', pl: 'H' },
-      },
-      {
         name: 'hp90',
         label: { en: 'H-P90', pl: 'H-P90' },
-      },
-      {
-        name: 'hhh',
-        label: { en: 'H-H-H', pl: 'H-H-H' },
       },
       {
         label: { en: 'H-S', pl: 'H-S' },
@@ -1653,9 +1754,69 @@ export const filtersConstantData = [
         name: 'pj',
         label: { en: 'P-J', pl: 'P-J' },
       },
+
       {
-        label: { en: 'S', pl: 'S' },
-        name: 's',
+        label: { en: 'Not specified', pl: 'Nie podano' },
+        name: 'other',
+      },
+    ],
+    sortOrder: 8,
+  },
+  {
+    name: 'pots',
+    description: {
+      en: 'Number and type of pots.',
+      pl: 'Rodzaj i liczba potencjometrów.',
+    },
+    label: {
+      en: 'Pots',
+      pl: 'Potencjometry',
+    },
+    options: [
+      {
+        name: 'vol',
+        label: { en: 'Volume', pl: 'Głośnośi' },
+      },
+      {
+        name: 'volton',
+        label: { en: 'Volume + Tone', pl: 'Głośności + Tonu' },
+      },
+      {
+        name: 'voltonsplit',
+        label: {
+          en: 'Volume + Tone with Split',
+          pl: 'Głośności + Tonu z rodzieleniem cewek',
+        },
+      },
+      {
+        label: { en: 'Not specified', pl: 'Nie podano' },
+        name: 'other',
+      },
+    ],
+    sortOrder: 8,
+  },
+  {
+    name: 'switch',
+    description: {
+      en: 'Type of switch used to change the guitar pickup configuration.',
+      pl: 'Rodzaj przełącznika używany do zmiany układu przetworników.',
+    },
+    label: {
+      en: 'Switch',
+      pl: 'Przełącznik',
+    },
+    options: [
+      {
+        name: 'threeWay',
+        label: { en: '3-way', pl: '3-pozycyjny' },
+      },
+      {
+        name: 'fourWay',
+        label: { en: '4-way', pl: '4-pozycyjny' },
+      },
+      {
+        name: 'fiveWay',
+        label: { en: '5-way', pl: '5-pozycyjny' },
       },
       {
         label: { en: 'Not specified', pl: 'Nie podano' },
@@ -1711,167 +1872,284 @@ export const filtersConstantData = [
     options: [
       {
         name: 'short',
-        label: { en: '<220 mm', pl: '<220 mm' },
+        label: { en: '<220 mm (<8.66")', pl: '<220 mm (<8.66")' },
       },
       {
         name: '200',
-        label: { en: '201-220 mm', pl: '201-220 mm' },
+        label: {
+          en: '201-220 mm (7.91"-8.66")',
+          pl: '201-220 mm (7.91"-8.66")',
+        },
       },
       {
         name: '221',
-        label: { en: '221-240 mm', pl: '221-240 mm' },
+        label: {
+          en: '221-240 mm (8.70"-9.45")',
+          pl: '221-240 mm (8.70"-9.45")',
+        },
       },
       {
-        label: { en: '241-260 mm', pl: '241-260 mm' },
+        label: {
+          en: '241-260 mm (9.49"-10.24")',
+          pl: '241-260 mm (9.49"-10.24")',
+        },
         name: '241',
       },
       {
         name: '261',
-        label: { en: '261-280 mm', pl: '261-280 mm' },
+        label: {
+          en: '261-280 mm (10.28"-11.02")',
+          pl: '261-280 mm (10.28"-11.02")',
+        },
       },
       {
-        label: { en: '281-300 mm', pl: '281-300 mm' },
+        label: {
+          en: '281-300 mm (11.06"-11.81")',
+          pl: '281-300 mm (11.06"-11.81")',
+        },
         name: '281',
       },
       {
         name: '301',
-        label: { en: '301-320 mm', pl: '301-320 mm' },
+        label: {
+          en: '301-320 mm (11.85"-12.60")',
+          pl: '301-320 mm (11.85"-12.60")',
+        },
       },
       {
         name: '321',
-        label: { en: '321-340 mm', pl: '321-340 mm' },
+        label: {
+          en: '321-340 mm (12.64"-13.39")',
+          pl: '321-340 mm (12.64"-13.39")',
+        },
       },
       {
         name: '341',
-        label: { en: '341-360 mm', pl: '341-360 mm' },
+        label: {
+          en: '341-360 mm (13.43"-14.17")',
+          pl: '341-360 mm (13.43"-14.17")',
+        },
       },
       {
-        label: { en: '261-380 mm', pl: '261-380 mm' },
+        label: {
+          en: '261-380 mm (14.21"-14.96")',
+          pl: '261-380 mm (14.21"-14.96")',
+        },
         name: '361',
       },
       {
-        label: { en: '381-400 mm', pl: '381-400 mm' },
+        label: {
+          en: '381-400 mm (15.00"-15.75")',
+          pl: '381-400 mm (15.00"-15.75")',
+        },
         name: '381',
       },
       {
         name: '401',
-        label: { en: '401-420 mm', pl: '401-420 mm' },
+        label: {
+          en: '401-420 mm (15.79"-16.54")',
+          pl: '401-420 mm (15.79"-16.54")',
+        },
       },
       {
-        label: { en: '421-440 mm', pl: '421-440 mm' },
+        label: {
+          en: '421-440 mm (16.57"-17.32")',
+          pl: '421-440 mm (16.57"-17.32")',
+        },
         name: '421',
       },
       {
-        label: { en: '440-460 mm', pl: '440-460 mm' },
+        label: {
+          en: '440-460 mm (17.32"-18.11")',
+          pl: '440-460 mm (17.32"-18.11")',
+        },
         name: '441',
       },
       {
-        label: { en: '461-480 mm', pl: '461-480 mm' },
+        label: {
+          en: '461-480 mm (18.15"-18.90")',
+          pl: '461-480 mm (18.15"-18.90")',
+        },
         name: '461',
       },
       {
-        label: { en: '481-500 mm', pl: '481-500 mm' },
+        label: {
+          en: '481-500 mm (18.94"-19.69")',
+          pl: '481-500 mm (18.94"-19.69")',
+        },
         name: '481',
       },
       {
         name: '501',
-        label: { en: '501-520 mm', pl: '501-520 mm' },
+        label: {
+          en: '501-520 mm (19.72"-20.47")',
+          pl: '501-520 mm (19.72"-20.47")',
+        },
       },
       {
         name: '521',
-        label: { en: '521-540 mm', pl: '521-540 mm' },
+        label: {
+          en: '521-540 mm (20.51"-21.26")',
+          pl: '521-540 mm (20.51"-21.26")',
+        },
       },
       {
         name: '541',
-        label: { en: '541-560 mm', pl: '541-560 mm' },
+        label: {
+          en: '541-560 mm (21.30"-22.05")',
+          pl: '541-560 mm (21.30"-22.05")',
+        },
       },
       {
         name: '561',
-        label: { en: '561-580 mm', pl: '561-580 mm' },
+        label: {
+          en: '561-580 mm (22.09"-22.83")',
+          pl: '561-580 mm (22.09"-22.83")',
+        },
       },
       {
         name: '581',
-        label: { en: '581-600 mm', pl: '581-600 mm' },
+        label: {
+          en: '581-600 mm (22.87"-23.62")',
+          pl: '581-600 mm (22.87"-23.62")',
+        },
       },
       {
-        label: { en: '601-620 mm', pl: '601-620 mm' },
+        label: {
+          en: '601-620 mm (23.66"-24.41")',
+          pl: '601-620 mm (23.66"-24.41")',
+        },
         name: '601',
       },
       {
         name: '621',
-        label: { en: '621-640 mm', pl: '621-640 mm' },
+        label: {
+          en: '621-640 mm (24.45"-25.20")',
+          pl: '621-640 mm (24.45"-25.20")',
+        },
       },
       {
-        label: { en: '641-660 mm', pl: '641-660 mm' },
+        label: {
+          en: '641-660 mm (25.24"-25.98")',
+          pl: '641-660 mm (25.24"-25.98")',
+        },
         name: '641',
       },
       {
-        label: { en: '661-680 mm', pl: '661-680 mm' },
+        label: {
+          en: '661-680 mm (26.02"-26.77")',
+          pl: '661-680 mm (26.02"-26.77")',
+        },
         name: '661',
       },
       {
         name: '681',
-        label: { en: '681-700 mm', pl: '681-700 mm' },
+        label: {
+          en: '681-700 mm (26.81"-27.56")',
+          pl: '681-700 mm (26.81"-27.56")',
+        },
       },
       {
-        label: { en: '701-720 mm', pl: '701-720 mm' },
+        label: {
+          en: '701-720 mm (27.60"-28.35")',
+          pl: '701-720 mm (27.60"-28.35")',
+        },
         name: '701',
       },
       {
         name: '721',
-        label: { en: '721-740 mm', pl: '721-740 mm' },
+        label: {
+          en: '721-740 mm (28.39"-29.13")',
+          pl: '721-740 mm (28.39"-29.13")',
+        },
       },
       {
-        label: { en: '741-760 mm', pl: '741-760 mm' },
+        label: {
+          en: '741-760 mm (29.17"-29.92")',
+          pl: '741-760 mm (29.17"-29.92")',
+        },
         name: '741',
       },
       {
-        label: { en: '761-780 mm', pl: '761-780 mm' },
+        label: {
+          en: '761-780 mm (29.96"-30.71")',
+          pl: '761-780 mm (29.96"-30.71")',
+        },
         name: '761',
       },
       {
-        label: { en: '781-800 mm', pl: '781-800 mm' },
+        label: {
+          en: '781-800 mm (30.75"-31.50")',
+          pl: '781-800 mm (30.75"-31.50")',
+        },
         name: '781',
       },
       {
-        label: { en: '801-820 mm', pl: '801-820 mm' },
+        label: {
+          en: '801-820 mm (31.54"-32.28")',
+          pl: '801-820 mm (31.54"-32.28")',
+        },
         name: '801',
       },
       {
-        label: { en: '821-840 mm', pl: '821-840 mm' },
+        label: {
+          en: '821-840 mm (32.32"-33.07")',
+          pl: '821-840 mm (32.32"-33.07")',
+        },
         name: '821',
       },
       {
         name: '841',
-        label: { en: '841-860 mm', pl: '841-860 mm' },
+        label: {
+          en: '841-860 mm (33.11"-33.86")',
+          pl: '841-860 mm (33.11"-33.86")',
+        },
       },
       {
-        label: { en: '861-880 mm', pl: '861-880 mm' },
+        label: {
+          en: '861-880 mm (33.90"-34.65")',
+          pl: '861-880 mm (33.90"-34.65")',
+        },
         name: '861',
       },
       {
         name: '881',
-        label: { en: '881-900 mm', pl: '881-900 mm' },
+        label: {
+          en: '881-900 mm (34.65"-35.43")',
+          pl: '881-900 mm (34.65"-35.43")',
+        },
       },
       {
-        label: { en: '901-920 mm', pl: '901-920 mm' },
+        label: {
+          en: '901-920 mm (35.47"-36.22")',
+          pl: '901-920 mm (35.47"-36.22")',
+        },
         name: '901',
       },
       {
-        label: { en: '921-940 mm', pl: '921-940 mm' },
+        label: {
+          en: '921-940 mm (36.26"-37.01")',
+          pl: '921-940 mm (36.26"-37.01")',
+        },
         name: '921',
       },
       {
-        label: { en: '941-960 mm', pl: '941-960 mm' },
+        label: {
+          en: '941-960 mm (37.05"-37.80")',
+          pl: '941-960 mm (37.05"-37.80")',
+        },
         name: '941',
       },
       {
         name: '961',
-        label: { en: '961-980 mm', pl: '961-980 mm' },
+        label: {
+          en: '961-980 mm (37.80"-38.58")',
+          pl: '961-980 mm (37.80"-38.58")',
+        },
       },
       {
         name: 'long',
-        label: { en: '>980 mm', pl: '>980 mm' },
+        label: { en: '>980 mm (>38.58")', pl: '>980 mm (>38.58")' },
       },
       {
         name: 'fan',
@@ -1885,19 +2163,6 @@ export const filtersConstantData = [
     sortOrder: 10,
   },
   {
-    label: {
-      en: 'Neck',
-      pl: 'Materiał gryfu',
-    },
-    description: {
-      en: 'The material used to make the guitar neck. Usually, the guitar neck is made from a different material than the fingerboard, which is the part that comes in contact with the strings.',
-      pl: 'Materiał użyty do wykonania gryfu gitary. Z reguły gryf gitary jest z innego materiału niż podstrunica, czyli element, z którym mają kontakt struny.',
-    },
-    name: 'neck',
-    sortOrder: 11,
-    options: materialTypes,
-  },
-  {
     name: 'bridge',
     description: {
       en: 'The type of bridge on the guitar. Different types of bridges affect the adjustment and tuning stability. Movable bridges allow for changing string tension and thus the pitch.',
@@ -1907,17 +2172,17 @@ export const filtersConstantData = [
       en: 'Bridge',
       pl: 'Mostek',
     },
-    sortOrder: 12,
+    sortOrder: 11,
     options: [
       {
         name: 'fixedTom',
-        label: { en: 'Fixed Tune-o-Matic', pl: 'Stały Tune-o-Matic' },
+        label: { en: 'Tune-o-Matic', pl: 'Tune-o-Matic' },
       },
       {
         name: 'fixedTomThru',
         label: {
-          en: 'Fixed T-O-M through body',
-          pl: 'Stały T-O-M przez korpus',
+          en: 'Tune-o-Matic through body',
+          pl: 'Tune-o-Matic przez korpus',
         },
       },
       {
@@ -1925,7 +2190,14 @@ export const filtersConstantData = [
         name: 'fixedWraparound',
       },
       {
-        label: { en: 'Fixed Tele-style', pl: 'Stały Tele-style' },
+        label: { en: 'Fixed Stoptail', pl: 'Stały Stoptail' },
+        name: 'fixedStoptail',
+      },
+      {
+        label: {
+          en: 'Fixed T-style (Hardtail)',
+          pl: 'Stały T-style (Hardtail)',
+        },
         name: 'fixedTele',
       },
       {
@@ -1934,7 +2206,24 @@ export const filtersConstantData = [
       },
       {
         name: 'twowayTrem',
-        label: { en: 'Two-way Tremolo', pl: 'Ruchomy dwustronny' },
+        label: {
+          en: 'Two-way Floating Tremolo',
+          pl: 'Ruchomy dwustronny (Floating)',
+        },
+      },
+      {
+        name: 'twowayTremLocking',
+        label: {
+          en: 'Two-way Locking Tremolo',
+          pl: 'Ruchomy dwustronny (Locking)',
+        },
+      },
+      {
+        name: 'twowayTremRoller',
+        label: {
+          en: 'Two-way Roller Tremolo',
+          pl: 'Ruchomy dwustronny (Roller)',
+        },
       },
       {
         name: 'evertune',
@@ -1951,7 +2240,7 @@ export const filtersConstantData = [
       en: 'Refers to the main color of the guitar body.',
       pl: 'Odnosi się do głównej barwy korpusu gitary.',
     },
-    sortOrder: 13,
+    sortOrder: 12,
     options: [
       {
         name: 'red',
@@ -2029,48 +2318,6 @@ export const filtersConstantData = [
     name: 'colour',
   },
   {
-    name: 'size',
-    description: {
-      en: 'The size of the guitar, usually specified for classical guitars. Smaller guitars are better suited for children and younger musicians.',
-      pl: 'Rozmiar gitary, zwykle podawany z reguły przy gitarach klasycznych. Gitary mniejsze są lepiej dostosowane dla dzieci i młodszych muzyków.',
-    },
-    options: [
-      {
-        name: '18',
-        label: { en: '1/8', pl: '1/8' },
-      },
-      {
-        label: { en: '1/4', pl: '1/4' },
-        name: '14',
-      },
-      {
-        label: { en: '1/2', pl: '1/2' },
-        name: '12',
-      },
-      {
-        name: '34',
-        label: { en: '3/4', pl: '3/4' },
-      },
-      {
-        name: '78',
-        label: { en: '7/8', pl: '7/8' },
-      },
-      {
-        label: { en: '4/4', pl: '4/4' },
-        name: '44',
-      },
-      {
-        name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
-      },
-    ],
-    sortOrder: 14,
-    label: {
-      en: 'Size',
-      pl: 'Rozmiar',
-    },
-  },
-  {
     label: {
       en: 'Headstock',
       pl: 'Główka gryfu',
@@ -2094,7 +2341,7 @@ export const filtersConstantData = [
       },
     ],
     name: 'stockType',
-    sortOrder: 15,
+    sortOrder: 13,
   },
   {
     label: {
@@ -2157,6 +2404,22 @@ export const filtersConstantData = [
         label: { en: 'Heavy', pl: 'Heavy' },
       },
       {
+        name: 'explorer',
+        label: { en: 'Explorer', pl: 'Explorer' },
+      },
+      {
+        name: 'firebird',
+        label: { en: 'Firebird', pl: 'Firebird' },
+      },
+      {
+        name: 'mustang',
+        label: { en: 'Mustang', pl: 'Mustang' },
+      },
+      {
+        name: 'jaguar',
+        label: { en: 'Jaguar', pl: 'Jaguar' },
+      },
+      {
         name: 'other',
         label: { en: 'Not specified', pl: 'Nie podano' },
       },
@@ -2164,16 +2427,42 @@ export const filtersConstantData = [
   },
   {
     label: {
-      en: 'Body material',
-      pl: 'Materiał korpusu',
+      en: 'Neck',
+      pl: 'Materiał gryfu',
     },
     description: {
-      en: 'The material used to build the guitar body. The material of the neck is given separately.',
-      pl: 'Materiał użyty do budowy korpusu gitary. Materiał budowy gryfu podawany jest osobno.',
+      en: 'The material used to make the guitar neck. Usually, the guitar neck is made from a different material than the fingerboard, which is the part that comes in contact with the strings.',
+      pl: 'Materiał użyty do wykonania gryfu gitary. Z reguły gryf gitary jest z innego materiału niż podstrunica, czyli element, z którym mają kontakt struny.',
+    },
+    name: 'neck',
+    sortOrder: 15,
+    options: materialTypes,
+  },
+  {
+    label: {
+      en: 'Body material (or sides)',
+      pl: 'Materiał korpusu (lub boków)',
+    },
+    description: {
+      en: 'The material used to build the guitar body (or sides). The material of the neck is given separately.',
+      pl: 'Materiał użyty do budowy korpusu gitary (lub boków). Materiał budowy gryfu podawany jest osobno.',
     },
     options: materialTypes,
     sortOrder: 16,
     name: 'body',
+  },
+  {
+    label: {
+      en: 'Body top material',
+      pl: 'Materiał powierzchni górnej korpusu',
+    },
+    description: {
+      en: 'The material used to build the top layer of the guitar.',
+      pl: 'Materiał użyty do budowy górnej powierzchni korpusu gitary.',
+    },
+    options: materialTypes,
+    sortOrder: 16,
+    name: 'topBody',
   },
   {
     name: 'freatboard',
@@ -2325,175 +2614,175 @@ export const filtersConstantData = [
     options: [
       {
         name: 'short',
-        label: { en: '<19 mm', pl: '<19 mm' },
+        label: { en: '<19 mm (<0.75")', pl: '<19 mm (<0.75")' },
       },
       {
         name: '20',
-        label: { en: '19-20 mm', pl: '19-20 mm' },
+        label: { en: '19-20 mm (0.75"-0.79")', pl: '19-20 mm (0.75"-0.79")' },
       },
       {
         name: '21',
-        label: { en: '20-21 mm', pl: '20-21 mm' },
+        label: { en: '20-21 mm (0.79"-0.83")', pl: '20-21 mm (0.79"-0.83")' },
       },
       {
         name: '22',
-        label: { en: '21-22 mm', pl: '21-22 mm' },
+        label: { en: '21-22 mm (0.83"-0.87")', pl: '21-22 mm (0.83"-0.87")' },
       },
       {
         name: '23',
-        label: { en: '22-23 mm', pl: '22-23 mm' },
+        label: { en: '22-23 mm (0.87"-0.91")', pl: '22-23 mm (0.87"-0.91")' },
       },
       {
         name: '24',
-        label: { en: '23-24 mm', pl: '23-24 mm' },
+        label: { en: '23-24 mm (0.91"-0.94")', pl: '23-24 mm (0.91"-0.94")' },
       },
       {
         name: '25',
-        label: { en: '24-25 mm', pl: '24-25 mm' },
+        label: { en: '24-25 mm (0.94"-0.98")', pl: '24-25 mm (0.94"-0.98")' },
       },
       {
         name: '26',
-        label: { en: '25-26 mm', pl: '25-26 mm' },
+        label: { en: '25-26 mm (0.98"-1.02")', pl: '25-26 mm (0.98"-1.02")' },
       },
       {
         name: '27',
-        label: { en: '26-27 mm', pl: '26-27 mm' },
+        label: { en: '26-27 mm (1.02"-1.06")', pl: '26-27 mm (1.02"-1.06")' },
       },
       {
         name: '28',
-        label: { en: '27-28 mm', pl: '27-28 mm' },
+        label: { en: '27-28 mm (1.06"-1.10")', pl: '27-28 mm (1.06"-1.10")' },
       },
       {
         name: '29',
-        label: { en: '28-29 mm', pl: '28-29 mm' },
+        label: { en: '28-29 mm (1.10"-1.14")', pl: '28-29 mm (1.10"-1.14")' },
       },
       {
         name: '30',
-        label: { en: '29-30 mm', pl: '29-30 mm' },
+        label: { en: '29-30 mm (1.14"-1.18")', pl: '29-30 mm (1.14"-1.18")' },
       },
       {
         name: '31',
-        label: { en: '30-31 mm', pl: '30-31 mm' },
+        label: { en: '30-31 mm (1.18"-1.22")', pl: '30-31 mm (1.18"-1.22")' },
       },
       {
         name: '32',
-        label: { en: '31-32 mm', pl: '31-32 mm' },
+        label: { en: '31-32 mm (1.22"-1.26")', pl: '31-32 mm (1.22"-1.26")' },
       },
       {
         name: '33',
-        label: { en: '32-33 mm', pl: '32-33 mm' },
+        label: { en: '32-33 mm (1.26"-1.30")', pl: '32-33 mm (1.26"-1.30")' },
       },
       {
         name: '34',
-        label: { en: '33-34 mm', pl: '33-34 mm' },
+        label: { en: '33-34 mm (1.30"-1.34")', pl: '33-34 mm (1.30"-1.34")' },
       },
       {
         name: '35',
-        label: { en: '34-35 mm', pl: '34-35 mm' },
+        label: { en: '34-35 mm (1.34"-1.38")', pl: '34-35 mm (1.34"-1.38")' },
       },
       {
         name: '36',
-        label: { en: '35-36 mm', pl: '35-36 mm' },
+        label: { en: '35-36 mm (1.38"-1.42")', pl: '35-36 mm (1.38"-1.42")' },
       },
       {
         name: '37',
-        label: { en: '36-37 mm', pl: '36-37 mm' },
+        label: { en: '36-37 mm (1.42"-1.46")', pl: '36-37 mm (1.42"-1.46")' },
       },
       {
         name: '38',
-        label: { en: '37-38 mm', pl: '37-38 mm' },
+        label: { en: '37-38 mm (1.46"-1.50")', pl: '37-38 mm (1.46"-1.50")' },
       },
       {
         name: '39',
-        label: { en: '38-39 mm', pl: '38-39 mm' },
+        label: { en: '38-39 mm (1.50"-1.54")', pl: '38-39 mm (1.50"-1.54")' },
       },
       {
         name: '40',
-        label: { en: '39-40 mm', pl: '39-40 mm' },
+        label: { en: '39-40 mm (1.54"-1.57")', pl: '39-40 mm (1.54"-1.57")' },
       },
       {
         name: '41',
-        label: { en: '40-41 mm', pl: '40-41 mm' },
+        label: { en: '40-41 mm (1.57"-1.61")', pl: '40-41 mm (1.57"-1.61")' },
       },
       {
         name: '42',
-        label: { en: '41-42 mm', pl: '41-42 mm' },
+        label: { en: '41-42 mm (1.61"-1.65")', pl: '41-42 mm (1.61"-1.65")' },
       },
       {
         name: '43',
-        label: { en: '42-43 mm', pl: '42-43 mm' },
+        label: { en: '42-43 mm (1.65"-1.69")', pl: '42-43 mm (1.65"-1.69")' },
       },
       {
         name: '44',
-        label: { en: '43-44 mm', pl: '43-44 mm' },
+        label: { en: '43-44 mm (1.69"-1.73")', pl: '43-44 mm (1.69"-1.73")' },
       },
       {
         name: '45',
-        label: { en: '44-45 mm', pl: '44-45 mm' },
+        label: { en: '44-45 mm (1.73"-1.77")', pl: '44-45 mm (1.73"-1.77")' },
       },
       {
         name: '46',
-        label: { en: '45-46 mm', pl: '45-46 mm' },
+        label: { en: '45-46 mm (1.77"-1.81")', pl: '45-46 mm (1.77"-1.81")' },
       },
       {
         name: '47',
-        label: { en: '46-47 mm', pl: '46-47 mm' },
+        label: { en: '46-47 mm (1.81"-1.85")', pl: '46-47 mm (1.81"-1.85")' },
       },
       {
         name: '48',
-        label: { en: '47-48 mm', pl: '47-48 mm' },
+        label: { en: '47-48 mm (1.85"-1.89")', pl: '47-48 mm (1.85"-1.89")' },
       },
       {
         name: '49',
-        label: { en: '48-49 mm', pl: '48-49 mm' },
+        label: { en: '48-49 mm (1.89"-1.93")', pl: '48-49 mm (1.89"-1.93")' },
       },
       {
         name: '50',
-        label: { en: '49-50 mm', pl: '49-50 mm' },
+        label: { en: '49-50 mm (1.93"-1.97")', pl: '49-50 mm (1.93"-1.97")' },
       },
       {
         name: '51',
-        label: { en: '50-51 mm', pl: '50-51 mm' },
+        label: { en: '50-51 mm (1.97"-2.01")', pl: '50-51 mm (1.97"-2.01")' },
       },
       {
         name: '52',
-        label: { en: '51-52 mm', pl: '51-52 mm' },
+        label: { en: '51-52 mm (2.01"-2.05")', pl: '51-52 mm (2.01"-2.05")' },
       },
       {
         name: '53',
-        label: { en: '52-53 mm', pl: '52-53 mm' },
+        label: { en: '52-53 mm (2.05"-2.09")', pl: '52-53 mm (2.05"-2.09")' },
       },
       {
         name: '54',
-        label: { en: '53-54 mm', pl: '53-54 mm' },
+        label: { en: '53-54 mm (2.09"-2.13")', pl: '53-54 mm (2.09"-2.13")' },
       },
       {
         name: '55',
-        label: { en: '54-55 mm', pl: '54-55 mm' },
+        label: { en: '54-55 mm (2.13"-2.17")', pl: '54-55 mm (2.13"-2.17")' },
       },
       {
         name: '56',
-        label: { en: '55-56 mm', pl: '55-56 mm' },
+        label: { en: '55-56 mm (2.17"-2.20")', pl: '55-56 mm (2.17"-2.20")' },
       },
       {
         name: '57',
-        label: { en: '56-57 mm', pl: '56-57 mm' },
+        label: { en: '56-57 mm (2.20"-2.24")', pl: '56-57 mm (2.20"-2.24")' },
       },
       {
         name: '58',
-        label: { en: '57-58 mm', pl: '57-58 mm' },
+        label: { en: '57-58 mm (2.24"-2.28")', pl: '57-58 mm (2.24"-2.28")' },
       },
       {
         name: '59',
-        label: { en: '58-59 mm', pl: '58-59 mm' },
+        label: { en: '58-59 mm (2.28"-2.32")', pl: '58-59 mm (2.28"-2.32")' },
       },
       {
         name: '60',
-        label: { en: '59-60 mm', pl: '59-60 mm' },
+        label: { en: '59-60 mm (2.32"-2.36")', pl: '59-60 mm (2.32"-2.36")' },
       },
       {
         name: 'long',
-        label: { en: '>60 mm', pl: '>60 mm' },
+        label: { en: '>60 mm (>2.36")', pl: '>60 mm (>2.36")' },
       },
       {
         name: 'other',
@@ -2572,6 +2861,162 @@ export const filtersConstantData = [
     label: {
       en: 'Neck shape',
       pl: 'Kształt gryfu',
+    },
+  },
+  {
+    name: 'neckjoint',
+    description: {
+      en: 'Defines how neck is connected to guitar body.',
+      pl: 'Określa jak gryf jest przyłączony do korpusu gitary.',
+    },
+    options: [
+      {
+        name: 'bolton',
+        label: { en: 'Bolt-on', pl: 'Przykręcany' },
+      },
+      {
+        name: 'setneck',
+        label: { en: 'Set neck', pl: 'Przyklejany' },
+      },
+      {
+        name: 'neckthorugh',
+        label: { en: 'Neck-through', pl: 'Neck-through' },
+      },
+      {
+        name: 'setthrough',
+        label: { en: 'Set-through', pl: 'Set-through' },
+      },
+      {
+        name: 'other',
+        label: { en: 'Not specified', pl: 'Nie podano' },
+      },
+    ],
+    sortOrder: 24,
+    label: {
+      en: 'Neck joint',
+      pl: 'Montaż gryfu',
+    },
+  },
+  {
+    name: 'fretsmaterial',
+    description: {
+      en: 'Defines material of the frets.',
+      pl: 'Określa materiał progów.',
+    },
+    options: [
+      {
+        name: 'nickiel',
+        label: { en: 'Nickel silver', pl: 'Nikiel-srebrno' },
+      },
+      {
+        name: 'stainlessteel',
+        label: { en: 'Stainelss steel', pl: 'Stal nierdzewna' },
+      },
+      {
+        name: 'brass',
+        label: { en: 'Brass', pl: 'Mosiądz' },
+      },
+      {
+        name: 'bronze',
+        label: { en: 'Bronze', pl: 'Brąz' },
+      },
+      {
+        name: 'titanium',
+        label: { en: 'Titanium', pl: 'Tytan' },
+      },
+      {
+        name: 'other',
+        label: { en: 'Not specified', pl: 'Nie podano' },
+      },
+    ],
+    sortOrder: 24,
+    label: {
+      en: 'Frets material',
+      pl: 'Materiał progów',
+    },
+  },
+  {
+    name: 'finish',
+    description: {
+      en: 'Defines what type of finish the guitar has on body.',
+      pl: 'Określa wykończenie korpusu gitary.',
+    },
+    options: [
+      {
+        name: 'gloss',
+        label: { en: 'Nickel silver', pl: 'Połysk' },
+      },
+      {
+        name: 'urethane ',
+        label: { en: 'Urethane', pl: 'Uretan' },
+      },
+      {
+        name: 'lacquer',
+        label: { en: 'Lacquer', pl: 'Lakier' },
+      },
+      {
+        name: 'satin',
+        label: { en: 'Satin', pl: 'Satyna' },
+      },
+      {
+        name: 'polyester',
+        label: { en: 'Polyester', pl: 'Poliester' },
+      },
+      {
+        name: 'semi-gloss',
+        label: { en: 'Semi-gloss', pl: 'Półpołysk' },
+      },
+      {
+        name: 'other',
+        label: { en: 'Not specified', pl: 'Nie podano' },
+      },
+    ],
+    sortOrder: 24,
+    label: {
+      en: 'Finish',
+      pl: 'Wykończenie',
+    },
+  },
+  {
+    name: 'size',
+    description: {
+      en: 'The size of the guitar, usually specified for classical guitars. Smaller guitars are better suited for children and younger musicians.',
+      pl: 'Rozmiar gitary, zwykle podawany z reguły przy gitarach klasycznych. Gitary mniejsze są lepiej dostosowane dla dzieci i młodszych muzyków.',
+    },
+    options: [
+      {
+        name: '18',
+        label: { en: '1/8', pl: '1/8' },
+      },
+      {
+        label: { en: '1/4', pl: '1/4' },
+        name: '14',
+      },
+      {
+        label: { en: '1/2', pl: '1/2' },
+        name: '12',
+      },
+      {
+        name: '34',
+        label: { en: '3/4', pl: '3/4' },
+      },
+      {
+        name: '78',
+        label: { en: '7/8', pl: '7/8' },
+      },
+      {
+        label: { en: '4/4', pl: '4/4' },
+        name: '44',
+      },
+      {
+        name: 'other',
+        label: { en: 'Not specified', pl: 'Nie podano' },
+      },
+    ],
+    sortOrder: 25,
+    label: {
+      en: 'Size',
+      pl: 'Rozmiar',
     },
   },
 ];

@@ -3,7 +3,7 @@ export default defineI18nConfig(() => ({
   locale: 'pl',
   messages: {
     pl: {
-      headerSubttitle: '> Gitary używane',
+      headerSubttitle: 'Ogłoszenia gitar',
       myAccount: 'Moje konto',
       verifyEmailToAdd: 'Zweryfikuj email by dodać ofertę',
       verificationEmailSent: 'Email weryfikacyjny wysłany',
@@ -115,9 +115,18 @@ export default defineI18nConfig(() => ({
       sent: 'Wysłano!',
       clickForNext: 'Kliknij aby zobaczyć następne',
       existingImages: 'Dodane zdjęcia',
+      ready: 'Gotowe',
+      chnageDisplayName: 'Zmień nazwę użytkownika',
+      modalConfirm: 'Zatwierdź',
+      modalCancel: 'Anuluj',
+      usernameChanged: 'Nazwa użytkownika zmieniona!',
+      guitarParameters: 'Parametry gitary',
+      aiAvaiable: 'Podpowiedzi dostępne dla pól',
+      descriptionHint:
+        'Dodaj takie informacje jak: stan techniczny i wizualny gitary, ewentualne modyfikacje, informacja o możliwości zobaczenia gitary, informacja o możliwości wysyłki, ewentualne akcesoria (pokrowiec, case, stroik, pasek), informacja czy gitara jest po przeglądzie lutnicznym, itd.',
     },
     en: {
-      headerSubttitle: '> Used Guitars',
+      headerSubttitle: 'Guitars offers',
       myAccount: 'My account',
       verifyEmailToAdd: 'Verify email to add offer',
       verificationEmailSent: 'Verification email sent',
@@ -230,6 +239,15 @@ export default defineI18nConfig(() => ({
       sent: 'Wysłano!',
       clickForNext: 'Click to show next',
       existingImages: 'Added images',
+      ready: 'Done',
+      chnageDisplayName: 'Change username',
+      modalConfirm: 'Confirm',
+      modalCancel: 'Cancel',
+      usernameChanged: 'Username changed!',
+      guitarParameters: 'Guitar parameters',
+      aiAvaiable: 'Suggestion avaiable for fields',
+      descriptionHint:
+        'Add information such as: technical and visual condition of the guitar, possible modifications, information about the possibility of try the guitar in person, information about the possibility of shipping, included accessories (gigbag, tuner, strings, strap), information about recent luthiers visits, etc.',
     },
   },
 }));

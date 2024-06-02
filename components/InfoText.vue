@@ -12,6 +12,9 @@
   flex-basis: 100%;
   display: flex;
   align-items: center;
+  border: 1px solid var(--medium-grey);
+  border-radius: 10px;
+  padding: 10px;
 
   &-icon {
     background-image: url('@/assets/icons/info-circle-line-icon.svg');
@@ -25,7 +28,7 @@
   &-text {
     margin: 0;
     font-style: italic;
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 </style>

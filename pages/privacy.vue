@@ -408,8 +408,10 @@
 useSeoMeta({
   title: 'Muzovo | Privacy',
   ogTitle: 'Muzovo | Privacy',
-  description: 'Platforma wymiany gitar używanych.',
-  ogDescription: 'Platforma wymiany gitar używanych.',
+  description:
+    'Zapoznaj się z naszą polityką prywatności, która opisuje jakie dane zbieramy i jak je wykorzystujemy.',
+  ogDescription:
+    'Zapoznaj się z naszą polityką prywatności, która opisuje jakie dane zbieramy i jak je wykorzystujemy.',
   ogImage: '/assets/new-logo.png',
   twitterCard: 'summary_large_image',
 });

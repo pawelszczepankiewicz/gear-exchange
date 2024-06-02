@@ -7,10 +7,10 @@
         <slot></slot>
         <div v-if="showButtons" class="modal-actions">
           <button class="modal-button" @click="$emit('confirm')">
-            {{ $t('yes') }}
+            {{ $t('modalConfirm') }}
           </button>
           <button class="modal-button" @click="$emit('cancel')">
-            {{ $t('no') }}
+            {{ $t('modalCancel') }}
           </button>
         </div>
       </div>
@@ -45,7 +45,8 @@ const emit = defineEmits(['confirm', 'cancel']);
 }
 
 .modal-title {
-  margin: 0 0 10px 0;
+  margin: 0 20px 10px 20px;
+  text-align: center;
 }
 
 .modal-content {

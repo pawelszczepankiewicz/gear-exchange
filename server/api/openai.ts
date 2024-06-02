@@ -13,8 +13,6 @@ export default defineEventHandler(async (event) => {
     apiKey: config.openaAiKey || functions.config().openai.key,
   });
 
-  console.log(JSON.stringify(filter));
-
   try {
     const aiResponse = await openai.chat.completions.create({
       messages: [

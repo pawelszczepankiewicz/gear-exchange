@@ -2,17 +2,18 @@
   <form class="filters-form" @submit.prevent="submitForm">
     <div class="owners-details">
       <div class="product-name">
-        <h5>{{ $t('offerTitle') }} *</h5>
+        <h4>{{ $t('offerTitle') }} *</h4>
         <input
           class="main-input"
           v-model="itemTitle"
           type="text"
           maxlength="100"
           required
+          @keydown.enter.prevent
         />
       </div>
       <div class="product-price-select">
-        <h5>{{ $t('offerPrice') }} *</h5>
+        <h4>{{ $t('offerPrice') }} *</h4>
         <input
           class="main-input"
           v-model="price"
@@ -21,27 +22,36 @@
           id="price"
           required
           :max="100000"
+          @keydown.enter.prevent
         />
       </div>
       <div class="owners-name">
-        <h5>{{ $t('offerName') }} *</h5>
-        <input class="main-input" v-model="ownersName" type="text" required />
+        <h4>{{ $t('offerName') }} *</h4>
+        <input
+          class="main-input"
+          v-model="ownersName"
+          type="text"
+          required
+          @keydown.enter.prevent
+        />
       </div>
       <div class="owners-phone">
-        <h5>{{ $t('offerPhone') }}</h5>
+        <h4>{{ $t('offerPhone') }}</h4>
         <input
           class="main-input"
           v-model="ownersNumber"
           type="tel"
           pattern="[0-9]{3}[0-9]{3}[0-9]{3}"
           maxlength="9"
+          @keydown.enter.prevent
         />
       </div>
     </div>
     <div class="product-description-add">
       <label for="product-description">
-        <h5>{{ $t('offerDescription') }}</h5>
+        <h4>{{ $t('offerDescription') }}</h4>
       </label>
+      <p class="product-description-hint">{{ $t('descriptionHint') }}</p>
       <textarea
         class="description-input"
         v-model="itemDescription"
@@ -51,26 +61,38 @@
       ></textarea>
     </div>
     <div class="location-input">
-      <h5>{{ $t('offerLocation') }} *</h5>
+      <h4>{{ $t('offerLocation') }} *</h4>
       <LocationInput
         class="main-input location-input"
         @place-changed="placeChanged"
+        @keydown.enter.prevent
       />
       <p v-if="!isLocationCorrect">{{ $t('offerLocationError') }}</p>
     </div>
     <p class="required-text">* {{ $t('required') }}</p>
     <div class="images-add-section">
-      <h5>{{ $t('offerAddImages') }}</h5>
+      <h4>{{ $t('offerAddImages') }}</h4>
       <AddImage class="add-image" @images-uploaded="setImagesFiles" />
     </div>
+    <h4>{{ $t('guitarParameters') }}</h4>
     <InfoText>{{ $t('offerFiltersInfo') }}</InfoText>
     <input
+      v-if="isGuitarNameEditMode"
       class="main-input ai-suggestion-input"
       v-model="guitarModel"
       type="text"
       maxlength="100"
       :placeholder="$t('inputModelToUseAi')"
+      @keydown.enter.prevent="
+        guitarModel ? (isGuitarNameEditMode = false) : () => {}
+      "
     />
+    <div class="ai-suggestion-output" v-else>
+      <p class="ai-suggestion-output-text" @click="isGuitarNameEditMode = true">
+        {{ guitarModel }} <span class="ai-suggestion-output-edit"></span>
+      </p>
+      <span class="ai-suggestion-output-icon"></span> {{ $t('aiAvaiable') }}
+    </div>
     <div class="filters-container" v-for="filter in filters" :key="filter.id">
       <label class="filter-label-wrapper" :for="filter.name">
         <h5 class="filter-label">{{ filter.label[locale] }}</h5>
@@ -92,7 +114,10 @@
         </option>
       </select>
     </div>
-    <button class="submit-button" type="submit">{{ $t('add') }}</button>
+    <button v-if="!isFormSubmitting" class="submit-button" type="submit">
+      {{ $t('add') }}
+    </button>
+    <LoadSpinner class="add-from-load-spinner" v-else />
   </form>
 </template>
 
@@ -103,16 +128,19 @@ const { locale } = useI18n();
 const { user } = useUser();
 const filters = useState<Filter[]>('filters');
 const itemFiltersData = ref({} as ItemData);
-const itemTitle = ref();
-const itemDescription = ref();
-const price = ref();
+const stateSelectedFilters = useState('stateSelectedFilters');
+const itemTitle = useState('itemTitle');
+const itemDescription = useState('itemDescription');
+const price = useState('price');
 const address = ref();
-const ownersName = ref();
-const ownersNumber = ref();
+const ownersName = useState('ownersName');
+const ownersNumber = useState('ownersNumber');
 const transFilter = ref([]);
 const isLocationCorrect = ref(true);
 const guitarModel = ref('');
 const tempFailsList = ref('');
+const isFormSubmitting = ref(false);
+const isGuitarNameEditMode = ref(true);
 
 const placeChanged = (place) => {
   if (place?.address_components) {
@@ -138,6 +166,14 @@ watch(itemFiltersData.value, () => {
     name: key,
     selected: itemFiltersData.value[key],
   }));
+
+  stateSelectedFilters.value = itemFiltersData.value;
+});
+
+onMounted(() => {
+  if (stateSelectedFilters.value) {
+    itemFiltersData.value = stateSelectedFilters.value;
+  }
 });
 
 const setAiFilter = (data, filter) => {
@@ -181,6 +217,8 @@ const submitForm = async () => {
     isLocationCorrect.value = true;
   }
 
+  isFormSubmitting.value = true;
+
   const { $firestore } = useNuxtApp();
   const colRef = collection($firestore, 'guitars');
 
@@ -216,6 +254,9 @@ const submitForm = async () => {
 
     const addItemModalVisible = useState('addItemModalVisible');
     addItemModalVisible.value = false;
+    isFormSubmitting.value = false;
+    const itemTitle = useState('itemTitle');
+    stateSelectedFilters.value = {};
     window.location.reload();
   } catch (error) {
     console.error('Error adding document to Firestore', error);
@@ -224,7 +265,7 @@ const submitForm = async () => {
 </script>
 
 <style lang="scss" scoped>
-h5 {
+h4 {
   margin: 10px 0 10px 0;
 }
 
@@ -252,8 +293,16 @@ h5 {
   flex-grow: 1;
 }
 
-.product-description-add {
-  flex-basis: 100%;
+.product-description {
+  &-add {
+    flex-basis: 100%;
+  }
+
+  &-hint {
+    margin: 0 0 10px 0;
+    font-style: italic;
+    font-size: 14px;
+  }
 }
 
 .required-text {
@@ -281,6 +330,43 @@ h5 {
 
 .ai-suggestion-input {
   font-size: 12px;
+}
+
+.ai-suggestion-output {
+  flex: 0 0 100%;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-style: italic;
+
+  &-text {
+    border: 1px dashed var(--text-color);
+    border-radius: 10px;
+    margin: 0;
+    padding: 5px 10px;
+    display: inline-block;
+  }
+
+  &-edit {
+    background-image: url('@/assets/icons/edit-pen-icon.svg');
+    filter: invert(var(--invert-value));
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 13px;
+    height: 13px;
+    display: inline-block;
+    cursor: pointer;
+    margin-left: 5px;
+  }
+
+  &-icon {
+    background-image: url('@/assets/icons/artificial-intelligence-ai-chip-icon.svg');
+    filter: invert(var(--invert-value));
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+  }
 }
 
 .description-input {
@@ -316,5 +402,10 @@ h5 {
   width: 100%;
   height: 40px;
   margin: 25px 0 0 0;
+}
+
+.add-from-load-spinner {
+  flex: 0 0 100%;
+  margin: 10px 0 5px 0;
 }
 </style>

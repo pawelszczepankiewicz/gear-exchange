@@ -17,8 +17,10 @@
 useSeoMeta({
   title: 'Muzovo | Help',
   ogTitle: 'Muzovo | Help',
-  description: 'Platforma wymiany gitar używanych.',
-  ogDescription: 'Platforma wymiany gitar używanych.',
+  description:
+    'Jeśli masz jakiś problem z plaftormą lub masz pytania zawsze możesz do nas napisać!',
+  ogDescription:
+    'Jeśli masz jakiś problem z plaftormą lub masz pytania zawsze możesz do nas napisać!',
   ogImage: '/assets/new-logo.png',
   twitterCard: 'summary_large_image',
 });
