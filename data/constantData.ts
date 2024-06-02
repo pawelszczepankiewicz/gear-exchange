@@ -1775,7 +1775,7 @@ export const filtersConstantData = [
     options: [
       {
         name: 'vol',
-        label: { en: 'Volume', pl: 'Głośnośi' },
+        label: { en: 'Volume', pl: 'Głośności' },
       },
       {
         name: 'volton',
@@ -1785,7 +1785,7 @@ export const filtersConstantData = [
         name: 'voltonsplit',
         label: {
           en: 'Volume + Tone with Split',
-          pl: 'Głośności + Tonu z rodzieleniem cewek',
+          pl: 'Głośności + Tonu + Coil Split',
         },
       },
       {
@@ -2440,8 +2440,8 @@ export const filtersConstantData = [
   },
   {
     label: {
-      en: 'Body material (or sides)',
-      pl: 'Materiał korpusu (lub boków)',
+      en: 'Body / sides material',
+      pl: 'Materiał korpusu / boków',
     },
     description: {
       en: 'The material used to build the guitar body (or sides). The material of the neck is given separately.',
@@ -2454,7 +2454,7 @@ export const filtersConstantData = [
   {
     label: {
       en: 'Body top material',
-      pl: 'Materiał powierzchni górnej korpusu',
+      pl: 'Materiał górny korpusu',
     },
     description: {
       en: 'The material used to build the top layer of the guitar.',
@@ -2906,7 +2906,7 @@ export const filtersConstantData = [
     options: [
       {
         name: 'nickiel',
-        label: { en: 'Nickel silver', pl: 'Nikiel-srebrno' },
+        label: { en: 'Nickel silver', pl: 'Nikiel-srebro' },
       },
       {
         name: 'stainlessteel',

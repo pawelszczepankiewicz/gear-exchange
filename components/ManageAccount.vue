@@ -76,7 +76,7 @@ const sendVerifyEmailLink = async () => {
 
 const submitUpdateName = () => {
   updateProfile($auth.currentUser, {
-    displayName: 'Paweł Szczepankiewicz',
+    displayName: newUserName.value,
   })
     .then(() => {
       const toastMessages = useState('toastMessages');

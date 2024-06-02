@@ -176,7 +176,7 @@ const filteredProducts = computed(() => {
   &-text {
     margin: 0;
     border: 1px solid var(--light-color);
-    color: var(--medium-grey);
+    color: var(--filter-text-color);
     padding: 5px;
     font-size: 12px;
     border-radius: 10px;
@@ -188,7 +188,7 @@ const filteredProducts = computed(() => {
 .sort-dropdown {
   border: none;
   margin: 0;
-  color: var(--medium-grey);
+  color: var(--filter-text-color);
   font-size: 12px;
   border-radius: 10px;
   font-style: italic;
