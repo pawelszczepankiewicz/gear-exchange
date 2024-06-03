@@ -48,29 +48,30 @@ let transitioning = ref(false);
 let showImageModal = ref(false);
 let modalImage = ref();
 let inner = ref();
+const productImages = ref(props.imagesUrls);
 const modalImageRef = ref();
 
 const currentIndex = ref(0);
 
 const openImageModal = (index) => {
   currentIndex.value = index;
-  modalImage.value = props.imagesUrls[currentIndex.value];
+  modalImage.value = productImages.value[currentIndex.value];
   showImageModal.value = true;
 };
 
 const nextImage = () => {
-  if (currentIndex.value < props.imagesUrls?.length - 1) {
+  if (currentIndex.value < productImages.value?.length - 1) {
     currentIndex.value++;
   } else {
     currentIndex.value = 0;
   }
 
-  modalImage.value = props.imagesUrls[currentIndex.value];
+  modalImage.value = productImages.value[currentIndex.value];
 };
 
 const setStep = async () => {
   const innerWidth = inner.value.scrollWidth;
-  const totalCards = props.imagesUrls.length;
+  const totalCards = productImages.value.length;
   step.value = `${innerWidth / totalCards}px`;
 };
 
@@ -82,8 +83,8 @@ const next = () => {
   moveLeft();
 
   afterTransition(() => {
-    const card = props.imagesUrls.shift();
-    props.imagesUrls.push(card);
+    const card = productImages.value.shift();
+    productImages.value.push(card);
     resetTranslate();
     transitioning.value = false;
   });
@@ -97,8 +98,8 @@ const prev = () => {
   moveRight();
 
   afterTransition(() => {
-    const card = props.imagesUrls.pop();
-    props.imagesUrls.unshift(card);
+    const card = productImages.value.pop();
+    productImages.value.unshift(card);
     resetTranslate();
     transitioning.value = false;
   });
@@ -106,15 +107,13 @@ const prev = () => {
 
 const moveLeft = () => {
   innerStyles.value = {
-    transform: `translateX(-${step.value})
-                    translateX(-${step.value})`,
+    transform: `translateX(-${step.value})`,
   };
 };
 
 const moveRight = () => {
   innerStyles.value = {
-    transform: `translateX(${step.value})
-                    translateX(-${step.value})`,
+    transform: `translateX(${step.value})`,
   };
 };
 
@@ -129,7 +128,7 @@ const afterTransition = (callback) => {
 const resetTranslate = () => {
   innerStyles.value = {
     transition: 'none',
-    transform: `translateX(-${step.value})`,
+    transform: `translateX(0)`,
   };
 };
 
