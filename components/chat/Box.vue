@@ -13,7 +13,6 @@
         src="/assets//guitar-bg.jpg"
         alt="Guitar"
       />
-
       <p
         class="chat-product-name"
         :class="{ archived: currentUserChatProduct.archived }"
@@ -223,7 +222,7 @@ const send = () => {
 }
 
 .archived {
-  color: var(--light-grey-color);
+  color: var(--archived-text);
 }
 
 .chat-messages {

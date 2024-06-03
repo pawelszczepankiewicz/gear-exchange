@@ -13,12 +13,18 @@
       @confirm="submitUpdateName"
       @cancel="showChangeNameModal = false"
     >
+      <p class="username-input-text">{{ $t('minChar') }}</p>
       <input
         class="username-input"
         type="text"
         maxlength="100"
         v-model="newUserName"
+        minlength="3"
+        @blur="checkUsername"
       />
+      <p v-if="usernameError" class="username-input-error">
+        {{ $t('inputCorrectValue') }}
+      </p>
     </BasicModal>
     <p class="delete-button" @click="showDeleteAccountModal = true">
       {{ $t('deleteAccount') }}
@@ -64,6 +70,7 @@ const showDeleteAccountModal = ref(false);
 const showChangeNameModal = ref(false);
 const showVerifyEmailLink = ref(true);
 const newUserName = ref('');
+const usernameError = ref(false);
 
 const sendVerifyEmailLink = async () => {
   try {
@@ -74,7 +81,23 @@ const sendVerifyEmailLink = async () => {
   }
 };
 
+const checkUsername = () => {
+  const usernameValue = newUserName.value.trim();
+
+  const regex = /^[a-zA-Z]*$/;
+
+  // Replace any non-alphabetic character with an empty string
+  if (!regex.test(usernameValue) || usernameValue.length < 3) {
+    usernameError.value = true;
+    return;
+  } else {
+    usernameError.value = false;
+  }
+};
+
 const submitUpdateName = () => {
+  if (usernameError.value) return;
+
   updateProfile($auth.currentUser, {
     displayName: newUserName.value,
   })
@@ -145,6 +168,19 @@ const deleteUser = async () => {
 .username-input {
   @include input-primary;
   width: 80%;
+
+  &-text {
+    margin: 0 0 10px 0;
+    font-style: italic;
+    font-size: 14px;
+  }
+
+  &-error {
+    color: var(--warning-color);
+    margin: 5px 0 0 0;
+    font-style: italic;
+    font-size: 14px;
+  }
 }
 
 .delete-button {

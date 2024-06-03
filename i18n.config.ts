@@ -124,6 +124,8 @@ export default defineI18nConfig(() => ({
       aiAvaiable: 'Podpowiedzi dostępne dla pól',
       descriptionHint:
         'Dodaj takie informacje jak: stan techniczny i wizualny gitary, ewentualne modyfikacje, informacja o możliwości zobaczenia gitary, informacja o możliwości wysyłki, ewentualne akcesoria (pokrowiec, case, stroik, pasek), informacja czy gitara jest po przeglądzie lutnicznym, itd.',
+      minChar: 'Minimum 3 znaki',
+      inputCorrectValue: 'Wprowadź poprawną warotść',
     },
     en: {
       headerSubttitle: 'Guitars offers',
@@ -248,6 +250,8 @@ export default defineI18nConfig(() => ({
       aiAvaiable: 'Suggestion avaiable for fields',
       descriptionHint:
         'Add information such as: technical and visual condition of the guitar, possible modifications, information about the possibility of try the guitar in person, information about the possibility of shipping, included accessories (gigbag, tuner, strings, strap), information about recent luthiers visits, etc.',
+      minChar: 'Minimum 3 characters',
+      inputCorrectValue: 'Input correct value',
     },
   },
 }));

@@ -21,6 +21,7 @@
   --my-chat-message-color: #e9f2fd;
   --other-chat-message-color: #f3f3f3;
   --input-background: #ffffff;
+  --archived-text: #e2dadb;
 }
 
 [data-theme='dark'] {
@@ -38,6 +39,7 @@
   --other-chat-message-color: #3b3b3b;
   --input-background: #333;
   --filter-text-color: #ffffff;
+  --archived-text: #575757;
 }
 
 body {

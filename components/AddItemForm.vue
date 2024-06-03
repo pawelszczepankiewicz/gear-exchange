@@ -86,6 +86,7 @@
       @keydown.enter.prevent="
         guitarModel ? (isGuitarNameEditMode = false) : () => {}
       "
+      @blur="guitarModel ? (isGuitarNameEditMode = false) : () => {}"
     />
     <div class="ai-suggestion-output" v-else>
       <p class="ai-suggestion-output-text" @click="isGuitarNameEditMode = true">
