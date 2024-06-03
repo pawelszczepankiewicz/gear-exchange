@@ -53,14 +53,17 @@
 
 <script setup lang="ts">
 const { user } = useUser();
-const route = useRoute();
 const filters = useState('filters');
 
-const currentProduct = await useSingleProduct(route.params.id);
+const props = defineProps({
+  product: {
+    type: Object,
+  },
+});
 
 const { locale } = useI18n();
 
-const product = ref(currentProduct.product);
+const product = ref(props.product);
 const showNumber = ref(false);
 
 const getFilterName = (selectedFilter: SelectedFilter) => {
@@ -104,11 +107,7 @@ const initializeNewChat = (product) => {
   width: 100%;
   max-width: 1000px;
   border-radius: 25px;
-  // border: 1px solid var(--light-color);
   box-sizing: border-box;
-  // -webkit-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
-  // -moz-box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
-  // box-shadow: 3px 6px 19px -8px rgba(66, 68, 90, 1);
 
   :deep(.product-image) {
     height: auto;

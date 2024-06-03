@@ -5,7 +5,7 @@
       :class="sender ? 'my-flex-message' : 'other-flex-message'"
     >
       <div class="message-wrapper">
-        <p class="chat-username">{{ user.substring(0, user.indexOf(' ')) }}</p>
+        <p class="chat-username">{{ chatName }}</p>
         <div :class="sender ? 'my-message' : 'other-message'">
           <slot />
         </div>
@@ -19,6 +19,12 @@ const props = defineProps({
   photoUrl: { type: String, default: '' },
   user: { type: String, default: '' },
   sender: { type: Boolean, default: false },
+});
+
+const chatName = computed(() => {
+  return (
+    props.user?.substring(0, props.user.indexOf(' ')) || props.user || 'Anon'
+  );
 });
 </script>
 

@@ -1,10 +1,6 @@
 <template>
   <div class="product-details-page">
-    <ProductDetails
-      v-if="product"
-      :product="product.product"
-      :key="product.product.id"
-    />
+    <ProductDetails v-if="fetchedProduct" :product="product.product" />
   </div>
 </template>
 
@@ -20,11 +16,23 @@ useSeoMeta({
 
 const route = useRoute();
 const router = useRouter();
-const product = ref();
+const product = ref(null);
+const error = ref(null);
+
+const fetchProduct = async () => {
+  try {
+    product.value = await useSingleProduct(route.params.id);
+  } catch (error) {
+    error.value = error;
+  }
+};
+
+const fetchedProduct = computed(() => product?.value?.product || null);
 
 onMounted(async () => {
-  product.value = await useSingleProduct(route.params.id);
-  if (!product.value.product) {
+  await fetchProduct();
+
+  if (error.value || !product.value.product) {
     router.push('/');
   }
 });
