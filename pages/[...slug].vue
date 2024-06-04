@@ -13,7 +13,7 @@ useSeoMeta({
     'Wygląda na to, że nie odnaleziono strony, której szukasz. Wróć na stronę główną.',
   ogDescription:
     'Wygląda na to, że nie odnaleziono strony, której szukasz. Wróć na stronę główną.',
-  ogImage: '/assets/new-logo.png',
+  ogImage: 'https://www.muzovo.pl/guitars-tw-bg.jpg',
   twitterCard: 'summary_large_image',
 });
 </script>

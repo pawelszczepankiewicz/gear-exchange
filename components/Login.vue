@@ -1,7 +1,13 @@
 <template>
   <form class="login-form" v-if="!user" @submit.prevent="loginUser">
     <input type="email" name="email" id="email" v-model="email" />
-    <input type="password" name="password" id="password" v-model="password" />
+    <input
+      type="password"
+      name="password"
+      id="password"
+      v-model="password"
+      autocomplete="current-password"
+    />
     <button class="login-button" type="submit">{{ $t('login') }}</button>
     <p v-if="error" class="login-error-meassage">{{ $t('loginError') }}</p>
   </form>
@@ -12,9 +18,9 @@ const email = ref();
 const password = ref();
 const { login, error } = useLogin();
 const loginUser = async () => {
-  await login(email.value, password.value);
-
-  if (error.value) {
+  try {
+    await login(email.value, password.value);
+  } catch (error) {
     console.log('Login failed');
   }
 };

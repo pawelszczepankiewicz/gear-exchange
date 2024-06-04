@@ -10,7 +10,7 @@ useSeoMeta({
   ogTitle: 'Muzovo | Szczegóły oferty',
   description: 'Platforma wymiany gitar używanych.',
   ogDescription: 'Platforma wymiany gitar używanych.',
-  ogImage: '/assets/new-logo.png',
+  ogImage: 'https://www.muzovo.pl/guitars-tw-bg.jpg',
   twitterCard: 'summary_large_image',
 });
 
