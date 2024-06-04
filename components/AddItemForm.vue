@@ -256,7 +256,6 @@ const submitForm = async () => {
     const addItemModalVisible = useState('addItemModalVisible');
     addItemModalVisible.value = false;
     isFormSubmitting.value = false;
-    const itemTitle = useState('itemTitle');
     stateSelectedFilters.value = {};
     window.location.reload();
   } catch (error) {

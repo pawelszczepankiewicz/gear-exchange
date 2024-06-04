@@ -1,6 +1,6 @@
 <template>
   <div class="mini-product-card">
-    <div class="mini-image-wrapper">
+    <div v-if="!product.archived" class="mini-image-wrapper">
       <img
         v-if="product.images?.[0]?.url"
         class="mini-product-image"
@@ -118,6 +118,7 @@ const deleteProduct = async (product) => {
       archivedDate: Date.now(),
     });
     closeDeleteModal();
+    window.location.reload();
   } catch (error) {
     console.error('Cannot delete');
   }

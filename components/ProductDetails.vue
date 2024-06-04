@@ -4,6 +4,9 @@
     <h1 class="product-title">
       {{ product.name.slice(0, 150) }}
     </h1>
+    <p v-if="product.archived" class="archived-pdp">
+      {{ $t('offerArchived') }}
+    </p>
     <ProductImages :product="product" />
     <div class="product-description">
       <div class="price-fav">
@@ -191,6 +194,17 @@ const initializeNewChat = (product) => {
     text-decoration: none;
     color: var(--dark-blue);
   }
+}
+
+.archived-pdp {
+  margin: 10px 0;
+  padding: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  border: 1px solid var(--dark-color);
+  border-radius: 5px;
+  color: var(--text-color);
 }
 
 .chat-button {

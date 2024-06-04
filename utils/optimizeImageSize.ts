@@ -1,4 +1,8 @@
-export default function optimizeImageSize(file, maxWidth, maxHeight): Blob {
+export default function optimizeImageSize(
+  file: File,
+  maxWidth: number,
+  maxHeight: number
+): Promise<Blob> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
@@ -10,10 +14,12 @@ export default function optimizeImageSize(file, maxWidth, maxHeight): Blob {
       );
       canvas.width = img.width * scaleFactor;
       canvas.height = img.height * scaleFactor;
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      canvas.toBlob((blob) => {
-        resolve(blob);
-      }, file.type);
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob((blob) => {
+          resolve(blob);
+        }, 'image/webp');
+      }
     };
     img.onerror = (error) => {
       reject(error);
