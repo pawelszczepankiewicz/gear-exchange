@@ -4,6 +4,7 @@ import { getAuth } from 'firebase/auth';
 import { getDatabase } from 'firebase/database';
 import { getAnalytics } from 'firebase/analytics';
 import * as firebaseui from 'firebaseui';
+import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 import 'firebaseui/dist/firebaseui.css';
 
 export default defineNuxtPlugin((nuxtApp) => {
@@ -26,6 +27,16 @@ export default defineNuxtPlugin((nuxtApp) => {
   const auth = getAuth(app);
   const fbui = new firebaseui.auth.AuthUI(auth);
   const analytics = getAnalytics(app);
+
+  const appCheck = initializeAppCheck(app, {
+    provider: new ReCaptchaV3Provider(
+      '6LerXPApAAAAAL4_KHgWjCpdCX8EpbJGcm2S3KL2'
+    ),
+
+    // Optional argument. If true, the SDK automatically refreshes App Check
+    // tokens as needed.
+    isTokenAutoRefreshEnabled: true,
+  });
 
   nuxtApp.vueApp.provide('firestore', firestore);
   nuxtApp.provide('firestore', firestore);

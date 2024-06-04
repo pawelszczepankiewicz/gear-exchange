@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
 export default defineNuxtConfig({
   devtools: { enabled: true },
   css: ['~/assets/css/main.scss'],
@@ -38,7 +39,10 @@ export default defineNuxtConfig({
     head: {
       script: [
         {
-          src: 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBZ8OobxzBCMD95XwgxZtrIi-C_z2M6Eko&loading=async&libraries=places',
+          src:
+            process.env.NODE_ENV === 'development'
+              ? 'https://maps.googleapis.com/maps/api/js?key=AIzaSyD6a01xPTpydiEC-jh_XJb9FIywODdIy_0&loading=async&libraries=places'
+              : 'https://maps.googleapis.com/maps/api/js?key=AIzaSyBZ8OobxzBCMD95XwgxZtrIi-C_z2M6Eko&loading=async&libraries=places',
           async: true,
         },
       ],
