@@ -43,6 +43,7 @@ const acceptCookies = () => {
   -moz-box-shadow: 0px 5px 24px 0px rgba(66, 68, 90, 1);
   box-shadow: 0px 5px 24px 0px rgba(66, 68, 90, 1);
   font-size: 14px;
+  z-index: 999;
 
   p {
     margin: 5px 10px 10px 10px;

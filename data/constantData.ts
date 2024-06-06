@@ -268,8 +268,8 @@ const materialTypes = [
   {
     name: 'other',
     label: {
-      en: 'Not specified',
-      pl: 'Nie podano',
+      en: 'Not specified / Other',
+      pl: 'Nie podano / Inne',
     },
   },
 ];
@@ -410,8 +410,8 @@ export const filtersConstantData = [
       {
         name: 'other',
         label: {
-          en: 'Not specified',
-          pl: 'Nie podano',
+          en: 'Not specified / Other',
+          pl: 'Nie podano / Inne',
         },
       },
     ],
@@ -986,8 +986,8 @@ export const filtersConstantData = [
       {
         name: 'other',
         label: {
-          en: 'Not specified',
-          pl: 'Nie podano',
+          en: 'Not specified / Other',
+          pl: 'Nie podano / Inne',
         },
       },
     ],
@@ -1095,8 +1095,8 @@ export const filtersConstantData = [
       {
         name: 'other',
         label: {
-          en: 'Not specified',
-          pl: 'Nie podano',
+          en: 'Not specified / Other',
+          pl: 'Nie podano / Inne',
         },
       },
     ],
@@ -1326,8 +1326,8 @@ export const filtersConstantData = [
       {
         name: 'other',
         label: {
-          en: 'Not specified',
-          pl: 'Nie podano',
+          en: 'Not specified / Other',
+          pl: 'Nie podano / Inne',
         },
       },
     ],
@@ -1438,8 +1438,8 @@ export const filtersConstantData = [
       {
         name: 'other',
         label: {
-          en: 'Not specified',
-          pl: 'Nie podano',
+          en: 'Not specified / Other',
+          pl: 'Nie podano / Inne',
         },
       },
     ],
@@ -1474,8 +1474,8 @@ export const filtersConstantData = [
       {
         name: 'other',
         label: {
-          en: 'Not specified',
-          pl: 'Nie podano',
+          en: 'Not specified / Other',
+          pl: 'Nie podano / Inne',
         },
       },
     ],
@@ -1649,8 +1649,8 @@ export const filtersConstantData = [
       {
         name: 'other',
         label: {
-          en: 'Not specified',
-          pl: 'Nie podano',
+          en: 'Not specified / Other',
+          pl: 'Nie podano / Inne',
         },
       },
     ],
@@ -1756,7 +1756,7 @@ export const filtersConstantData = [
       },
 
       {
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
         name: 'other',
       },
     ],
@@ -1789,7 +1789,7 @@ export const filtersConstantData = [
         },
       },
       {
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
         name: 'other',
       },
     ],
@@ -1819,7 +1819,7 @@ export const filtersConstantData = [
         label: { en: '5-way', pl: '5-pozycyjny' },
       },
       {
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
         name: 'other',
       },
     ],
@@ -1850,7 +1850,7 @@ export const filtersConstantData = [
         name: 'resonanceBox',
       },
       {
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
         name: 'other',
       },
     ],
@@ -2156,7 +2156,7 @@ export const filtersConstantData = [
         label: { en: 'Variable (fan-fret)', pl: 'Zmienna (wachlarzowe)' },
       },
       {
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
         name: 'other',
       },
     ],
@@ -2230,7 +2230,7 @@ export const filtersConstantData = [
         label: { en: 'Evertune', pl: 'Evertune' },
       },
       {
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
         name: 'other',
       },
     ],
@@ -2307,7 +2307,7 @@ export const filtersConstantData = [
         name: 'natural',
       },
       {
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
         name: 'other',
       },
     ],
@@ -2337,7 +2337,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     name: 'stockType',
@@ -2421,7 +2421,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
   },
@@ -2494,7 +2494,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     sortOrder: 18,
@@ -2536,7 +2536,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     sortOrder: 19,
@@ -2566,7 +2566,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     sortOrder: 20,
@@ -2592,7 +2592,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     sortOrder: 21,
@@ -2786,7 +2786,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     sortOrder: 22,
@@ -2808,7 +2808,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     sortOrder: 23,
@@ -2854,7 +2854,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     sortOrder: 24,
@@ -2888,7 +2888,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     sortOrder: 24,
@@ -2926,7 +2926,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     sortOrder: 24,
@@ -2968,7 +2968,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     sortOrder: 24,
@@ -3010,7 +3010,7 @@ export const filtersConstantData = [
       },
       {
         name: 'other',
-        label: { en: 'Not specified', pl: 'Nie podano' },
+        label: { en: 'Not specified / Other', pl: 'Nie podano / Inne' },
       },
     ],
     sortOrder: 25,

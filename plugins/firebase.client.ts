@@ -1,7 +1,7 @@
 import { initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
-import { getDatabase } from 'firebase/database';
+import { Firestore, getFirestore } from 'firebase/firestore';
+import { getAuth, type Auth } from 'firebase/auth';
+import { Database, getDatabase } from 'firebase/database';
 import { getAnalytics } from 'firebase/analytics';
 import * as firebaseui from 'firebaseui';
 import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
@@ -22,9 +22,9 @@ export default defineNuxtPlugin((nuxtApp) => {
   };
 
   const app = initializeApp(firebaseConfig);
-  const firestore = getFirestore(app);
-  const database = getDatabase(app);
-  const auth = getAuth(app);
+  const firestore: Firestore = getFirestore(app);
+  const database: Database = getDatabase(app);
+  const auth: Auth = getAuth(app);
   const fbui = new firebaseui.auth.AuthUI(auth);
   const analytics = getAnalytics(app);
 
@@ -44,8 +44,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.provide('database', database);
   nuxtApp.provide('database', database);
 
-  nuxtApp.vueApp.provide('auth', auth);
-  nuxtApp.provide('auth', auth);
+  nuxtApp.vueApp.provide('auth', auth as Auth);
+  nuxtApp.provide('auth', auth as Auth);
 
   nuxtApp.vueApp.provide('fbui', fbui);
   nuxtApp.provide('fbui', fbui);

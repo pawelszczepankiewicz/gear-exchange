@@ -34,7 +34,7 @@ export default defineI18nConfig(() => ({
       required: 'Wymagane',
       offerAddImages: 'Dodaj zdjęcia (kliknij by ustawić jako główne)',
       offerFiltersInfo:
-        'Uzupełnij tylko filtry, które dotyczą Twojej gitary. Im więcej informacji dodasz tym łatwiej będzie ją znaleźć. Pozostałe filtry pozostaw puste. Możesz użyć podpowiedzi AI dla poszczególnych pól podając model gitary w polu poniżej, jednak miej na uwadze, że mogę one być błędne.',
+        'Uzupełnij tylko filtry, które dotyczą Twojej gitary. Im więcej informacji dodasz tym łatwiej będzie ją znaleźć. Pozostałe filtry pozostaw puste. Możesz użyć podpowiedzi AI dla poszczególnych pól podając model gitary w polu poniżej, jednak miej na uwadze, że mogą one być błędne.',
       add: 'Dodaj',
       yes: 'Tak',
       no: 'Nie',
@@ -126,6 +126,8 @@ export default defineI18nConfig(() => ({
         'Dodaj takie informacje jak: stan techniczny i wizualny gitary, ewentualne modyfikacje, informacja o możliwości zobaczenia gitary, informacja o możliwości wysyłki, ewentualne akcesoria (pokrowiec, case, stroik, pasek), informacja czy gitara jest po przeglądzie lutnicznym, itd.',
       minChar: 'Minimum 3 znaki',
       inputCorrectValue: 'Wprowadź poprawną warotść',
+      glossary: 'Słownik gitarowy',
+      searchGlossary: 'Szukaj w słowniku...',
     },
     en: {
       headerSubttitle: 'Guitars offers',
@@ -252,6 +254,8 @@ export default defineI18nConfig(() => ({
         'Add information such as: technical and visual condition of the guitar, possible modifications, information about the possibility of try the guitar in person, information about the possibility of shipping, included accessories (gigbag, tuner, strings, strap), information about recent luthiers visits, etc.',
       minChar: 'Minimum 3 characters',
       inputCorrectValue: 'Input correct value',
+      glossary: 'Guitar glossary',
+      searchGlossary: 'Search glossary...',
     },
   },
 }));
