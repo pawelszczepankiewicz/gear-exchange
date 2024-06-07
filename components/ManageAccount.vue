@@ -84,10 +84,8 @@ const sendVerifyEmailLink = async () => {
 const checkUsername = () => {
   const usernameValue = newUserName.value.trim();
 
-  const regex = /^[a-zA-Z]*$/;
-
   // Replace any non-alphabetic character with an empty string
-  if (!regex.test(usernameValue) || usernameValue.length < 3) {
+  if (usernameValue.length < 3) {
     usernameError.value = true;
     return;
   } else {

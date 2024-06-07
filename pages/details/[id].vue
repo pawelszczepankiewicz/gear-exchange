@@ -5,19 +5,23 @@
 </template>
 
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Muzovo | Szczegóły oferty',
-  ogTitle: 'Muzovo | Szczegóły oferty',
-  description: 'Platforma wymiany gitar używanych.',
-  ogDescription: 'Platforma wymiany gitar używanych.',
-  ogImage: 'https://www.muzovo.pl/guitars-tw-bg.jpg',
-  twitterCard: 'summary_large_image',
-});
-
 const route = useRoute();
 const router = useRouter();
 const product = ref(null);
 const error = ref(null);
+const fetchedProduct = computed(() => product?.value?.product || null);
+
+useSeoMeta({
+  title: () => `Muzovo | Szczegóły oferty`,
+  ogTitle: 'Muzovo | Szczegóły oferty',
+  description: 'Kup lub sprzedaj gitarę. Zobacz szczegóły wystawionej oferty.',
+  ogDescription:
+    'Kup lub sprzedaj gitarę. Zobacz szczegóły wystawionej oferty.',
+  ogImage: () =>
+    fetchedProduct.value?.images[0].url ||
+    'https://www.muzovo.pl/guitars-tw-bg.jpg',
+  twitterCard: 'summary_large_image',
+});
 
 const fetchProduct = async () => {
   try {
@@ -27,11 +31,8 @@ const fetchProduct = async () => {
   }
 };
 
-const fetchedProduct = computed(() => product?.value?.product || null);
-
 onMounted(async () => {
   await fetchProduct();
-
   if (error.value || !product.value.product) {
     router.push('/');
   }

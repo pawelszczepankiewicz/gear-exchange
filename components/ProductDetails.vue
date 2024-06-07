@@ -49,6 +49,9 @@
           class="chat-button"
         ></button>
       </div>
+      <div v-else-if="!user" class="login-to-see">
+        {{ $t('logToSeeContactInfo') }}
+      </div>
     </div>
     <OffersFromSeller :user-id="product.userId" />
   </div>
@@ -216,5 +219,14 @@ const initializeNewChat = (product) => {
   background-size: 40px;
   background-position: center;
   background-image: url('@/assets/icons/speech-bubble-icon.svg');
+}
+
+.login-to-see {
+  border: 1px solid var(--light-color);
+  color: var(--medium-grey);
+  font-style: italic;
+  text-align: center;
+  padding: 13px;
+  border-radius: 10px;
 }
 </style>

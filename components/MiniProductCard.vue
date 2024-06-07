@@ -1,13 +1,13 @@
 <template>
   <div class="mini-product-card">
     <div v-if="!product.archived" class="mini-image-wrapper">
-      <img
+      <NuxtImg
         v-if="product.images?.[0]?.url"
         class="mini-product-image"
         :src="product.images[0].url"
         alt="Guitar"
       />
-      <img
+      <NuxtImg
         v-else
         class="mini-product-image"
         src="/assets/guitar-bg.jpg"

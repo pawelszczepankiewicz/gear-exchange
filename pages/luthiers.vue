@@ -21,7 +21,7 @@
     >
       <div class="luthiers-card">
         <div class="luthiers-card-img-contact">
-          <img
+          <NuxtImg
             class="luthiers-card-image"
             :src="luthier.profilePictureUrl"
             loading="lazy"

@@ -2,12 +2,12 @@
   <div ref="chatboxRef" class="chat-box">
     <span class="close-chat-button" @click="isChatboxOpen = false"></span>
     <div v-if="currentUserChatProduct" class="chat-product-info">
-      <img
+      <NuxtImg
         v-if="currentUserChatProduct?.images?.[0]?.url"
         class="chat-product-image"
         :src="currentUserChatProduct.images[0].url"
       />
-      <img
+      <NuxtImg
         v-else
         class="chat-product-image"
         src="/assets//guitar-bg.jpg"

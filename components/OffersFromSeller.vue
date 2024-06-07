@@ -4,14 +4,14 @@
     <div v-for="product in userProducts" class="user-products-card">
       <NuxtLink :to="localePath(`/details/${product.id}`)">
         <div class="user-products-image">
-          <img
+          <NuxtImg
             v-if="!product.images?.[0]?.url"
             class="product-image"
             src="/assets//guitar-bg.jpg"
             :alt="product.name"
             loading="lazy"
           />
-          <img
+          <NuxtImg
             v-else
             class="product-image"
             :src="product.images[0].url"

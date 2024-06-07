@@ -3,11 +3,11 @@
     <NuxtLink :to="localePath(`/details/${product.id}`)">
       <div class="inner" ref="inner" :style="innerStyles">
         <div class="card" v-for="(image, index) in imagesUrls" :key="image.url">
-          <img
+          <NuxtImg
             class="product-image-carousel"
             :src="image.url"
             @click="openImageModal(index)"
-            loading="lazy"
+            :loading="index === 0 ? 'eager' : 'lazy'"
           />
         </div>
       </div>

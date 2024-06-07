@@ -2,13 +2,13 @@
   <div v-if="product && !product.archived" class="mini-product-card">
     <NuxtLink :to="localePath(`/details/${product.id}`)" @click="closeSidebar">
       <div class="mini-image-wrapper">
-        <img
+        <NuxtImg
           v-if="product.images?.[0]?.url"
           class="mini-product-image"
           :src="product.images[0].url"
           alt="Guitar"
         />
-        <img
+        <NuxtImg
           v-else
           class="mini-product-image"
           src="/assets/guitar-bg.jpg"

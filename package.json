@@ -12,6 +12,7 @@
     "deploy": "npm run build -- --preset=firebase && firebase deploy"
   },
   "dependencies": {
+    "@nuxt/image": "^1.7.0",
     "@nuxtjs/i18n": "^8.3.1",
     "firebase": "^10.11.0",
     "firebase-functions": "^4.9.0",

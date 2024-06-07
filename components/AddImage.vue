@@ -6,7 +6,7 @@
         v-for="(image, index) in tempImages"
         :key="index"
       >
-        <img
+        <NuxtImg
           class="added-image"
           :key="index"
           :src="image.url"

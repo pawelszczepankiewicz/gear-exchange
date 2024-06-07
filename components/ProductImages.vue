@@ -4,7 +4,7 @@
       v-if="!product.images?.[0]?.url"
       :to="localePath(`/details/${product.id}`)"
     >
-      <img
+      <NuxtImg
         class="product-image"
         src="/assets//guitar-bg.jpg"
         :alt="product.name"
@@ -18,7 +18,7 @@
       :key="product.id"
     />
     <NuxtLink v-else :to="localePath(`/details/${product.id}`)">
-      <img
+      <NuxtImg
         class="product-image"
         :src="product.images[0].url"
         :alt="product.name"
@@ -31,7 +31,7 @@
       :show-buttons="false"
       @cancel="showSingleImageModal = false"
     >
-      <img
+      <NuxtImg
         class="product-image-modal"
         :src="product.images[0].url"
         :alt="product.name"
