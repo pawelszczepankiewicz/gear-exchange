@@ -31,7 +31,7 @@
         </div>
         <p
           class="filters-sidebar-option"
-          v-for="option in filter.options"
+          v-for="option in getSortedOptions(filter)"
           :key="option.name"
         >
           <label
@@ -81,6 +81,34 @@ const toggleFilersSidebar = () => {
 };
 
 const filters = useState('filters');
+
+const getSortedOptions = (filter) => {
+  if (
+    filter.name == 'neck' ||
+    filter.name == 'topBody' ||
+    filter.name == 'body' ||
+    filter.name == 'freatboard'
+  ) {
+    return filter.options.sort((a, b) => {
+      if (a.name === 'other') {
+        return 1;
+      }
+      if (b.name === 'other') {
+        return -1;
+      }
+
+      if (a.label[locale.value] < b.label[locale.value]) {
+        return -1;
+      }
+      if (a.label[locale.value] > b.label[locale.value]) {
+        return 1;
+      }
+      return 0;
+    });
+  } else {
+    return filter.options;
+  }
+};
 
 onMounted(async () => {
   // if (window.innerWidth > 1000) {
