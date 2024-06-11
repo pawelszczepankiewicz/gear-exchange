@@ -192,7 +192,7 @@ const filteredProducts = computed(() => {
   font-size: 12px;
   border-radius: 10px;
   font-style: italic;
-  background-color: transparent;
+  background-color: var(--background-color);
   text-align: center;
 
   &:focus {

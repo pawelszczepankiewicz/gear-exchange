@@ -33,7 +33,11 @@
         v-if="user && user.uid != product.userId"
         class="contact-button-wrapper"
       >
-        <button @click="showNumber = true" class="contact-button">
+        <button
+          v-if="product.owner?.number"
+          @click="showNumber = true"
+          class="contact-button"
+        >
           <span v-if="!showNumber">{{ $t('callOrSms') }}</span
           ><span v-else
             ><a

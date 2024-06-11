@@ -14,7 +14,7 @@
     </NuxtLink>
     <button class="previous-button" @click="prev"></button>
     <button class="next-button" @click="next"></button>
-    <BasicModal
+    <LazyBasicModal
       v-if="showImageModal"
       :show-buttons="false"
       @cancel="showImageModal = false"
@@ -27,7 +27,7 @@
         @click="nextImage"
       />
       <p @click="nextImage" class="click-next-text">{{ $t('clickForNext') }}</p>
-    </BasicModal>
+    </LazyBasicModal>
   </div>
 </template>
 
@@ -40,6 +40,13 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+});
+
+useHead({
+  link: [
+    { rel: 'preconnect', href: 'https://firebasestorage.googleapis.com' },
+    { rel: 'dns-prefetch', href: 'https://firebasestorage.googleapis.com' },
+  ],
 });
 
 let innerStyles = ref({});

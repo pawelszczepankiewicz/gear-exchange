@@ -23,6 +23,12 @@ const getThreeMonthsAgo = () => {
   return now.getTime();
 };
 
+watch(documents, () => {
+  const notArchived = documents.value.filter((doc) => !doc.archived);
+  const limitOffers = useState('limitOffers');
+  limitOffers.value = notArchived.length;
+});
+
 try {
   const q = query(
     collection($firestore, 'guitars'),

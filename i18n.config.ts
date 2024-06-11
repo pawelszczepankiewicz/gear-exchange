@@ -128,6 +128,7 @@ export default defineI18nConfig(() => ({
       inputCorrectValue: 'Wprowadź poprawną warotść',
       glossary: 'Słownik gitarowy',
       searchGlossary: 'Szukaj w słowniku...',
+      offersLimit: 'Osiągnięto limit ogłoszeń',
     },
     en: {
       headerSubttitle: 'Guitars offers',
@@ -256,6 +257,7 @@ export default defineI18nConfig(() => ({
       inputCorrectValue: 'Input correct value',
       glossary: 'Guitar glossary',
       searchGlossary: 'Search glossary...',
+      offersLimit: 'Offers limit reached',
     },
   },
 }));

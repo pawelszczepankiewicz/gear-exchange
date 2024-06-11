@@ -11,7 +11,10 @@
         :button-text="$t('addOffers')"
         :title="$t('addOffers')"
       >
-        <AddItemForm />
+        <AddItemForm v-if="limitOffers < 11" />
+        <div v-else class="limit-offers">
+          <p class="limit-offers-text">{{ $t('offersLimit') }}</p>
+        </div>
       </AddItemModal>
       <div class="verify-to-add" v-if="user && !user.emailVerified">
         {{ $t('verifyEmailToAdd') }}
@@ -61,11 +64,13 @@ const hideAccountSidebar = () => {
   accoutSidebarHidden.value = true;
 };
 
-onMounted(() => {
-  if (window.innerWidth > 1000) {
-    accoutSidebarHidden.value = false;
-  }
-});
+const limitOffers = useState('limitOffers');
+
+// onMounted(() => {
+//   if (window.innerWidth > 1000) {
+//     accoutSidebarHidden.value = false;
+//   }
+// });
 </script>
 
 <style lang="scss" scoped>
@@ -162,5 +167,20 @@ onMounted(() => {
 
 .account-auth {
   margin: auto 0;
+}
+
+.limit-offers {
+  text-align: center;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &-text {
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 500;
+    margin: 0;
+  }
 }
 </style>

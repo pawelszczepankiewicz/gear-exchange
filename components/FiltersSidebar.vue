@@ -83,16 +83,9 @@ const toggleFilersSidebar = () => {
 const filters = useState('filters');
 
 onMounted(async () => {
-  if (window.innerWidth > 1000) {
-    filtersSidebarHidden.value = false;
-  }
-
-  // TEMP for adding sample products
-  //const filters = useState<Filter[]>('filters');
-  // const products = useState('filters');
-  // filters.value.forEach(async (product) => {
-  //   await addDoc(colRef, product);
-  // });
+  // if (window.innerWidth > 1000) {
+  //   filtersSidebarHidden.value = false;
+  // }
 });
 
 const placeChanged = (place) => {

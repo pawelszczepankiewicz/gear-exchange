@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
 export default defineNuxtConfig({
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   css: ['~/assets/css/main.scss'],
 
   vite: {
@@ -59,7 +59,7 @@ export default defineNuxtConfig({
       ],
     },
   },
-  modules: ['@nuxtjs/i18n', "@nuxt/image"],
+  modules: ['@nuxtjs/i18n', '@nuxt/image'],
   i18n: {
     vueI18n: './i18n.config.ts',
     locales: ['pl', 'en'],
