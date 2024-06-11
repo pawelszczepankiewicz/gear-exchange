@@ -18,7 +18,7 @@ useSeoMeta({
   ogDescription:
     'Kup lub sprzedaj gitarę. Zobacz szczegóły wystawionej oferty.',
   ogImage: () =>
-    fetchedProduct.value?.images[0].url ||
+    fetchedProduct.value?.images[0]?.url ||
     'https://www.muzovo.pl/guitars-tw-bg.jpg',
   twitterCard: 'summary_large_image',
 });

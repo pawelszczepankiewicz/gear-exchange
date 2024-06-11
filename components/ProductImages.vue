@@ -1,12 +1,9 @@
 <template>
   <div class="image-wrapper">
-    <NuxtLink
-      v-if="!product.images?.[0]?.url"
-      :to="localePath(`/details/${product.id}`)"
-    >
-      <NuxtImg
+    <NuxtLink v-if="!hasImage" :to="localePath(`/details/${product.id}`)">
+      <img
         class="product-image"
-        src="/assets//guitar-bg.jpg"
+        src="/assets/guitar-bg.jpg"
         :alt="product.name"
         loading="lazy"
       />
@@ -52,6 +49,12 @@ const props = defineProps({
     default: false,
   },
 });
+
+const hasImage = computed(() => {
+  return props.product.images?.[0]?.url;
+});
+
+console.log(props.product.images?.[0]?.url);
 
 const showSingleImageModal = ref(false);
 </script>
