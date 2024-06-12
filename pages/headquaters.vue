@@ -187,6 +187,12 @@ const askForDelete = (image: string, guitar) => {
   }
 };
 
+  // Add all filters
+  // const colRef = collection($firestore, 'filters');
+  // for (const filter of filtersConstantData) {
+  //   await addDoc(colRef, filter);
+  // }
+
 onMounted(async () => {
   const colRefSugg = collection($firestore, 'suggestions');
 

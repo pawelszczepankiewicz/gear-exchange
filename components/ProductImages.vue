@@ -54,8 +54,6 @@ const hasImage = computed(() => {
   return props.product.images?.[0]?.url;
 });
 
-console.log(props.product.images?.[0]?.url);
-
 const showSingleImageModal = ref(false);
 </script>
 
