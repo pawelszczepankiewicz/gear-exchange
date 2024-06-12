@@ -8,6 +8,7 @@
       <!-- this iterates over respients of those chats -->
       <div
         v-for="(mes, recId) in message"
+        v-if="getProductById(productId)"
         class="main-chat-content"
         @click="openChatbox(recId, productId)"
       >
@@ -29,6 +30,7 @@
       <!-- this iterates over respients of those chats -->
       <div
         v-for="(mes, recId) in message"
+        v-if="getProductById(productId)"
         class="main-chat-content"
         @click="openChatbox(recId, productId)"
       >
@@ -90,7 +92,10 @@ watch(
 
     for (const productId of productsIds) {
       const prod = await useSingleProduct(productId);
-      currentProducts.value.push(prod.product.value);
+
+      if (prod?.product.value) {
+        currentProducts.value.push(prod.product.value);
+      }
     }
 
     for (const key in messages.value) {
@@ -123,7 +128,11 @@ const getNameById = (id) => {
 const getProductById = (id) => {
   const productChat = currentProducts.value.find((prod) => prod.id == id);
 
-  return productChat?.name;
+  if (productChat?.name) {
+    return productChat.name;
+  } else {
+    return null;
+  }
 };
 
 const getUnreadMessagesCount = (chat) => {
