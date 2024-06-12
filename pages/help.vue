@@ -21,7 +21,7 @@ useSeoMeta({
     'Jeśli masz jakiś problem z plaftormą lub masz pytania zawsze możesz do nas napisać!',
   ogDescription:
     'Jeśli masz jakiś problem z plaftormą lub masz pytania zawsze możesz do nas napisać!',
-  ogImage: 'https://www.muzovo.pl/guitars-tw-bg.jpg',
+  ogImage: 'https://www.muzovo.pl/muzovo-bg.webp',
   twitterCard: 'summary_large_image',
 });
 

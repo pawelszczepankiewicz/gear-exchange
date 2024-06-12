@@ -29,7 +29,7 @@ useSeoMeta({
   ogTitle: 'Muzovo | Glossary',
   description: 'Sprawdź najpopularniejsze definicje związne z gitarami.',
   ogDescription: 'Sprawdź najpopularniejsze definicje związne z gitarami.',
-  ogImage: 'https://www.muzovo.pl/guitars-tw-bg.jpg',
+  ogImage: 'https://www.muzovo.pl/muzovo-bg.webp',
   twitterCard: 'summary_large_image',
 });
 

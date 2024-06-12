@@ -114,7 +114,7 @@ useSeoMeta({
     'Znajdź lutnika w Twojej okolicy, który spełni Twoje oczekiwania.',
   ogDescription:
     'Znajdź lutnika w Twojej okolicy, który spełni Twoje oczekiwania.',
-  ogImage: 'https://www.muzovo.pl/guitars-tw-bg.jpg',
+  ogImage: 'https://www.muzovo.pl/muzovo-bg.webp',
   twitterCard: 'summary_large_image',
 });
 

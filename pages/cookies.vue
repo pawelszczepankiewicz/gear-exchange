@@ -294,7 +294,7 @@ useSeoMeta({
     'Zapoznaj się z naszą polityką Cookies, niezbędnych do poprawnego funkcjonowania strony.',
   ogDescription:
     'Zapoznaj się z naszą polityką Cookies, niezbędnych do poprawnego funkcjonowania strony.',
-  ogImage: 'https://www.muzovo.pl/guitars-tw-bg.jpg',
+  ogImage: 'https://www.muzovo.pl/muzovo-bg.webp',
   twitterCard: 'summary_large_image',
 });
 </script>

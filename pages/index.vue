@@ -10,7 +10,7 @@ useSeoMeta({
     'Najlepsze miejsce aby kupić lub sprzedać gitarę. Zaawansowane filtrowanie i wyszukiwanie pozwala znaleźć gitarę, która Cię interesuje.',
   ogDescription:
     'Najlepsze miejsce aby kupić lub sprzedać gitarę. Zaawansowane filtrowanie i wyszukiwanie pozwala znaleźć gitarę, która Cię interesuje.',
-  ogImage: 'https://www.muzovo.pl/guitars-tw-bg.jpg',
+  ogImage: 'https://www.muzovo.pl/muzovo-bg.webp',
   twitterCard: 'summary_large_image',
 });
 

@@ -600,7 +600,7 @@ useSeoMeta({
     'Zapoznaj się z naszym regulaminem korzystania z serwisu, znanim zaczniesz z niego korzystać.',
   ogDescription:
     'Zapoznaj się z naszym regulaminem korzystania z serwisu, znanim zaczniesz z niego korzystać.',
-  ogImage: 'https://www.muzovo.pl/guitars-tw-bg.jpg',
+  ogImage: 'https://www.muzovo.pl/muzovo-bg.webp',
   twitterCard: 'summary_large_image',
 });
 </script>

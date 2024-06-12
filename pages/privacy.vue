@@ -412,7 +412,7 @@ useSeoMeta({
     'Zapoznaj się z naszą polityką prywatności, która opisuje jakie dane zbieramy i jak je wykorzystujemy.',
   ogDescription:
     'Zapoznaj się z naszą polityką prywatności, która opisuje jakie dane zbieramy i jak je wykorzystujemy.',
-  ogImage: 'https://www.muzovo.pl/guitars-tw-bg.jpg',
+  ogImage: 'https://www.muzovo.pl/muzovo-bg.webp',
   twitterCard: 'summary_large_image',
 });
 </script>
