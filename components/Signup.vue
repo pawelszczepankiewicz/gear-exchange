@@ -1,5 +1,12 @@
 <template>
   <div id="firebaseui-auth-container"></div>
+  <div>
+    <img
+      class="powered-image"
+      src="/assets/powered-by-google.png"
+      alt="Powered by Google"
+    />
+  </div>
 </template>
 
 <script setup>
@@ -41,3 +48,9 @@ onMounted(() => {
   });
 });
 </script>
+
+<style lang="scss" scoped>
+.powered-image {
+  width: 200px;
+}
+</style>
