@@ -7,8 +7,8 @@
     ></button>
     <p class="go-back-button" @click="goHome" v-else></p>
     <div class="header-brand" @click="goHome">
-      <img src="/new-logo.png" alt="My Logo" class="logo" />
-      <p class="header-subtitle" @click="goHome">{{ $t('headerSubttitle') }}</p>
+      <img src="/muzovo-long-black-small.png" alt="My Logo" class="logo" />
+      <!-- <p class="header-subtitle" @click="goHome">{{ $t('headerSubttitle') }}</p> -->
     </div>
     <LoadSpinner v-if="loading" class="loader-spinner-head" />
     <button
