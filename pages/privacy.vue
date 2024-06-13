@@ -16,7 +16,7 @@
       zrozumieć Twoje prawa prywatności i wybory. Jeśli nie zgadzasz się z
       naszymi zasadami i praktykami, prosimy o nie korzystanie z naszego
       Serwisu. Jeśli nadal masz pytania lub obawy, prosimy o kontakt pod adresem
-      muzovoweb@gmail.com.
+      kontakt@muzovo.pl.
     </p>
 
     <h2>PODSUMOWANIE KLUCZOWYCH PUNKTÓW</h2>
@@ -318,7 +318,7 @@
       i podejmujemy rozsądne kroki w celu jak najszybszego usunięcia takich
       danych z naszych zasobów. Jeśli dowiesz się o jakichkolwiek danych, które
       mogliśmy pozyskać od osób nieletnich poniżej 18 roku życia, prosimy o
-      kontakt pod adresem muzovoweb@gmail.com.
+      kontakt pod adresem kontakt@muzovo.pl.
     </p>
 
     <h2 id="jakie-są-twoje-prawa-prywatności">
@@ -369,7 +369,7 @@
     </p>
     <p>
       Jeśli masz pytania lub uwagi dotyczące swoich praw prywatności, możesz
-      wysłać do nas e-mail na adres muzovoweb@gmail.com.
+      wysłać do nas e-mail na adres kontakt@muzovo.pl.
     </p>
 
     <h2 id="czy-aktualizujemy-tę-notatkę">
@@ -387,7 +387,7 @@
     </h2>
     <p>
       Jeśli masz pytania lub uwagi dotyczące tego zawiadomienia, możesz wysłać
-      do nas e-mail na adres muzovoweb@gmail.com.
+      do nas e-mail na adres kontakt@muzovo.pl.
     </p>
 
     <h2

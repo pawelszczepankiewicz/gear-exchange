@@ -4,7 +4,7 @@
       {{ $t('findLuthier') }}
     </h1>
     <p class="luthiers-cta">
-      <a href="mailto:muzovoweb@gmail.com">{{ $t('luthiersCta') }}</a>
+      <a href="mailto:kontakt@muzovo.pl">{{ $t('luthiersCta') }}</a>
     </p>
     <div class="search-luthier-wrapper">
       <input
@@ -99,7 +99,7 @@
     <div class="luthiers-card-wrapper">
       <div class="luthiers-card" style="justify-content: center">
         <p class="luthiers-cta">
-          <a href="mailto:muzovoweb@gmail.com">{{ $t('luthiersCta') }}</a>
+          <a href="mailto:kontakt@muzovo.pl">{{ $t('luthiersCta') }}</a>
         </p>
       </div>
     </div>

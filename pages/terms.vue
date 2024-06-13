@@ -14,7 +14,7 @@
       <li>
         <strong>Serwis Muzovo</strong> – internetowa platforma z ogłoszeniami
         sprzętu muzycznego. Kontakt z Serwis Muzovo jest możliwy pod adresem:
-        muzovoweb@gmail.com
+        kontakt@muzovo.pl
       </li>
       <li>
         <strong>Konsument</strong> – Użytkownik będący osobą fizyczną,
