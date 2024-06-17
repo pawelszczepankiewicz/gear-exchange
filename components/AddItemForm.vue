@@ -67,6 +67,12 @@
         @place-changed="placeChanged"
         @keydown.enter.prevent
       />
+      <div v-if="address" class="selected-location">
+        <span v-for="(item, index) in address.address" :key="index">
+          {{ item.short_name
+          }}{{ index !== address.address.length - 1 ? ', ' : '' }}
+        </span>
+      </div>
       <p v-if="!isLocationCorrect">{{ $t('offerLocationError') }}</p>
     </div>
     <p class="required-text">* {{ $t('required') }}</p>
@@ -326,6 +332,13 @@ h4 {
 .location-input {
   width: 100%;
   box-sizing: border-box;
+}
+
+.selected-location {
+  font-size: 14px;
+  font-weight: 600;
+  font-style: italic;
+  margin: 10px 10px 0 10px;
 }
 
 .ai-suggestion-input {
