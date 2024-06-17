@@ -50,13 +50,22 @@
         rows="5"
       ></textarea>
     </div>
-    <!-- <div class="location-input">
-      <h4>Lokalizacja</h4>
+    <div class="location-input">
+      <h4>{{ $t('offerLocation') }} *</h4>
       <LocationInput
         class="main-input location-input"
         @place-changed="placeChanged"
+        :current-location="currentLocation"
+        @keydown.enter.prevent
       />
-    </div> -->
+      <div v-if="address" class="selected-location">
+        <span v-for="(item, index) in address.address" :key="index">
+          {{ item.short_name
+          }}{{ index !== address.address.length - 1 ? ', ' : '' }}
+        </span>
+      </div>
+      <p v-if="!isLocationCorrect">{{ $t('offerLocationError') }}</p>
+    </div>
     <div class="images-add-section">
       <h4>{{ $t('offerAddImages') }}</h4>
       <AddImage class="add-image" @images-uploaded="setImagesFiles" />
@@ -105,23 +114,23 @@ const emit = defineEmits(['editComplete', 'cancel']);
 const isFormSubmitting = ref(false);
 
 const filters = useState<Filter[]>('filters');
-// const address = ref();
-// const isLocationCorrect = ref(true);
+const address = ref();
+const isLocationCorrect = ref(true);
 
-// const placeChanged = (place) => {
-//   if (place?.address_components) {
-//     isLocationCorrect.value = true;
-//   } else {
-//     isLocationCorrect.value = false;
-//     return;
-//   }
+const placeChanged = (place) => {
+  if (place?.address_components) {
+    isLocationCorrect.value = true;
+  } else {
+    isLocationCorrect.value = false;
+    return;
+  }
 
-//   address.value = {
-//     address: place.address_components,
-//     lat: place.geometry.location.lat(),
-//     lng: place.geometry.location.lng(),
-//   };
-// };
+  address.value = {
+    address: place.address_components,
+    lat: place.geometry.location.lat(),
+    lng: place.geometry.location.lng(),
+  };
+};
 
 const originalFilters = computed(() => {
   const originalFilters = [];
@@ -138,6 +147,7 @@ const price = ref(props.product.price.amount);
 const ownersName = ref(props.product.owner.name);
 const ownersNumber = ref(props.product.owner.number);
 const existingImages = ref(props.product.images);
+const currentLocation = ref(props.product.location);
 const tempFailsList = ref('');
 
 const setImagesFiles = (files) => {
@@ -158,12 +168,15 @@ const submitForm = async () => {
 
   isFormSubmitting.value = true;
 
-  // if (!address.value?.address) {
-  //   isLocationCorrect.value = false;
-  //   return;
-  // } else {
-  //   isLocationCorrect.value = true;
-  // }
+  const newLocation = address.value ?? props.product.location;
+
+  if (!newLocation) {
+    isLocationCorrect.value = false;
+    isFormSubmitting.value = false;
+    return;
+  } else {
+    isLocationCorrect.value = true;
+  }
 
   try {
     const newImages = await uploadImagesToFb();
@@ -192,7 +205,7 @@ const submitForm = async () => {
         currency: 'PLN',
       },
       userId: user.value.uid,
-      // location: address.value,
+      location: newLocation,
       images: combinedImages,
       owner: {
         name: ownersName.value,
@@ -266,6 +279,13 @@ h4 {
 .location-input {
   width: 100%;
   box-sizing: border-box;
+}
+
+.selected-location {
+  font-size: 14px;
+  font-weight: 600;
+  font-style: italic;
+  margin: 10px 10px 0 10px;
 }
 
 .description-input {

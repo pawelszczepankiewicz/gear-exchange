@@ -5,6 +5,7 @@
     :placeholder="$t('findCity')"
     ref="streeRef"
     required
+    v-model="selectedLocation"
     @blur="emit('placeChanged', null)"
   />
 </template>
@@ -12,6 +13,25 @@
 <script setup lang="ts">
 const streeRef = ref();
 let autocomplete;
+
+const props = defineProps({
+  currentLocation: {
+    type: Object,
+  },
+});
+
+const selectedLocation = ref('');
+
+if (props.currentLocation) {
+  const city = props.currentLocation.address.find((item) =>
+    item.types.includes('locality')
+  );
+  const country = props.currentLocation.address.find((item) => {
+    return item.types.includes('country');
+  });
+
+  selectedLocation.value = city.long_name + ', ' + country.long_name;
+}
 
 const emit = defineEmits(['placeChanged']);
 
