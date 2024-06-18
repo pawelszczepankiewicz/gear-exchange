@@ -121,6 +121,7 @@ const getNameById = (id) => {
 
   return (
     mes?.username?.substring(0, mes?.username.indexOf(' ')) ||
+    mes?.username ||
     t('waitingForResponse')
   );
 };
