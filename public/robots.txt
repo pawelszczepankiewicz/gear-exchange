@@ -1,0 +1,6 @@
+# All web crawlers are allowed to access the entire site
+User-agent: *
+Disallow:
+
+# Sitemap location
+Sitemap: https://www.muzovo.pl/sitemap.xml
