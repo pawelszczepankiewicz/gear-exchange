@@ -6,8 +6,7 @@
 useSeoMeta({
   title: 'Muzovo | Kup, sprzedaj gitarę',
   ogTitle: 'Muzovo | Kup, sprzedaj gitarę',
-  description:
-    'Najlepsze miejsce aby kupić lub sprzedać gitarę. Zaawansowane filtrowanie i wyszukiwanie pozwala znaleźć gitarę, która Cię interesuje.',
+  description: 'Najlepsze miejsce aby kupić lub sprzedać gitarę.',
   ogDescription:
     'Najlepsze miejsce aby kupić lub sprzedać gitarę. Zaawansowane filtrowanie i wyszukiwanie pozwala znaleźć gitarę, która Cię interesuje.',
   ogImage: 'https://www.muzovo.pl/muzovo-bg.webp',
