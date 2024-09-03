@@ -23,7 +23,7 @@
 <script setup lang="ts">
 const currentUserChatProduct = useState('currentUserChatProduct');
 const isChatboxOpen = useState('isChatboxOpen');
-const filtersCalculated = useState('filtersCalculated', () => false);
+const filtersCalculated = useState('filtersCalculated', () => false); // Initialize filtersCalculated to false
 const { user } = useUser();
 const { setTheme } = useTheme();
 
