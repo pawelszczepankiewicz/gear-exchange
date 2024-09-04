@@ -69,7 +69,8 @@ onMounted(async () => {
           if (filterOption) {
             // Increment the count if the selected filter matches the filter option
             const selectedOption = filterOption.options.find(
-              (option) => option.name === selectedFilter.selected
+              (option: { name: string }) =>
+                option.name === selectedFilter.selected
             );
             if (selectedOption) {
               if (!selectedOption.hasOwnProperty('count')) {
