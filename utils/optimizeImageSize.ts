@@ -12,11 +12,15 @@ export default function optimizeImageSize(
         maxWidth / img.width,
         maxHeight / img.height
       );
+
       canvas.width = img.width * scaleFactor;
       canvas.height = img.height * scaleFactor;
+
       if (ctx) {
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         canvas.toBlob((blob) => {
+          if (!blob) return;
+
           resolve(blob);
         }, 'image/webp');
       }
