@@ -16,6 +16,8 @@ export default async function uploadFilesToDatabase(fileList: File[]) {
   // Create a list of promises for each file upload
   const uploadPromises = fileList.map((file, index) => {
     return new Promise<void>(async (resolve, reject) => {
+      if (!user.value) return;
+
       const fileRef = storageRef(
         storage,
         `images/${user.value.uid}/${file.name}`
