@@ -154,7 +154,7 @@ const luthiers = ref([
     paymentMethods: [
       { type: 'card', label: { pl: 'Karta', en: 'Card' } },
       { type: 'cash', label: { pl: 'Gotówka', en: 'Cash' } },
-    ], // Accepted payment methods (e.g., credit card, PayPal, bank transfer)
+    ],
     selfMadeInstruments: { label: { pl: 'Tak', en: 'Yes' } },
     intrumentsHandover: [
       {
@@ -196,8 +196,10 @@ const filteredLuthiers = computed(() => {
   const query = searchQuery.value.toLowerCase();
 
   return luthiers.value.filter((luthier) => {
+    const localeValue = locale.value as keyof typeof luthier.name.label;
+
     return (
-      luthier.name.label[locale.value].toLowerCase().includes(query) ||
+      luthier.name.label[localeValue].toLowerCase().includes(query) ||
       luthier.contactInfo.email.toLowerCase().includes(query) ||
       luthier.contactInfo.phone.includes(query) ||
       luthier.contactInfo.website.label.toLowerCase().includes(query) ||
