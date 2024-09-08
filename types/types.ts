@@ -1,3 +1,5 @@
+type Locale = 'pl' | 'en';
+
 interface Filter {
   name: string;
   label: string;

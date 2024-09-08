@@ -59,15 +59,15 @@
         </div>
         <div class="luthiers-card-main-info">
           <h2 class="luthiers-card-main-info-name">
-            {{ luthier.name.label[locale] }}
+            {{ luthier.name.label[currentLocale] }}
           </h2>
           <p class="luthiers-card-main-info-desc">
-            {{ luthier.description.label[locale] }}
+            {{ luthier.description.label[currentLocale] }}
           </p>
           <p class="luthiers-card-main-info-item">
             {{ $t('paymentMethods') }}
             <span class="info-item" v-for="method in luthier.paymentMethods"
-              >{{ method.label[locale] + ' ' }}
+              >{{ method.label[currentLocale] + ' ' }}
             </span>
           </p>
           <p class="luthiers-card-main-info-item">
@@ -75,20 +75,24 @@
             <span
               class="info-item"
               v-for="handover in luthier.intrumentsHandover"
-              >{{ handover.label[locale] + ' ' }}
+              >{{ handover.label[currentLocale] + ' ' }}
             </span>
           </p>
           <p class="luthiers-card-main-info-item">
             {{ $t('selfMadeInstruments') }}
             <span class="info-item">{{
-              luthier.selfMadeInstruments.label[locale]
+              luthier.selfMadeInstruments.label[currentLocale]
             }}</span>
           </p>
           <p class="luthiers-card-main-info-item">
             {{ $t('openHours') }}
             <span class="info-item" v-for="day in luthier.openHours"
               >{{
-                day.label[locale] + ' ' + day.value.from + '-' + day.value.to
+                day.label[currentLocale] +
+                ' ' +
+                day.value.from +
+                '-' +
+                day.value.to
               }}
             </span>
           </p>
@@ -119,6 +123,7 @@ useSeoMeta({
 });
 
 const { locale } = useI18n();
+const currentLocale = locale.value as Locale;
 
 const searchQuery = ref('');
 
@@ -186,7 +191,7 @@ const luthiers = ref([
       },
     ],
   },
-]);
+] as LuthierShop[]);
 
 const filteredLuthiers = computed(() => {
   if (!searchQuery.value) {
