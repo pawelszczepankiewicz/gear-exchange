@@ -67,7 +67,7 @@
 </template>
 
 <script setup lang="ts">
-import { collection, query, getDocs, doc, arrayRemove, updateDoc } from 'firebase/firestore';
+import { collection, query, getDocs, doc, arrayRemove, updateDoc, Firestore } from 'firebase/firestore';
 import {
   getStorage,
   ref as storageRef,
@@ -79,7 +79,7 @@ const { $firestore } = useNuxtApp();
 
 const guitarsCollection = ref();
 const allImagesPaths = ref([]);
-const deletedItems = ref([]);
+const deletedItems = ref<string[]>([]);
 const suggestionsCollection = ref([]);
 const active = ref('suggestions');
 
@@ -94,14 +94,16 @@ definePageMeta({
   },
 });
 
-const getGuitarImages = (gitCollection) => {
+const getGuitarImages = (gitCollection: any[]) => {
   if (!gitCollection) return [];
-  let allImages = [];
-  gitCollection.forEach((git) => {
-    git.images.forEach((image) => {
+  let allImages: any[] = [];
+
+  gitCollection.forEach((git: { images: any[]; }) => {
+    git.images.forEach((image: { path: any; }) => {
       allImages.push(image.path);
     });
   });
+  
   return allImages;
 };
 
@@ -111,7 +113,7 @@ const toggleArchived = () => {
 }
 
 const getProducts = async () => {
-  const colRefSugg = collection($firestore, 'guitars');
+  const colRefSugg = collection($firestore as Firestore, 'guitars');
 
   try {
     let docSnap;
@@ -119,7 +121,7 @@ const getProducts = async () => {
     const q = query(colRefSugg);
     docSnap = await getDocs(q);
 
-    let docs = [];
+    let docs: { id: string; }[] = [];
     docSnap.docs.forEach((doc) => {
       docs.push({ ...doc.data(), id: doc.id });
     });
@@ -138,6 +140,7 @@ const getProducts = async () => {
 const getStorageImageItems = async () => {
   const storage = getStorage();
   const listRef = storageRef(storage, 'images');
+  
   // Find all the prefixes and items.
   listAll(listRef)
     .then((res) => {
@@ -174,9 +177,9 @@ const setActive = (value: string) => {
   active.value = value;
 };
 
-const askForDelete = (image: string, guitar) => {
+const askForDelete = (image: { path: string; }, guitar: { id: string; }) => {
   if (confirm(`Are you sure you want to delete this image? \n ${image.path}`)) {
-    const colRef = doc($firestore, 'guitars', guitar.id);
+    const colRef = doc($firestore as Firestore, 'guitars', guitar.id);
     
     try {
       deleteStorageItem(image.path);
@@ -194,7 +197,7 @@ const askForDelete = (image: string, guitar) => {
   // }
 
 onMounted(async () => {
-  const colRefSugg = collection($firestore, 'suggestions');
+  const colRefSugg = collection($firestore as Firestore, 'suggestions');
 
   try {
     let docSnap;
@@ -202,7 +205,7 @@ onMounted(async () => {
     const q = query(colRefSugg);
     docSnap = await getDocs(q);
 
-    let docs = [];
+    let docs: { id: string; }[] = [];
     docSnap.docs.forEach((doc) => {
       docs.push({ ...doc.data(), id: doc.id });
     });
