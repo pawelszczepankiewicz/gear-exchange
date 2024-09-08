@@ -25,16 +25,18 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
 });
 
-import { collection, addDoc } from 'firebase/firestore';
+import { collection, addDoc, Firestore } from 'firebase/firestore';
 const { user } = useUser();
 const helpSent = ref(false);
 const helpText = ref('');
 
 const submitHelp = async () => {
   const { $firestore } = useNuxtApp();
-  const colRef = collection($firestore, 'help');
+  const colRef = collection($firestore as Firestore, 'help');
 
   try {
+    if (!user.value) return;
+
     await addDoc(colRef, {
       help: helpText.value,
       user: user.value.uid,
