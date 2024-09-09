@@ -80,7 +80,7 @@ const { $firestore } = useNuxtApp();
 const guitarsCollection = ref();
 const allImagesPaths = ref([]);
 const deletedItems = ref<string[]>([]);
-const suggestionsCollection = ref([]);
+const suggestionsCollection = ref<{ id: string; user: string; suggestion: string; }[]>([]);
 const active = ref('suggestions');
 
 definePageMeta({
@@ -147,14 +147,14 @@ const getStorageImageItems = async () => {
       res.prefixes.forEach((folderRef) => {
         // All the prefixes under listRef.
         listAll(folderRef).then((res) => {
-          res.items.forEach((itemRef) => {
+          res.items.forEach((itemRef: { fullPath: string; }) => {
             allImagesPaths.value.push(itemRef.fullPath);
           });
         });
       });
     })
     .catch((error) => {
-      // Uh-oh, an error occurred!
+      console.error('Error!', error);
     });
 };
 
@@ -209,6 +209,7 @@ onMounted(async () => {
     docSnap.docs.forEach((doc) => {
       docs.push({ ...doc.data(), id: doc.id });
     });
+    
     suggestionsCollection.value = docs;
   } catch (error) {
     console.error(error);
