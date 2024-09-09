@@ -78,7 +78,7 @@ import {
 const { $firestore } = useNuxtApp();
 
 const guitarsCollection = ref();
-const allImagesPaths = ref([]);
+const allImagesPaths = ref<string[]>([]);
 const deletedItems = ref<string[]>([]);
 const suggestionsCollection = ref<{ id: string; user: string; suggestion: string; }[]>([]);
 const active = ref('suggestions');
@@ -196,6 +196,8 @@ const askForDelete = (image: { path: string; }, guitar: { id: string; }) => {
   //   await addDoc(colRef, filter);
   // }
 
+ 
+
 onMounted(async () => {
   const colRefSugg = collection($firestore as Firestore, 'suggestions');
 
@@ -205,12 +207,13 @@ onMounted(async () => {
     const q = query(colRefSugg);
     docSnap = await getDocs(q);
 
-    let docs: { id: string; }[] = [];
+    let docs: SuggestionWithId[] = [];
+
     docSnap.docs.forEach((doc) => {
-      docs.push({ ...doc.data(), id: doc.id });
+      docs.push({ ...doc.data() as Suggestion, id: doc.id });
     });
     
-    suggestionsCollection.value = docs;
+    suggestionsCollection.value = docs ;
   } catch (error) {
     console.error(error);
     suggestionsCollection.value = [];
