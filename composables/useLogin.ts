@@ -1,4 +1,4 @@
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, type Auth } from 'firebase/auth';
 
 const error = ref(null);
 const isPending = ref(false);
@@ -9,7 +9,11 @@ const login = async (email: string, password: string) => {
   const { $auth } = useNuxtApp();
 
   try {
-    const res = await signInWithEmailAndPassword($auth, email, password);
+    const res = await signInWithEmailAndPassword(
+      $auth as Auth,
+      email,
+      password
+    );
 
     if (!res) {
       throw new Error('Could not login');
