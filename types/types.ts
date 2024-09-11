@@ -20,7 +20,7 @@ interface SelectedFilter {
 
 interface User {
   uid: string;
-  email: string;
+  email: string | null;
 }
 
 interface GuitarOffer {
