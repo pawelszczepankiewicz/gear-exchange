@@ -1,16 +1,28 @@
-import { collection, query, where, orderBy, getDocs } from 'firebase/firestore';
+import {
+  collection,
+  query,
+  where,
+  orderBy,
+  getDocs,
+  Firestore,
+  type OrderByDirection,
+} from 'firebase/firestore';
 
-const documents = ref([]);
+interface ProductsDocs {
+  id: string;
+}
+
+const documents = ref<ProductsDocs[]>([]);
 const lastFetched = ref(null);
 
 export default async function useUserProducts(
   collectionName: string,
   userId: string,
   sorting = 'createdAt',
-  direction = 'desc'
+  direction: OrderByDirection = 'desc'
 ) {
   const { $firestore } = useNuxtApp();
-  const colRef = collection($firestore, collectionName);
+  const colRef = collection($firestore as Firestore, collectionName);
   const isLoading = ref(false);
 
   const sortingType = orderBy(sorting, direction);
@@ -27,10 +39,11 @@ export default async function useUserProducts(
     );
     docSnap = await getDocs(q);
 
-    let docs = [];
+    let docs: { id: string }[] = [];
     docSnap.docs.forEach((doc) => {
       docs.push({ ...doc.data(), id: doc.id });
     });
+
     documents.value = docs;
     isLoading.value = false;
   } catch (error) {
