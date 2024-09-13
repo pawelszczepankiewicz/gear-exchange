@@ -22,7 +22,7 @@ export function useChat(recipientUid: string) {
   );
 
   let messagesRef = null;
-  let unsubscribe: Unsubscribe | null;
+  let unsubscribe: Unsubscribe | null = null;
 
   watch(
     currentUserChatProduct,

@@ -1,4 +1,19 @@
-import { ref as dbRef, onValue } from 'firebase/database';
+import {
+  Database,
+  ref as dbRef,
+  onValue,
+  type Unsubscribe,
+} from 'firebase/database';
+
+interface ChatMessages {
+  [key: string]: {
+    [key: string]: {
+      [key: string]: {
+        unread: boolean;
+      };
+    };
+  };
+}
 
 export function useChatListner() {
   const { $database } = useNuxtApp();
@@ -7,24 +22,26 @@ export function useChatListner() {
   const globalUnreadMessages = useState('globalUnreadMessages');
 
   let newMessagesRef = null;
-  let unsubscribe = null;
+  let unsubscribe: Unsubscribe | null = null;
 
   // can use here onAuthStateChanges()
   watch(
     user,
     (newValue) => {
       if (!newValue) return;
-      newMessagesRef = dbRef($database, `messages/${newValue.uid}`);
+      newMessagesRef = dbRef($database as Database, `messages/${newValue.uid}`);
 
       unsubscribe = onValue(newMessagesRef, (snapshot) => {
         messages.value = snapshot.val();
-        globalUnreadMessages.value = countUnreadMessages(messages.value);
+        globalUnreadMessages.value = countUnreadMessages(
+          messages.value as ChatMessages
+        );
       });
     },
     { immediate: true }
   );
 
-  function countUnreadMessages(allMessages) {
+  function countUnreadMessages(allMessages: ChatMessages) {
     let unreadCount = 0;
 
     // Iterate through each conversation
