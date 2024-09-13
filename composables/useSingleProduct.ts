@@ -1,4 +1,4 @@
-import { collection, doc, getDoc } from 'firebase/firestore';
+import { collection, doc, Firestore, getDoc } from 'firebase/firestore';
 
 const product = ref();
 
@@ -8,7 +8,10 @@ export default async function useSingleProduct(productId: string) {
   const { $firestore } = useNuxtApp();
 
   try {
-    const documentRef = doc(collection($firestore, 'guitars'), productId);
+    const documentRef = doc(
+      collection($firestore as Firestore, 'guitars'),
+      productId
+    );
 
     const docSnapshot = await getDoc(documentRef);
 
