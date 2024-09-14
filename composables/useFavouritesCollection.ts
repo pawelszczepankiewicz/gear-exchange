@@ -1,17 +1,17 @@
 import {
-  collection,
   doc,
-  getDoc,
   setDoc,
   updateDoc,
   deleteField,
   onSnapshot,
+  Firestore,
 } from 'firebase/firestore';
 
 export default async function useFavouritesCollection() {
   const { user } = useUser();
 
   const { $firestore } = useNuxtApp();
+  const firestoreService = $firestore as Firestore;
   const favorites = ref([]);
   let unsub;
 
@@ -20,7 +20,7 @@ export default async function useFavouritesCollection() {
   const loadFavorites = async () => {
     if (user.value) {
       unsub = onSnapshot(
-        doc($firestore, 'favorites', user.value.uid),
+        doc(firestoreService, 'favorites', user.value.uid),
         (doc) => {
           fav.value = doc.data();
         }
@@ -29,9 +29,9 @@ export default async function useFavouritesCollection() {
   };
 
   const addToFavourites = async (productId: string) => {
-    if (!productId || !user) return;
+    if (!productId || !user.value) return;
     try {
-      const favoriteRef = doc($firestore, 'favorites', user.value.uid);
+      const favoriteRef = doc(firestoreService, 'favorites', user.value.uid);
       await setDoc(favoriteRef, { [productId]: true }, { merge: true });
     } catch (error) {
       console.error('Cannot add to favourites.');
@@ -39,8 +39,8 @@ export default async function useFavouritesCollection() {
   };
 
   const removeFromFavorites = async (productId: string) => {
-    if (!productId || !user) return;
-    const favoriteRef = doc($firestore, 'favorites', user.value.uid);
+    if (!productId || !user.value) return;
+    const favoriteRef = doc(firestoreService, 'favorites', user.value.uid);
     await updateDoc(favoriteRef, { [productId]: deleteField() });
   };
 
