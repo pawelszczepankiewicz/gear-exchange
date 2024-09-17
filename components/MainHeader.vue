@@ -113,7 +113,7 @@ const toggleAccountSidebar = () => {
 }
 .header-account-button-not {
   border: none;
-  background-color: var(--background-color);
+  background-color: transparent;
   background-repeat: no-repeat;
   background-position: center;
   background-image: url('@/assets/icons/login-icon.svg');
