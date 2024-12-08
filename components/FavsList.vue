@@ -13,13 +13,8 @@ let isFetching = false; // Track whether products are currently being fetched
 watch(
   favList,
   async (newFavList, oldFavList) => {
-    console.log('Watcher triggered');
-    console.log('Old favList:', oldFavList);
-    console.log('New favList:', newFavList);
     if (isFetching) return; // Prevent concurrent fetching
     isFetching = true;
-
-    console.log('favList updated:', newFavList);
 
     // Clear products and prepare to fetch new ones
     products.value = [];
@@ -38,12 +33,10 @@ watch(
         .filter(Boolean)
         .filter((prod) => prod.archived == false); // Remove null/undefined
     } catch (error) {
-      console.error('Error fetching products:', error);
+      console.error('Error fetching products');
     } finally {
       isFetching = false;
     }
-
-    console.log('Updated products:', products.value);
   },
   { immediate: true } // Run on initial load
 );
