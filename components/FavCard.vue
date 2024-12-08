@@ -34,17 +34,10 @@
 
 <script setup lang="ts">
 const props = defineProps({
-  productId: {
-    type: String,
+  product: {
+    type: Object,
     required: true,
   },
-});
-
-const product = ref(null);
-
-onMounted(async () => {
-  const prod = await useSingleProduct(props.productId);
-  product.value = prod?.product.value;
 });
 
 const closeSidebar = () => {

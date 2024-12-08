@@ -10,7 +10,7 @@
 <script setup lang="ts">
 const { user } = useUser();
 
-const favList = useState('fav');
+const favList = useState('fav', () => {});
 
 const props = defineProps({
   product: {
