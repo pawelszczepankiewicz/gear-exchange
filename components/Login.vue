@@ -20,6 +20,7 @@ const { login, error } = useLogin();
 const loginUser = async () => {
   try {
     await login(email.value, password.value);
+    window.location.reload();
   } catch (error) {
     console.log('Login failed');
   }
