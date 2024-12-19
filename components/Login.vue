@@ -16,7 +16,9 @@
 <script setup>
 const email = ref();
 const password = ref();
+
 const { login, error } = useLogin();
+
 const loginUser = async () => {
   try {
     await login(email.value, password.value);
