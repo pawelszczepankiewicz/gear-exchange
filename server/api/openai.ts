@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
   const filter = body.filter;
 
   const openai = new OpenAI({
-    apiKey: config.openaAiKey || functions.config().openai.key,
+    apiKey: config.openAiKey || functions.config().openai.key,
   });
 
   try {
